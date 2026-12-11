@@ -1,5 +1,9 @@
 {
   "@@locale": "kk",
   "appTitle": "Эврика",
-  "placeholderMessage": "Қосымша қаңқасы дайын"
+  "placeholderMessage": "Қосымша қаңқасы дайын",
+  "commonRetry": "Қайталау",
+  "errorGeneric": "Бірдеңе дұрыс болмады",
+  "quantityIncrease": "Санын көбейту",
+  "quantityDecrease": "Санын азайту"
 }

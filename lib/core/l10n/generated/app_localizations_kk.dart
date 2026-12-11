@@ -14,4 +14,16 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get placeholderMessage => 'Қосымша қаңқасы дайын';
+
+  @override
+  String get commonRetry => 'Қайталау';
+
+  @override
+  String get errorGeneric => 'Бірдеңе дұрыс болмады';
+
+  @override
+  String get quantityIncrease => 'Санын көбейту';
+
+  @override
+  String get quantityDecrease => 'Санын азайту';
 }

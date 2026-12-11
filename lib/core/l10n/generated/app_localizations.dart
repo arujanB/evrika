@@ -109,6 +109,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Каркас приложения готов'**
   String get placeholderMessage;
+
+  /// Кнопка повторной попытки в ErrorView
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get commonRetry;
+
+  /// Общий текст ошибки по умолчанию
+  ///
+  /// In ru, this message translates to:
+  /// **'Что-то пошло не так'**
+  String get errorGeneric;
+
+  /// Подсказка кнопки «+» в QuantityStepper
+  ///
+  /// In ru, this message translates to:
+  /// **'Увеличить количество'**
+  String get quantityIncrease;
+
+  /// Подсказка кнопки «−» в QuantityStepper
+  ///
+  /// In ru, this message translates to:
+  /// **'Уменьшить количество'**
+  String get quantityDecrease;
 }
 
 class _AppLocalizationsDelegate

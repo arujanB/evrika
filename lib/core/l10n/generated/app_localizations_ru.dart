@@ -14,4 +14,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get placeholderMessage => 'Каркас приложения готов';
+
+  @override
+  String get commonRetry => 'Повторить';
+
+  @override
+  String get errorGeneric => 'Что-то пошло не так';
+
+  @override
+  String get quantityIncrease => 'Увеличить количество';
+
+  @override
+  String get quantityDecrease => 'Уменьшить количество';
 }

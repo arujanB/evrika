@@ -7,5 +7,21 @@
   "placeholderMessage": "Каркас приложения готов",
   "@placeholderMessage": {
     "description": "Временный текст на стартовой странице до подключения роутинга"
+  },
+  "commonRetry": "Повторить",
+  "@commonRetry": {
+    "description": "Кнопка повторной попытки в ErrorView"
+  },
+  "errorGeneric": "Что-то пошло не так",
+  "@errorGeneric": {
+    "description": "Общий текст ошибки по умолчанию"
+  },
+  "quantityIncrease": "Увеличить количество",
+  "@quantityIncrease": {
+    "description": "Подсказка кнопки «+» в QuantityStepper"
+  },
+  "quantityDecrease": "Уменьшить количество",
+  "@quantityDecrease": {
+    "description": "Подсказка кнопки «−» в QuantityStepper"
   }
 }

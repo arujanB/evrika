@@ -1,9 +1,7 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n/generated/app_localizations.dart';
+import '../core/l10n/l10n_delegates.dart';
 import '../core/theme/app_theme.dart';
 import 'placeholder_page.dart';
 
@@ -23,15 +21,7 @@ class App extends StatelessWidget {
       themeMode: ThemeMode.system,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      // Свой список вместо AppLocalizations.localizationsDelegates:
-      // сгенерированный ссылается на устаревшие делегаты из
-      // flutter_localizations, а в 3.50 они переехали в material_ui/cupertino_ui.
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      localizationsDelegates: appLocalizationsDelegates,
       home: const PlaceholderPage(),
     );
   }
