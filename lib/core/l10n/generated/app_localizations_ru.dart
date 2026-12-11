@@ -13,9 +13,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Эврика';
 
   @override
-  String get placeholderMessage => 'Каркас приложения готов';
-
-  @override
   String get commonRetry => 'Повторить';
 
   @override
@@ -26,4 +23,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quantityDecrease => 'Уменьшить количество';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navCatalog => 'Каталог';
+
+  @override
+  String get navCart => 'Корзина';
+
+  @override
+  String get navOrders => 'Заказы';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
+  String get stubMessage => 'Раздел в разработке';
 }

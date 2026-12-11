@@ -1,9 +1,14 @@
 {
   "@@locale": "kk",
   "appTitle": "Эврика",
-  "placeholderMessage": "Қосымша қаңқасы дайын",
   "commonRetry": "Қайталау",
   "errorGeneric": "Бірдеңе дұрыс болмады",
   "quantityIncrease": "Санын көбейту",
-  "quantityDecrease": "Санын азайту"
+  "quantityDecrease": "Санын азайту",
+  "navHome": "Басты бет",
+  "navCatalog": "Каталог",
+  "navCart": "Себет",
+  "navOrders": "Тапсырыстар",
+  "navProfile": "Профиль",
+  "stubMessage": "Бөлім әзірленуде"
 }

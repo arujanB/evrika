@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
 import 'core/di/injection.dart';
+import 'core/router/app_router.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  runApp(const App());
+  runApp(App(router: getIt<AppRouter>().router));
 }

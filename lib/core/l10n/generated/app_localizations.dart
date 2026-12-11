@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'Эврика'**
   String get appTitle;
 
-  /// Временный текст на стартовой странице до подключения роутинга
-  ///
-  /// In ru, this message translates to:
-  /// **'Каркас приложения готов'**
-  String get placeholderMessage;
-
   /// Кнопка повторной попытки в ErrorView
   ///
   /// In ru, this message translates to:
@@ -133,6 +127,42 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Уменьшить количество'**
   String get quantityDecrease;
+
+  /// Вкладка нижней панели: главная
+  ///
+  /// In ru, this message translates to:
+  /// **'Главная'**
+  String get navHome;
+
+  /// Вкладка нижней панели: каталог
+  ///
+  /// In ru, this message translates to:
+  /// **'Каталог'**
+  String get navCatalog;
+
+  /// Вкладка нижней панели: корзина
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get navCart;
+
+  /// Вкладка нижней панели: заказы
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказы'**
+  String get navOrders;
+
+  /// Вкладка нижней панели: профиль
+  ///
+  /// In ru, this message translates to:
+  /// **'Профиль'**
+  String get navProfile;
+
+  /// Текст заглушки на ещё не готовых экранах
+  ///
+  /// In ru, this message translates to:
+  /// **'Раздел в разработке'**
+  String get stubMessage;
 }
 
 class _AppLocalizationsDelegate

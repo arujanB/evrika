@@ -13,9 +13,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get appTitle => 'Эврика';
 
   @override
-  String get placeholderMessage => 'Қосымша қаңқасы дайын';
-
-  @override
   String get commonRetry => 'Қайталау';
 
   @override
@@ -26,4 +23,22 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get quantityDecrease => 'Санын азайту';
+
+  @override
+  String get navHome => 'Басты бет';
+
+  @override
+  String get navCatalog => 'Каталог';
+
+  @override
+  String get navCart => 'Себет';
+
+  @override
+  String get navOrders => 'Тапсырыстар';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
+  String get stubMessage => 'Бөлім әзірленуде';
 }
