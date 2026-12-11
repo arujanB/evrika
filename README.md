@@ -1,17 +1,29 @@
 # evrika_shop
 
-A new Flutter project.
+Flutter-приложение магазина техники: каталог, корзина, оплата, отслеживание заказа, offline-first.
 
-## Getting Started
+## Запуск
 
-This project is a starting point for a Flutter application.
+Flutter зафиксирован через FVM (`.fvmrc`, 3.50.0).
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+fvm flutter pub get
+fvm flutter gen-l10n
+fvm dart run build_runner build --delete-conflicting-outputs
+fvm flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Зависимости
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Основной стек описан в `CLAUDE.md`. Пакеты сверх него:
+
+| Пакет | Зачем |
+|---|---|
+| `hive_ce_flutter` | `Hive.initFlutter()`: инициализирует hive_ce в папке приложения на устройстве. |
+| `hive_ce_generator` (dev) | Генерирует адаптеры hive_ce, чтобы не писать сериализацию для кэша руками. |
+| `mocktail` (dev) | Моки зависимостей в unit-тестах без кодогенерации (в отличие от mockito). |
+| `cupertino_ui` | В Flutter 3.50 `GlobalCupertinoLocalizations` переехал из `flutter_localizations` сюда. |
+
+## Локализация
+
+ARB-файлы лежат в `lib/core/l10n/` (`app_ru.arb` — шаблон, `app_kk.arb`), код генерируется в `lib/core/l10n/generated/` (настройки в `l10n.yaml`).
