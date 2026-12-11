@@ -1,0 +1,11 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Эврика",
+  "@appTitle": {
+    "description": "Название приложения"
+  },
+  "placeholderMessage": "Каркас приложения готов",
+  "@placeholderMessage": {
+    "description": "Временный текст на стартовой странице до подключения роутинга"
+  }
+}
