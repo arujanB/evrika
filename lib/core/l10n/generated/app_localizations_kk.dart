@@ -41,4 +41,28 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get stubMessage => 'Бөлім әзірленуде';
+
+  @override
+  String get settingsTitle => 'Баптаулар';
+
+  @override
+  String get settingsTheme => 'Тақырып';
+
+  @override
+  String get themeLight => 'Ашық';
+
+  @override
+  String get themeDark => 'Қараңғы';
+
+  @override
+  String get themeSystem => 'Жүйедегідей';
+
+  @override
+  String get settingsLanguage => 'Тіл';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageKazakh => 'Қазақша';
 }

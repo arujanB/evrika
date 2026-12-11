@@ -43,5 +43,37 @@
   "stubMessage": "Раздел в разработке",
   "@stubMessage": {
     "description": "Текст заглушки на ещё не готовых экранах"
+  },
+  "settingsTitle": "Настройки",
+  "@settingsTitle": {
+    "description": "Заголовок экрана настроек и пункт в профиле"
+  },
+  "settingsTheme": "Тема",
+  "@settingsTheme": {
+    "description": "Секция выбора темы"
+  },
+  "themeLight": "Светлая",
+  "@themeLight": {
+    "description": "Светлая тема"
+  },
+  "themeDark": "Тёмная",
+  "@themeDark": {
+    "description": "Тёмная тема"
+  },
+  "themeSystem": "Как в системе",
+  "@themeSystem": {
+    "description": "Тема как в настройках устройства"
+  },
+  "settingsLanguage": "Язык",
+  "@settingsLanguage": {
+    "description": "Секция выбора языка"
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Название русского языка (на самом языке, чтобы его было легко найти)"
+  },
+  "languageKazakh": "Қазақша",
+  "@languageKazakh": {
+    "description": "Название казахского языка (на самом языке, чтобы его было легко найти)"
   }
 }

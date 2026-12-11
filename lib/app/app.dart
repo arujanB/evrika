@@ -1,35 +1,41 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/l10n/l10n_delegates.dart';
 import '../core/theme/app_theme.dart';
+import '../features/settings/presentation/cubit/settings_cubit.dart';
+import '../features/settings/presentation/cubit/settings_state.dart';
+import 'settings_mapping.dart';
 
 class App extends StatelessWidget {
-  const App({
-    super.key,
-    required this.router,
-    this.locale = const Locale('ru'),
-  });
+  const App({super.key, required this.router, required this.settingsCubit});
 
-  /// Роутер передаём снаружи (из DI), чтобы в тестах можно было дать свой.
+  /// Роутер и cubit передаём снаружи (из DI), чтобы в тестах дать свои.
   final GoRouter router;
-
-  /// Текущая локаль. В шаге с настройками её будет выбирать пользователь.
-  final Locale locale;
+  final SettingsCubit settingsCubit;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: appLocalizationsDelegates,
-      routerConfig: router,
+    // .value: cubit создан снаружи и живёт всё время работы приложения.
+    return BlocProvider.value(
+      value: settingsCubit,
+      // При смене темы/языка перестраивается MaterialApp — изменения
+      // применяются сразу, без перезапуска.
+      child: BlocBuilder<SettingsCubit, SettingsState>(
+        builder: (context, settings) => MaterialApp.router(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: settings.themeMode.toThemeMode(),
+          locale: settings.language.toLocale(),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          routerConfig: router,
+        ),
+      ),
     );
   }
 }

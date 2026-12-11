@@ -41,4 +41,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stubMessage => 'Раздел в разработке';
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsTheme => 'Тема';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get themeSystem => 'Как в системе';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageKazakh => 'Қазақша';
 }

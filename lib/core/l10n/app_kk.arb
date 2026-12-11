@@ -10,5 +10,13 @@
   "navCart": "Себет",
   "navOrders": "Тапсырыстар",
   "navProfile": "Профиль",
-  "stubMessage": "Бөлім әзірленуде"
+  "stubMessage": "Бөлім әзірленуде",
+  "settingsTitle": "Баптаулар",
+  "settingsTheme": "Тақырып",
+  "themeLight": "Ашық",
+  "themeDark": "Қараңғы",
+  "themeSystem": "Жүйедегідей",
+  "settingsLanguage": "Тіл",
+  "languageRussian": "Русский",
+  "languageKazakh": "Қазақша"
 }

@@ -1,0 +1,16 @@
+import 'package:hive_ce/hive_ce.dart';
+import 'package:injectable/injectable.dart';
+
+import 'hive_boxes.dart';
+
+/// Регистрирует в DI то, что нельзя пометить `@injectable` напрямую
+/// (чужие классы вроде [Box]).
+@module
+abstract class StorageModule {
+  /// `@preResolve`: DI дождётся открытия коробки до запуска приложения,
+  /// поэтому дальше её можно читать синхронно.
+  @preResolve
+  @Named(HiveBoxes.settings)
+  Future<Box<String>> get settingsBox =>
+      Hive.openBox<String>(HiveBoxes.settings);
+}

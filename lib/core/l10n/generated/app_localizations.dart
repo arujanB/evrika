@@ -163,6 +163,54 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Раздел в разработке'**
   String get stubMessage;
+
+  /// Заголовок экрана настроек и пункт в профиле
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get settingsTitle;
+
+  /// Секция выбора темы
+  ///
+  /// In ru, this message translates to:
+  /// **'Тема'**
+  String get settingsTheme;
+
+  /// Светлая тема
+  ///
+  /// In ru, this message translates to:
+  /// **'Светлая'**
+  String get themeLight;
+
+  /// Тёмная тема
+  ///
+  /// In ru, this message translates to:
+  /// **'Тёмная'**
+  String get themeDark;
+
+  /// Тема как в настройках устройства
+  ///
+  /// In ru, this message translates to:
+  /// **'Как в системе'**
+  String get themeSystem;
+
+  /// Секция выбора языка
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык'**
+  String get settingsLanguage;
+
+  /// Название русского языка (на самом языке, чтобы его было легко найти)
+  ///
+  /// In ru, this message translates to:
+  /// **'Русский'**
+  String get languageRussian;
+
+  /// Название казахского языка (на самом языке, чтобы его было легко найти)
+  ///
+  /// In ru, this message translates to:
+  /// **'Қазақша'**
+  String get languageKazakh;
 }
 
 class _AppLocalizationsDelegate

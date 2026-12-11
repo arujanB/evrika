@@ -8,6 +8,7 @@ import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/settings/presentation/pages/profile_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
 import 'app_routes.dart';
 
 /// Навигация приложения.
@@ -30,15 +31,30 @@ class AppRouter {
           _branch(AppRoutes.catalog, const CatalogPage()),
           _branch(AppRoutes.cart, const CartPage()),
           _branch(AppRoutes.orders, const OrdersPage()),
-          _branch(AppRoutes.profile, const ProfilePage()),
+          _branch(
+            AppRoutes.profile,
+            const ProfilePage(),
+            routes: [
+              GoRoute(
+                path: AppRoutes.settingsSegment,
+                builder: (context, state) => const SettingsPage(),
+              ),
+            ],
+          ),
         ],
       ),
     ],
   );
 
-  StatefulShellBranch _branch(String path, Widget page) {
+  StatefulShellBranch _branch(
+    String path,
+    Widget page, {
+    List<RouteBase> routes = const [],
+  }) {
     return StatefulShellBranch(
-      routes: [GoRoute(path: path, builder: (context, state) => page)],
+      routes: [
+        GoRoute(path: path, builder: (context, state) => page, routes: routes),
+      ],
     );
   }
 

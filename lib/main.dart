@@ -3,9 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'app/app.dart';
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
+import 'features/settings/presentation/cubit/settings_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  runApp(App(router: getIt<AppRouter>().router));
+  runApp(
+    App(
+      router: getIt<AppRouter>().router,
+      // Читаем настройки до первого кадра: сразу нужная тема и язык.
+      settingsCubit: getIt<SettingsCubit>()..load(),
+    ),
+  );
 }
