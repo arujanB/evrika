@@ -40,7 +40,7 @@ import 'package:evrika_shop/features/auth/domain/usecases/logout.dart' as _i925;
 import 'package:evrika_shop/features/auth/domain/usecases/refresh_current_user.dart'
     as _i85;
 import 'package:evrika_shop/features/auth/domain/usecases/register.dart'
-    as _i813;
+    as _i814;
 import 'package:evrika_shop/features/auth/domain/usecases/watch_session_expired.dart'
     as _i62;
 import 'package:evrika_shop/features/auth/presentation/cubit/auth_cubit.dart'
@@ -113,6 +113,20 @@ import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.
     as _i273;
 import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_cubit.dart'
     as _i574;
+import 'package:evrika_shop/features/home/data/datasources/home_local_data_source.dart'
+    as _i956;
+import 'package:evrika_shop/features/home/data/repositories/home_repository_impl.dart'
+    as _i812;
+import 'package:evrika_shop/features/home/domain/repositories/home_repository.dart'
+    as _i401;
+import 'package:evrika_shop/features/home/domain/usecases/fetch_banners.dart'
+    as _i879;
+import 'package:evrika_shop/features/home/domain/usecases/fetch_popular_products.dart'
+    as _i881;
+import 'package:evrika_shop/features/home/domain/usecases/get_cached_banners.dart'
+    as _i733;
+import 'package:evrika_shop/features/home/domain/usecases/get_cached_popular_products.dart'
+    as _i465;
 import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart'
     as _i193;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
@@ -145,7 +159,7 @@ import 'package:evrika_shop/features/product/data/datasources/dummy_json_product
 import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
     as _i994;
 import 'package:evrika_shop/features/product/data/repositories/product_repository_impl.dart'
-    as _i812;
+    as _i813;
 import 'package:evrika_shop/features/product/domain/repositories/product_repository.dart'
     as _i366;
 import 'package:evrika_shop/features/product/domain/usecases/fetch_product.dart'
@@ -229,6 +243,11 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'mockApi',
     );
     await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.homeBox,
+      instanceName: 'home',
+      preResolve: true,
+    );
+    await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.settingsBox,
       instanceName: 'settings',
       preResolve: true,
@@ -270,6 +289,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i951.CartLocalDataSource>(
       () => _i951.CartLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'cart'),
+      ),
+    );
+    gh.lazySingleton<_i956.HomeLocalDataSource>(
+      () => _i956.HomeLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'home'),
       ),
     );
     gh.lazySingleton<_i286.AuthInterceptor>(
@@ -321,6 +345,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'dummyJson'),
       ),
     );
+    gh.lazySingleton<_i401.HomeRepository>(
+      () => _i812.HomeRepositoryImpl(
+        gh<_i81.ContentRemoteDataSource>(),
+        gh<_i523.DummyJsonProductsDataSource>(),
+        gh<_i956.HomeLocalDataSource>(),
+        gh<_i512.Clock>(),
+      ),
+    );
     gh.lazySingleton<_i184.CartRepository>(
       () => _i287.CartRepositoryImpl(gh<_i951.CartLocalDataSource>()),
     );
@@ -362,7 +394,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i508.SettingsRepositoryImpl(gh<_i231.SettingsLocalDataSource>()),
     );
     gh.lazySingleton<_i366.ProductRepository>(
-      () => _i812.ProductRepositoryImpl(
+      () => _i813.ProductRepositoryImpl(
         gh<_i523.DummyJsonProductsDataSource>(),
         gh<_i81.ContentRemoteDataSource>(),
         gh<_i994.ProductsLocalDataSource>(),
@@ -377,6 +409,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i48.OrdersChanges>(),
         gh<_i512.Clock>(),
       ),
+    );
+    gh.factory<_i879.FetchBanners>(
+      () => _i879.FetchBanners(gh<_i401.HomeRepository>()),
+    );
+    gh.factory<_i881.FetchPopularProducts>(
+      () => _i881.FetchPopularProducts(gh<_i401.HomeRepository>()),
+    );
+    gh.factory<_i733.GetCachedBanners>(
+      () => _i733.GetCachedBanners(gh<_i401.HomeRepository>()),
+    );
+    gh.factory<_i465.GetCachedPopularProducts>(
+      () => _i465.GetCachedPopularProducts(gh<_i401.HomeRepository>()),
     );
     gh.factory<_i330.FetchProduct>(
       () => _i330.FetchProduct(gh<_i366.ProductRepository>()),
@@ -486,8 +530,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i85.RefreshCurrentUser>(
       () => _i85.RefreshCurrentUser(gh<_i335.AuthRepository>()),
     );
-    gh.factory<_i813.Register>(
-      () => _i813.Register(gh<_i335.AuthRepository>()),
+    gh.factory<_i814.Register>(
+      () => _i814.Register(gh<_i335.AuthRepository>()),
     );
     gh.factory<_i62.WatchSessionExpired>(
       () => _i62.WatchSessionExpired(gh<_i335.AuthRepository>()),
@@ -547,7 +591,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i710.LoginCubit>(() => _i710.LoginCubit(gh<_i797.Login>()));
     gh.factory<_i59.RegisterCubit>(
-      () => _i59.RegisterCubit(gh<_i813.Register>()),
+      () => _i59.RegisterCubit(gh<_i814.Register>()),
     );
     gh.singleton<_i267.AppRouter>(() => _i267.AppRouter(gh<_i582.AuthCubit>()));
     return this;

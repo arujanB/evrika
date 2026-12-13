@@ -16,4 +16,7 @@ abstract final class HiveBoxes {
 
   /// Кэш заказов: списки пользователей и открытые заказы.
   static const String orders = 'orders';
+
+  /// Кэш главной: баннеры и «Популярное».
+  static const String home = 'home';
 }
