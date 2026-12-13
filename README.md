@@ -22,6 +22,7 @@ fvm flutter run
 | `hive_ce_flutter` | `Hive.initFlutter()`: инициализирует hive_ce в папке приложения на устройстве. |
 | `hive_ce_generator` (dev) | Генерирует адаптеры hive_ce, чтобы не писать сериализацию для кэша руками. |
 | `mocktail` (dev) | Моки зависимостей в unit-тестах без кодогенерации (в отличие от mockito). |
+| `connectivity_plus` | Стрим событий подключения от ОС для offline-first, без постоянных запросов; наличие интернета перепроверяется запросом `GET dummyjson.com/test`. |
 | `cupertino_ui` | В Flutter 3.50 `GlobalCupertinoLocalizations` переехал из `flutter_localizations` сюда. |
 
 ## Локализация

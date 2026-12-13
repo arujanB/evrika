@@ -10,10 +10,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:connectivity_plus/connectivity_plus.dart' as _i895;
 import 'package:dio/dio.dart' as _i361;
 import 'package:evrika_shop/core/network/auth_session_events.dart' as _i706;
 import 'package:evrika_shop/core/network/interceptors/auth_interceptor.dart'
     as _i286;
+import 'package:evrika_shop/core/network/internet_probe.dart' as _i56;
+import 'package:evrika_shop/core/network/network_info.dart' as _i763;
 import 'package:evrika_shop/core/network/network_module.dart' as _i649;
 import 'package:evrika_shop/core/router/app_router.dart' as _i267;
 import 'package:evrika_shop/core/storage/storage_module.dart' as _i94;
@@ -44,19 +47,25 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final storageModule = _$StorageModule();
     final networkModule = _$NetworkModule();
+    final storageModule = _$StorageModule();
     gh.singleton<_i267.AppRouter>(() => _i267.AppRouter());
     gh.lazySingleton<_i706.AuthSessionEvents>(
       () => _i706.AuthSessionEvents(),
       dispose: (i) => i.dispose(),
     );
+    gh.lazySingleton<_i895.Connectivity>(() => networkModule.connectivity);
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonRefreshDio,
       instanceName: 'dummyJsonRefresh',
+    );
+    gh.lazySingleton<_i56.InternetProbe>(
+      () => _i56.HttpInternetProbe(
+        gh<_i361.Dio>(instanceName: 'dummyJsonRefresh'),
+      ),
     );
     gh.lazySingleton<_i165.TokenStorage>(
       () => _i165.SecureTokenStorage(gh<_i558.FlutterSecureStorage>()),
@@ -69,6 +78,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.settingsBox,
       instanceName: 'settings',
       preResolve: true,
+    );
+    gh.lazySingleton<_i763.NetworkInfo>(
+      () => _i763.ConnectivityNetworkInfo(
+        gh<_i895.Connectivity>(),
+        gh<_i56.InternetProbe>(),
+      ),
     );
     gh.lazySingleton<_i286.AuthInterceptor>(
       () => _i286.AuthInterceptor(
@@ -109,6 +124,6 @@ extension GetItInjectableX on _i174.GetIt {
   }
 }
 
-class _$StorageModule extends _i94.StorageModule {}
-
 class _$NetworkModule extends _i649.NetworkModule {}
+
+class _$StorageModule extends _i94.StorageModule {}

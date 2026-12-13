@@ -1,3 +1,4 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -27,4 +28,8 @@ abstract class NetworkModule {
   @lazySingleton
   @Named(DioNames.mockApi)
   Dio get mockApiDio => createDio(ApiConfig.mockApiBaseUrl);
+
+  /// События подключения от ОС (см. `ConnectivityNetworkInfo`).
+  @lazySingleton
+  Connectivity get connectivity => Connectivity();
 }

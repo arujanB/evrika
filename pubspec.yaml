@@ -25,6 +25,7 @@ dependencies:
   # Сеть
   dio: ^5.11.1
   retrofit: ^4.10.0
+  connectivity_plus: ^7.3.2
 
   # Модели
   freezed_annotation: ^3.1.0
