@@ -4,4 +4,10 @@ abstract final class HiveBoxes {
 
   /// Кэш профиля вошедшего пользователя (для офлайна).
   static const String auth = 'auth';
+
+  /// Кэш справочника категорий.
+  static const String catalog = 'catalog';
+
+  /// Кэш товаров: первые страницы списков и просмотренные карточки.
+  static const String products = 'products';
 }

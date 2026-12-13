@@ -13,6 +13,8 @@
 import 'package:connectivity_plus/connectivity_plus.dart' as _i895;
 import 'package:dio/dio.dart' as _i361;
 import 'package:evrika_shop/core/network/auth_session_events.dart' as _i706;
+import 'package:evrika_shop/core/network/content/content_remote_data_source.dart'
+    as _i81;
 import 'package:evrika_shop/core/network/interceptors/auth_interceptor.dart'
     as _i286;
 import 'package:evrika_shop/core/network/internet_probe.dart' as _i56;
@@ -21,6 +23,7 @@ import 'package:evrika_shop/core/network/network_module.dart' as _i649;
 import 'package:evrika_shop/core/router/app_router.dart' as _i267;
 import 'package:evrika_shop/core/storage/storage_module.dart' as _i94;
 import 'package:evrika_shop/core/storage/token_storage.dart' as _i165;
+import 'package:evrika_shop/core/utils/clock.dart' as _i512;
 import 'package:evrika_shop/features/auth/data/datasources/auth_local_data_source.dart'
     as _i761;
 import 'package:evrika_shop/features/auth/data/datasources/auth_remote_data_source.dart'
@@ -45,6 +48,18 @@ import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart'
     as _i710;
 import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart'
     as _i59;
+import 'package:evrika_shop/features/catalog/data/datasources/catalog_local_data_source.dart'
+    as _i876;
+import 'package:evrika_shop/features/catalog/data/repositories/category_repository_impl.dart'
+    as _i1057;
+import 'package:evrika_shop/features/catalog/domain/repositories/category_repository.dart'
+    as _i980;
+import 'package:evrika_shop/features/catalog/domain/usecases/fetch_categories.dart'
+    as _i875;
+import 'package:evrika_shop/features/catalog/domain/usecases/get_cached_categories.dart'
+    as _i269;
+import 'package:evrika_shop/features/catalog/domain/usecases/get_category.dart'
+    as _i1000;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
     as _i231;
 import 'package:evrika_shop/features/settings/data/repositories/settings_repository_impl.dart'
@@ -81,9 +96,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
+    gh.lazySingleton<_i512.Clock>(() => const _i512.Clock());
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonRefreshDio,
       instanceName: 'dummyJsonRefresh',
+    );
+    await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.catalogBox,
+      instanceName: 'catalog',
+      preResolve: true,
+    );
+    await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.productsBox,
+      instanceName: 'products',
+      preResolve: true,
     );
     gh.lazySingleton<_i56.InternetProbe>(
       () => _i56.HttpInternetProbe(
@@ -101,6 +127,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.settingsBox,
       instanceName: 'settings',
       preResolve: true,
+    );
+    gh.lazySingleton<_i81.ContentRemoteDataSource>(
+      () =>
+          _i81.ContentRemoteDataSource(gh<_i361.Dio>(instanceName: 'mockApi')),
     );
     await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.authBox,
@@ -120,9 +150,30 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i706.AuthSessionEvents>(),
       ),
     );
+    gh.lazySingleton<_i876.CatalogLocalDataSource>(
+      () => _i876.CatalogLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'catalog'),
+      ),
+    );
+    gh.lazySingleton<_i980.CategoryRepository>(
+      () => _i1057.CategoryRepositoryImpl(
+        gh<_i81.ContentRemoteDataSource>(),
+        gh<_i876.CatalogLocalDataSource>(),
+        gh<_i512.Clock>(),
+      ),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonDio(gh<_i286.AuthInterceptor>()),
       instanceName: 'dummyJson',
+    );
+    gh.factory<_i875.FetchCategories>(
+      () => _i875.FetchCategories(gh<_i980.CategoryRepository>()),
+    );
+    gh.factory<_i269.GetCachedCategories>(
+      () => _i269.GetCachedCategories(gh<_i980.CategoryRepository>()),
+    );
+    gh.factory<_i1000.GetCategory>(
+      () => _i1000.GetCategory(gh<_i980.CategoryRepository>()),
     );
     gh.lazySingleton<_i58.AuthRemoteDataSource>(
       () => _i58.AuthRemoteDataSource(gh<_i361.Dio>(instanceName: 'dummyJson')),
