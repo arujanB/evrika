@@ -648,4 +648,50 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get shipmentStepUpcoming => 'алда';
+
+  @override
+  String get orderPay => 'Тапсырысты төлеу';
+
+  @override
+  String orderPaymentMethodInfo(String method) {
+    return 'Төлем: $method';
+  }
+
+  @override
+  String orderPickupAt(String address) {
+    return 'Өзі алып кету: $address';
+  }
+
+  @override
+  String orderDeliveryTo(String address) {
+    return 'Жеткізу: $address';
+  }
+
+  @override
+  String shipmentTitle(String number) {
+    return '$number жөнелтім';
+  }
+
+  @override
+  String shipmentDc(String city) {
+    return '$city ТО';
+  }
+
+  @override
+  String get dcAlmaty => 'Алматы';
+
+  @override
+  String get dcAstana => 'Астана';
+
+  @override
+  String get dcShymkent => 'Шымкент';
+
+  @override
+  String orderItemLine(int quantity, int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$quantity × $priceString ₸';
+  }
 }

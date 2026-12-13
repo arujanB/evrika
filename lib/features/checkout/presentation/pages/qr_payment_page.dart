@@ -20,12 +20,20 @@ import '../widgets/payment_messages.dart';
 /// Оплата по QR. [QrPaymentCubit] даёт роутер; при уходе с экрана
 /// cubit закрывается, и таймеры с опросом останавливаются.
 class QrPaymentPage extends StatelessWidget {
-  const QrPaymentPage({super.key, required this.orderId});
+  const QrPaymentPage({super.key, required this.orderId, this.repay = false});
 
   final String orderId;
 
+  /// Оплата со страницы заказа (`?repay=1`): корзину не трогаем,
+  /// после оплаты идём к заказу.
+  final bool repay;
+
   Future<void> _onPaid(BuildContext context) async {
     final router = GoRouter.of(context);
+    if (repay) {
+      router.go(AppRoutes.orderDetails(orderId));
+      return;
+    }
     await context.read<CartCubit>().clear();
     router.go(AppRoutes.checkoutSuccess(orderId));
   }

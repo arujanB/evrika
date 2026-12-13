@@ -879,5 +879,79 @@
   "shipmentStepUpcoming": "впереди",
   "@shipmentStepUpcoming": {
     "description": "Для экранного диктора: статус ещё впереди"
+  },
+  "orderPay": "Оплатить заказ",
+  "@orderPay": {
+    "description": "Кнопка оплаты неоплаченного заказа"
+  },
+  "orderPaymentMethodInfo": "Оплата: {method}",
+  "@orderPaymentMethodInfo": {
+    "description": "Способ оплаты в деталях заказа",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPickupAt": "Самовывоз: {address}",
+  "@orderPickupAt": {
+    "description": "Способ получения — самовывоз из магазина",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveryTo": "Доставка: {address}",
+  "@orderDeliveryTo": {
+    "description": "Способ получения — доставка по адресу",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "shipmentTitle": "Отправление {number}",
+  "@shipmentTitle": {
+    "description": "Заголовок отправления, номер вида 12-1",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shipmentDc": "РЦ {city}",
+  "@shipmentDc": {
+    "description": "Распределительный центр, откуда едет отправление",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "dcAlmaty": "Алматы",
+  "@dcAlmaty": {
+    "description": "Город РЦ dc-almaty"
+  },
+  "dcAstana": "Астана",
+  "@dcAstana": {
+    "description": "Город РЦ dc-astana"
+  },
+  "dcShymkent": "Шымкент",
+  "@dcShymkent": {
+    "description": "Город РЦ dc-shymkent"
+  },
+  "orderItemLine": "{quantity} × {price} ₸",
+  "@orderItemLine": {
+    "description": "Количество и цена товара в отправлении",
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

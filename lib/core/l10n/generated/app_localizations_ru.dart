@@ -653,4 +653,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shipmentStepUpcoming => 'впереди';
+
+  @override
+  String get orderPay => 'Оплатить заказ';
+
+  @override
+  String orderPaymentMethodInfo(String method) {
+    return 'Оплата: $method';
+  }
+
+  @override
+  String orderPickupAt(String address) {
+    return 'Самовывоз: $address';
+  }
+
+  @override
+  String orderDeliveryTo(String address) {
+    return 'Доставка: $address';
+  }
+
+  @override
+  String shipmentTitle(String number) {
+    return 'Отправление $number';
+  }
+
+  @override
+  String shipmentDc(String city) {
+    return 'РЦ $city';
+  }
+
+  @override
+  String get dcAlmaty => 'Алматы';
+
+  @override
+  String get dcAstana => 'Астана';
+
+  @override
+  String get dcShymkent => 'Шымкент';
+
+  @override
+  String orderItemLine(int quantity, int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$quantity × $priceString ₸';
+  }
 }

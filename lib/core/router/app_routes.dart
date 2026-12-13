@@ -7,6 +7,9 @@ abstract final class AppRoutes {
   static const String orders = '/orders';
   static const String profile = '/profile';
 
+  /// Заказ внутри вкладки «Заказы»: `/orders/12`. Параметр — [orderIdParam].
+  static String orderDetails(String orderId) => '$orders/$orderId';
+
   /// Товары категории внутри вкладки «Каталог»: `/catalog/tv`.
   static const String categoryIdParam = 'categoryId';
   static String categoryProducts(String categoryId) => '$catalog/$categoryId';
@@ -42,8 +45,17 @@ abstract final class AppRoutes {
   static const String checkoutCardPath = '$checkout/card/:$orderIdParam';
   static const String checkoutQrPath = '$checkout/qr/:$orderIdParam';
   static const String checkoutSuccessPath = '$checkout/success/:$orderIdParam';
-  static String checkoutCard(String orderId) => '$checkout/card/$orderId';
-  static String checkoutQr(String orderId) => '$checkout/qr/$orderId';
+
+  /// [repay] — оплата уже созданного заказа со страницы заказа:
+  /// корзину не чистим, после оплаты возвращаемся к заказу.
+  static const String repayParam = 'repay';
+  static String checkoutCard(String orderId, {bool repay = false}) =>
+      _withRepay('$checkout/card/$orderId', repay);
+  static String checkoutQr(String orderId, {bool repay = false}) =>
+      _withRepay('$checkout/qr/$orderId', repay);
+  static String _withRepay(String path, bool repay) => repay
+      ? Uri(path: path, queryParameters: {repayParam: '1'}).toString()
+      : path;
   static String checkoutSuccess(String orderId) => '$checkout/success/$orderId';
 
   /// Куда вернуться после входа: `/login?from=/orders`.

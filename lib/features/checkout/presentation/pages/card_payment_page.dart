@@ -17,9 +17,13 @@ import '../widgets/payment_messages.dart';
 
 /// Оплата картой. [CardPaymentCubit] даёт роутер.
 class CardPaymentPage extends StatefulWidget {
-  const CardPaymentPage({super.key, required this.orderId});
+  const CardPaymentPage({super.key, required this.orderId, this.repay = false});
 
   final String orderId;
+
+  /// Оплата со страницы заказа (`?repay=1`): корзину не трогаем —
+  /// там уже могут быть новые товары, — а после оплаты идём к заказу.
+  final bool repay;
 
   @override
   State<CardPaymentPage> createState() => _CardPaymentPageState();
@@ -49,6 +53,10 @@ class _CardPaymentPageState extends State<CardPaymentPage> {
 
   Future<void> _onPaid() async {
     final router = GoRouter.of(context);
+    if (widget.repay) {
+      router.go(AppRoutes.orderDetails(widget.orderId));
+      return;
+    }
     await context.read<CartCubit>().clear();
     router.go(AppRoutes.checkoutSuccess(widget.orderId));
   }

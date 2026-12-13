@@ -17,6 +17,7 @@ import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:evrika_shop/features/catalog/domain/entities/category.dart';
+import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,12 +93,13 @@ Future<Widget> buildTestApp({
   User? user,
   List<Category>? categories,
   List<CartItem> cartItems = const [],
+  List<Order> orders = const [],
   AppLanguage language = AppLanguage.ru,
   Stream<void> sessionExpired = const Stream.empty(),
 }) async {
   registerTestCatalog(categories: categories);
   registerTestCheckout();
-  registerTestOrders();
+  registerTestOrders(orders: orders);
   final auth = await buildTestAuthCubit(
     user: user,
     sessionExpired: sessionExpired,

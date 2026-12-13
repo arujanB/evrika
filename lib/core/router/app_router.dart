@@ -23,7 +23,9 @@ import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/checkout/presentation/pages/qr_payment_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/orders/presentation/cubit/order_details_cubit.dart';
 import '../../features/orders/presentation/cubit/orders_cubit.dart';
+import '../../features/orders/presentation/pages/order_details_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/product/presentation/cubit/product_details_cubit.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
@@ -101,7 +103,7 @@ class AppRouter {
           final String id = _orderId(state);
           return BlocProvider(
             create: (_) => getIt<CardPaymentCubit>()..load(id),
-            child: CardPaymentPage(orderId: id),
+            child: CardPaymentPage(orderId: id, repay: _repay(state)),
           );
         },
       ),
@@ -111,7 +113,7 @@ class AppRouter {
           final String id = _orderId(state);
           return BlocProvider(
             create: (_) => getIt<QrPaymentCubit>()..start(id),
-            child: QrPaymentPage(orderId: id),
+            child: QrPaymentPage(orderId: id, repay: _repay(state)),
           );
         },
       ),
@@ -162,6 +164,18 @@ class AppRouter {
               },
               child: const OrdersPage(),
             ),
+            routes: [
+              GoRoute(
+                path: ':${AppRoutes.orderIdParam}',
+                builder: (context, state) {
+                  final String id = _orderId(state);
+                  return BlocProvider(
+                    create: (_) => getIt<OrderDetailsCubit>()..load(id),
+                    child: OrderDetailsPage(orderId: id),
+                  );
+                },
+              ),
+            ],
           ),
           _branch(
             AppRoutes.profile,
@@ -192,6 +206,9 @@ class AppRouter {
 
   static String _orderId(GoRouterState state) =>
       state.pathParameters[AppRoutes.orderIdParam] ?? '';
+
+  static bool _repay(GoRouterState state) =>
+      state.uri.queryParameters[AppRoutes.repayParam] == '1';
 
   static String? _from(GoRouterState state) =>
       safeFrom(state.uri.queryParameters[AppRoutes.fromParam]);

@@ -136,6 +136,8 @@ import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart'
     as _i784;
 import 'package:evrika_shop/features/orders/domain/usecases/watch_orders_changes.dart'
     as _i804;
+import 'package:evrika_shop/features/orders/presentation/cubit/order_details_cubit.dart'
+    as _i137;
 import 'package:evrika_shop/features/orders/presentation/cubit/orders_cubit.dart'
     as _i160;
 import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
@@ -495,6 +497,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i132.SimulateQrBankPayment>(
       () => _i132.SimulateQrBankPayment(gh<_i894.PaymentRepository>()),
+    );
+    gh.factory<_i137.OrderDetailsCubit>(
+      () => _i137.OrderDetailsCubit(
+        gh<_i541.GetCachedOrder>(),
+        gh<_i617.FetchOrder>(),
+        gh<_i821.WatchNetworkStatus>(),
+        gh<_i804.WatchOrdersChanges>(),
+      ),
     );
     gh.factory<_i574.QrPaymentCubit>(
       () => _i574.QrPaymentCubit(

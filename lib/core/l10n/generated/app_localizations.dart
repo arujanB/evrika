@@ -1141,6 +1141,66 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'впереди'**
   String get shipmentStepUpcoming;
+
+  /// Кнопка оплаты неоплаченного заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплатить заказ'**
+  String get orderPay;
+
+  /// Способ оплаты в деталях заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата: {method}'**
+  String orderPaymentMethodInfo(String method);
+
+  /// Способ получения — самовывоз из магазина
+  ///
+  /// In ru, this message translates to:
+  /// **'Самовывоз: {address}'**
+  String orderPickupAt(String address);
+
+  /// Способ получения — доставка по адресу
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставка: {address}'**
+  String orderDeliveryTo(String address);
+
+  /// Заголовок отправления, номер вида 12-1
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправление {number}'**
+  String shipmentTitle(String number);
+
+  /// Распределительный центр, откуда едет отправление
+  ///
+  /// In ru, this message translates to:
+  /// **'РЦ {city}'**
+  String shipmentDc(String city);
+
+  /// Город РЦ dc-almaty
+  ///
+  /// In ru, this message translates to:
+  /// **'Алматы'**
+  String get dcAlmaty;
+
+  /// Город РЦ dc-astana
+  ///
+  /// In ru, this message translates to:
+  /// **'Астана'**
+  String get dcAstana;
+
+  /// Город РЦ dc-shymkent
+  ///
+  /// In ru, this message translates to:
+  /// **'Шымкент'**
+  String get dcShymkent;
+
+  /// Количество и цена товара в отправлении
+  ///
+  /// In ru, this message translates to:
+  /// **'{quantity} × {price} ₸'**
+  String orderItemLine(int quantity, int price);
 }
 
 class _AppLocalizationsDelegate

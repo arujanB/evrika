@@ -87,3 +87,35 @@ List<String> shipmentDetailLines(
     l10n.shipmentDeliveredInfo(deliveredAt),
   ],
 };
+
+/// Город РЦ из ARB по id. Незнакомый id показываем как есть.
+String dcCity(AppLocalizations l10n, String dcId) => switch (dcId) {
+  'dc-almaty' => l10n.dcAlmaty,
+  'dc-astana' => l10n.dcAstana,
+  'dc-shymkent' => l10n.dcShymkent,
+  _ => dcId,
+};
+
+/// Способ оплаты: «Картой онлайн», «По QR-коду», «При получении».
+String paymentMethodLabel(AppLocalizations l10n, PaymentMethod method) =>
+    switch (method) {
+      PaymentMethod.card => l10n.paymentCard,
+      PaymentMethod.qr => l10n.paymentQr,
+      PaymentMethod.cash => l10n.paymentCash,
+    };
+
+/// «Самовывоз: адрес» / «Доставка: адрес». Адреса нет — просто способ.
+String receiveMethodLabel(AppLocalizations l10n, Order order) {
+  switch (order.deliveryType) {
+    case DeliveryType.pickup:
+      final String? address = order.storeAddress;
+      return address == null
+          ? l10n.deliveryPickup
+          : l10n.orderPickupAt(address);
+    case DeliveryType.delivery:
+      final String? address = order.address;
+      return address == null
+          ? l10n.deliveryCourier
+          : l10n.orderDeliveryTo(address);
+  }
+}

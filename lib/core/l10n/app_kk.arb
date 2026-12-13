@@ -173,5 +173,15 @@
   "shipmentStatusTime": "{time}",
   "shipmentStepDone": "өтті",
   "shipmentStepCurrent": "ағымдағы мәртебе",
-  "shipmentStepUpcoming": "алда"
+  "shipmentStepUpcoming": "алда",
+  "orderPay": "Тапсырысты төлеу",
+  "orderPaymentMethodInfo": "Төлем: {method}",
+  "orderPickupAt": "Өзі алып кету: {address}",
+  "orderDeliveryTo": "Жеткізу: {address}",
+  "shipmentTitle": "{number} жөнелтім",
+  "shipmentDc": "{city} ТО",
+  "dcAlmaty": "Алматы",
+  "dcAstana": "Астана",
+  "dcShymkent": "Шымкент",
+  "orderItemLine": "{quantity} × {price} ₸"
 }
