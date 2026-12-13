@@ -1,5 +1,7 @@
 import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
+import 'package:evrika_shop/features/auth/presentation/pages/login_page.dart';
 import 'package:evrika_shop/features/catalog/presentation/pages/catalog_page.dart';
+import 'package:evrika_shop/features/checkout/presentation/pages/checkout_page.dart';
 import 'package:evrika_shop/features/home/presentation/pages/home_page.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -81,5 +83,48 @@ void main() {
       find.descendant(of: find.byType(NavigationBar), matching: find.text('5')),
       findsOneWidget,
     );
+  });
+
+  group('«Оформить заказ»', () {
+    const item = CartItem(
+      productId: 1,
+      title: 'A',
+      price: 100,
+      stock: 5,
+      dcId: 'dc-almaty',
+      quantity: 1,
+    );
+
+    Future<void> openCartAndCheckout(WidgetTester tester) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Корзина'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Оформить заказ'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('вошедший попадает на оформление', (tester) async {
+      await tester.pumpWidget(
+        await buildTestApp(user: testUser, cartItems: const [item]),
+      );
+      await tester.pumpAndSettle();
+
+      await openCartAndCheckout(tester);
+
+      expect(find.byType(CheckoutPage), findsOneWidget);
+    });
+
+    testWidgets('гость попадает на вход', (tester) async {
+      await tester.pumpWidget(await buildTestApp(cartItems: const [item]));
+      await tester.pumpAndSettle();
+
+      await openCartAndCheckout(tester);
+
+      expect(find.byType(LoginPage), findsOneWidget);
+    });
   });
 }

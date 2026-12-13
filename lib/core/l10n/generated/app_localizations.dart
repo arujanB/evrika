@@ -607,6 +607,72 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Больше нет на складе'**
   String get cartMaxStock;
+
+  /// Пустая корзина
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина пуста'**
+  String get cartEmpty;
+
+  /// Кнопка в пустой корзине
+  ///
+  /// In ru, this message translates to:
+  /// **'В каталог'**
+  String get cartToCatalog;
+
+  /// Строка итогов: сколько штук и сумма без скидки
+  ///
+  /// In ru, this message translates to:
+  /// **'Товары, {count} шт.'**
+  String cartItemsCount(int count);
+
+  /// Строка итогов: скидка
+  ///
+  /// In ru, this message translates to:
+  /// **'Скидка'**
+  String get cartDiscount;
+
+  /// Сумма скидки со знаком минус
+  ///
+  /// In ru, this message translates to:
+  /// **'−{price} ₸'**
+  String priceMinusTenge(int price);
+
+  /// Строка итогов: к оплате
+  ///
+  /// In ru, this message translates to:
+  /// **'Итого'**
+  String get cartTotal;
+
+  /// Кнопка перехода к оформлению заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Оформить заказ'**
+  String get cartCheckout;
+
+  /// Заголовок диалога удаления из корзины
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить товар?'**
+  String get cartRemoveTitle;
+
+  /// Текст диалога удаления из корзины
+  ///
+  /// In ru, this message translates to:
+  /// **'«{title}» будет удалён из корзины'**
+  String cartRemoveMessage(String title);
+
+  /// Кнопка подтверждения удаления и подпись под свайпом
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get cartRemove;
+
+  /// Заголовок экрана оформления заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Оформление заказа'**
+  String get checkoutTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -84,5 +84,16 @@
   "cartSaveError": "Себетті сақтау мүмкін болмады",
   "cartAddToCart": "Себетке",
   "cartInCart": "Себетте",
-  "cartMaxStock": "Қоймада бұдан артық жоқ"
+  "cartMaxStock": "Қоймада бұдан артық жоқ",
+  "cartEmpty": "Себет бос",
+  "cartToCatalog": "Каталогқа",
+  "cartItemsCount": "Тауарлар, {count} дана",
+  "cartDiscount": "Жеңілдік",
+  "priceMinusTenge": "−{price} ₸",
+  "cartTotal": "Барлығы",
+  "cartCheckout": "Тапсырыс беру",
+  "cartRemoveTitle": "Тауарды жою керек пе?",
+  "cartRemoveMessage": "«{title}» себеттен жойылады",
+  "cartRemove": "Жою",
+  "checkoutTitle": "Тапсырысты рәсімдеу"
 }

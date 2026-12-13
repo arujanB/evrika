@@ -293,4 +293,47 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get cartMaxStock => 'Қоймада бұдан артық жоқ';
+
+  @override
+  String get cartEmpty => 'Себет бос';
+
+  @override
+  String get cartToCatalog => 'Каталогқа';
+
+  @override
+  String cartItemsCount(int count) {
+    return 'Тауарлар, $count дана';
+  }
+
+  @override
+  String get cartDiscount => 'Жеңілдік';
+
+  @override
+  String priceMinusTenge(int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '−$priceString ₸';
+  }
+
+  @override
+  String get cartTotal => 'Барлығы';
+
+  @override
+  String get cartCheckout => 'Тапсырыс беру';
+
+  @override
+  String get cartRemoveTitle => 'Тауарды жою керек пе?';
+
+  @override
+  String cartRemoveMessage(String title) {
+    return '«$title» себеттен жойылады';
+  }
+
+  @override
+  String get cartRemove => 'Жою';
+
+  @override
+  String get checkoutTitle => 'Тапсырысты рәсімдеу';
 }

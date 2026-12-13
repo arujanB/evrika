@@ -388,5 +388,65 @@
   "cartMaxStock": "Больше нет на складе",
   "@cartMaxStock": {
     "description": "Подсказка: в корзине уже весь остаток товара"
+  },
+  "cartEmpty": "Корзина пуста",
+  "@cartEmpty": {
+    "description": "Пустая корзина"
+  },
+  "cartToCatalog": "В каталог",
+  "@cartToCatalog": {
+    "description": "Кнопка в пустой корзине"
+  },
+  "cartItemsCount": "Товары, {count} шт.",
+  "@cartItemsCount": {
+    "description": "Строка итогов: сколько штук и сумма без скидки",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartDiscount": "Скидка",
+  "@cartDiscount": {
+    "description": "Строка итогов: скидка"
+  },
+  "priceMinusTenge": "−{price} ₸",
+  "@priceMinusTenge": {
+    "description": "Сумма скидки со знаком минус",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "cartTotal": "Итого",
+  "@cartTotal": {
+    "description": "Строка итогов: к оплате"
+  },
+  "cartCheckout": "Оформить заказ",
+  "@cartCheckout": {
+    "description": "Кнопка перехода к оформлению заказа"
+  },
+  "cartRemoveTitle": "Удалить товар?",
+  "@cartRemoveTitle": {
+    "description": "Заголовок диалога удаления из корзины"
+  },
+  "cartRemoveMessage": "«{title}» будет удалён из корзины",
+  "@cartRemoveMessage": {
+    "description": "Текст диалога удаления из корзины",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "cartRemove": "Удалить",
+  "@cartRemove": {
+    "description": "Кнопка подтверждения удаления и подпись под свайпом"
+  },
+  "checkoutTitle": "Оформление заказа",
+  "@checkoutTitle": {
+    "description": "Заголовок экрана оформления заказа"
   }
 }

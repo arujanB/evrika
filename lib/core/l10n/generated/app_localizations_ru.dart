@@ -292,4 +292,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cartMaxStock => 'Больше нет на складе';
+
+  @override
+  String get cartEmpty => 'Корзина пуста';
+
+  @override
+  String get cartToCatalog => 'В каталог';
+
+  @override
+  String cartItemsCount(int count) {
+    return 'Товары, $count шт.';
+  }
+
+  @override
+  String get cartDiscount => 'Скидка';
+
+  @override
+  String priceMinusTenge(int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '−$priceString ₸';
+  }
+
+  @override
+  String get cartTotal => 'Итого';
+
+  @override
+  String get cartCheckout => 'Оформить заказ';
+
+  @override
+  String get cartRemoveTitle => 'Удалить товар?';
+
+  @override
+  String cartRemoveMessage(String title) {
+    return '«$title» будет удалён из корзины';
+  }
+
+  @override
+  String get cartRemove => 'Удалить';
+
+  @override
+  String get checkoutTitle => 'Оформление заказа';
 }

@@ -31,7 +31,7 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
 
-  /// Оформление заказа. Маршрута пока нет, но путь уже защищён
+  /// Оформление заказа на весь экран. Путь защищён
   /// (см. `auth_guard.dart`): нужен вход.
   static const String checkout = '/checkout';
 

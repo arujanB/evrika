@@ -15,6 +15,7 @@ import '../../features/catalog/presentation/cubit/categories_cubit.dart';
 import '../../features/catalog/presentation/cubit/category_products_cubit.dart';
 import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/catalog/presentation/pages/category_products_page.dart';
+import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/product/presentation/cubit/product_details_cubit.dart';
@@ -78,6 +79,11 @@ class AppRouter {
             child: const ProductDetailsPage(),
           );
         },
+      ),
+      // Оформление заказа — на весь экран. Гостя redirect уводит на вход.
+      GoRoute(
+        path: AppRoutes.checkout,
+        builder: (context, state) => const CheckoutPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
