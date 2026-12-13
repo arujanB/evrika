@@ -6,8 +6,8 @@ Flutter-приложение магазина техники: каталог, к
 
 | Что | Ссылка |
 |---|---|
-| Release APK | _TODO: ссылка на APK_ |
-| Видео-демо | _TODO: ссылка на видео_ |
+| Release APK | [app-release.apk (v1.0.0)](https://github.com/arujanB/evrika/releases/download/v1.0.0/app-release.apk) |
+| Видео-демо | [Google Drive](https://drive.google.com/file/d/1Z5246N3sjKJ6KB9M2EKQ2R1bqFnex_Ro/view?usp=sharing) |
 | AI-log (работа с агентом) | [`docs/ai-log.md`](docs/ai-log.md) |
 | Правила для агента | [`CLAUDE.md`](CLAUDE.md) |
 
