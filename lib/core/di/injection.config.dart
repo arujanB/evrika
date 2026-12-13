@@ -10,6 +10,8 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:dio/dio.dart' as _i361;
+import 'package:evrika_shop/core/network/network_module.dart' as _i649;
 import 'package:evrika_shop/core/router/app_router.dart' as _i267;
 import 'package:evrika_shop/core/storage/storage_module.dart' as _i94;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
@@ -37,8 +39,17 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final networkModule = _$NetworkModule();
     final storageModule = _$StorageModule();
     gh.singleton<_i267.AppRouter>(() => _i267.AppRouter());
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.mockApiDio,
+      instanceName: 'mockApi',
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.dummyJsonDio,
+      instanceName: 'dummyJson',
+    );
     await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.settingsBox,
       instanceName: 'settings',
@@ -71,5 +82,7 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
+
+class _$NetworkModule extends _i649.NetworkModule {}
 
 class _$StorageModule extends _i94.StorageModule {}
