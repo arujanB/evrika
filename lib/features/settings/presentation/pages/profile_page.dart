@@ -34,8 +34,9 @@ class ProfilePage extends StatelessWidget {
               title: Text(l10n.profileSignIn),
               subtitle: Text(l10n.profileGuestHint),
               trailing: const Icon(Icons.chevron_right),
-              // После входа роутер вернёт обратно в профиль.
-              onTap: () => context.push(
+              // Только go, не push: redirect видит лишь адрес, открытый
+              // через go, и после входа сам вернёт в профиль (см. AppRoutes.login).
+              onTap: () => context.go(
                 AppRoutes.withFrom(AppRoutes.login, AppRoutes.profile),
               ),
             ),

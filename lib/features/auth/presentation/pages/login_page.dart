@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/router/auth_guard.dart';
 import '../../../../ui_kit/ui_kit.dart';
 import '../../domain/demo_account.dart';
 import '../cubit/auth_cubit.dart';
@@ -48,13 +49,14 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  /// Открыли поверх другого экрана — назад; пришли через redirect — домой.
+  /// Вход всегда открыт через `go`, возвращаться некуда: идём на [from].
+  /// Защищённый [from] (например, `/orders`) снова привёл бы на вход,
+  /// поэтому тогда — на главную.
   void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.home);
-    }
+    final String? from = widget.from;
+    final bool canReturn =
+        from != null && !isProtectedPath(Uri.parse(from).path);
+    context.go(canReturn ? from : AppRoutes.home);
   }
 
   @override

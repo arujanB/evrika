@@ -13,6 +13,12 @@ abstract final class AppRoutes {
   static const String settings = '$profile/$settingsSegment';
 
   /// Вход и регистрация открываются на весь экран, без нижней панели.
+  ///
+  /// Вход открывать только через `context.go`, не `push`: go_router передаёт
+  /// в redirect адрес, открытый через `go`, а экраны из `push` в нём не видны.
+  /// Иначе после входа redirect не уведёт с экрана входа, а следующий `push`
+  /// продублирует страницу в стеке. Регистрацию можно `push` поверх входа:
+  /// под ней в адресе остаётся `/login`.
   static const String login = '/login';
   static const String register = '/register';
 
