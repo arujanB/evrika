@@ -81,6 +81,8 @@ import 'package:evrika_shop/features/product/domain/usecases/get_cached_product.
     as _i431;
 import 'package:evrika_shop/features/product/domain/usecases/get_cached_products.dart'
     as _i341;
+import 'package:evrika_shop/features/product/presentation/cubit/product_details_cubit.dart'
+    as _i509;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
     as _i231;
 import 'package:evrika_shop/features/settings/data/repositories/settings_repository_impl.dart'
@@ -268,6 +270,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i728.SaveThemeMode>(
       () => _i728.SaveThemeMode(gh<_i548.SettingsRepository>()),
+    );
+    gh.factory<_i509.ProductDetailsCubit>(
+      () => _i509.ProductDetailsCubit(
+        gh<_i431.GetCachedProduct>(),
+        gh<_i330.FetchProduct>(),
+        gh<_i821.WatchNetworkStatus>(),
+      ),
     );
     gh.factory<_i1028.SettingsCubit>(
       () => _i1028.SettingsCubit(

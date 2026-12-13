@@ -215,4 +215,65 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get catalogNoProducts => 'Бұл санатта әзірге тауар жоқ';
+
+  @override
+  String get stockIn => 'Қоймада бар';
+
+  @override
+  String stockLow(int count) {
+    return '$count дана қалды';
+  }
+
+  @override
+  String get stockOut => 'Қоймада жоқ';
+
+  @override
+  String get productDescription => 'Сипаттама';
+
+  @override
+  String get productSpecs => 'Сипаттамалары';
+
+  @override
+  String productPhoto(int index, int count) {
+    return '$count суреттің $index-сі';
+  }
+
+  @override
+  String get specBrand => 'Бренд';
+
+  @override
+  String get specSku => 'Артикул';
+
+  @override
+  String get specWeight => 'Салмағы';
+
+  @override
+  String get specDimensions => 'Өлшемдері';
+
+  @override
+  String get specWarranty => 'Кепілдік';
+
+  @override
+  String get specDiagonal => 'Диагональ';
+
+  @override
+  String get specResolution => 'Ажыратымдылық';
+
+  @override
+  String get specRefreshRate => 'Жаңарту жиілігі';
+
+  @override
+  String get specCapacity => 'Көлемі';
+
+  @override
+  String get specEnergyClass => 'Энергия тұтыну класы';
+
+  @override
+  String get specPower => 'Қуаты';
+
+  @override
+  String get specConnection => 'Қосылу';
+
+  @override
+  String get specBatteryLife => 'Батареядан жұмыс уақыты';
 }

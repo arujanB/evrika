@@ -17,6 +17,8 @@ import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/catalog/presentation/pages/category_products_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
+import '../../features/product/presentation/cubit/product_details_cubit.dart';
+import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/settings/presentation/pages/profile_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../di/injection.dart';
@@ -59,6 +61,23 @@ class AppRouter {
           create: (_) => getIt<RegisterCubit>(),
           child: RegisterPage(from: _from(state)),
         ),
+      ),
+      // Карточка товара — на весь экран, поверх вкладок: её откроют
+      // и каталог, и (позже) главная, поиск, уведомления.
+      GoRoute(
+        path: '${AppRoutes.product}/:${AppRoutes.productIdParam}',
+        builder: (context, state) {
+          // Не число — такого товара нет: репозиторий вернёт 404.
+          final int id =
+              int.tryParse(
+                state.pathParameters[AppRoutes.productIdParam] ?? '',
+              ) ??
+              0;
+          return BlocProvider(
+            create: (_) => getIt<ProductDetailsCubit>()..load(id),
+            child: const ProductDetailsPage(),
+          );
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

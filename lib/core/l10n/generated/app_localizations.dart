@@ -463,6 +463,120 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'В этой категории пока нет товаров'**
   String get catalogNoProducts;
+
+  /// Товар в наличии
+  ///
+  /// In ru, this message translates to:
+  /// **'В наличии'**
+  String get stockIn;
+
+  /// Товара мало
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось {count} шт.'**
+  String stockLow(int count);
+
+  /// Товара нет
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет в наличии'**
+  String get stockOut;
+
+  /// Заголовок блока описания
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание'**
+  String get productDescription;
+
+  /// Заголовок блока характеристик
+  ///
+  /// In ru, this message translates to:
+  /// **'Характеристики'**
+  String get productSpecs;
+
+  /// Подпись фото галереи для экранного диктора
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото {index} из {count}'**
+  String productPhoto(int index, int count);
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Бренд'**
+  String get specBrand;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Артикул'**
+  String get specSku;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Вес'**
+  String get specWeight;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Габариты'**
+  String get specDimensions;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Гарантия'**
+  String get specWarranty;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Диагональ'**
+  String get specDiagonal;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешение'**
+  String get specResolution;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Частота обновления'**
+  String get specRefreshRate;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Объём'**
+  String get specCapacity;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Класс энергопотребления'**
+  String get specEnergyClass;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Мощность'**
+  String get specPower;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Подключение'**
+  String get specConnection;
+
+  /// Подпись характеристики товара (по key)
+  ///
+  /// In ru, this message translates to:
+  /// **'Время работы от батареи'**
+  String get specBatteryLife;
 }
 
 class _AppLocalizationsDelegate

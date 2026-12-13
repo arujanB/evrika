@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../ui_kit/ui_kit.dart';
 import '../cubit/category_products_cubit.dart';
 import '../cubit/category_products_state.dart';
@@ -10,16 +12,9 @@ import '../widgets/category_l10n.dart';
 /// Товары категории: сетка карточек, подгрузка при прокрутке.
 /// [CategoryProductsCubit] даёт роутер.
 class CategoryProductsPage extends StatelessWidget {
-  const CategoryProductsPage({
-    super.key,
-    required this.categoryId,
-    this.onProductTap,
-  });
+  const CategoryProductsPage({super.key, required this.categoryId});
 
   final String categoryId;
-
-  /// Открыть карточку товара. Задаёт роутер.
-  final ValueChanged<int>? onProductTap;
 
   /// Сколько пикселей до конца списка, когда пора грузить следующую страницу.
   static const double _loadMoreThreshold = 600;
@@ -45,7 +40,6 @@ class CategoryProductsPage extends StatelessWidget {
               icon: categoryIcon(categoryId),
             );
           }
-          final ValueChanged<int>? onProductTap = this.onProductTap;
           return Column(
             children: [
               if (state.isOffline) OfflineBanner(updatedAt: state.updatedAt),
@@ -89,9 +83,11 @@ class CategoryProductsPage extends StatelessWidget {
                                 price: product.price,
                                 oldPrice: product.oldPrice,
                                 imageUrl: product.thumbnailUrl,
-                                onTap: onProductTap == null
-                                    ? null
-                                    : () => onProductTap(product.id),
+                                // push: карточка поверх вкладок,
+                                // «назад» вернёт к списку на то же место.
+                                onTap: () => context.push(
+                                  AppRoutes.productDetails(product.id),
+                                ),
                               );
                             },
                           ),

@@ -214,4 +214,65 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogNoProducts => 'В этой категории пока нет товаров';
+
+  @override
+  String get stockIn => 'В наличии';
+
+  @override
+  String stockLow(int count) {
+    return 'Осталось $count шт.';
+  }
+
+  @override
+  String get stockOut => 'Нет в наличии';
+
+  @override
+  String get productDescription => 'Описание';
+
+  @override
+  String get productSpecs => 'Характеристики';
+
+  @override
+  String productPhoto(int index, int count) {
+    return 'Фото $index из $count';
+  }
+
+  @override
+  String get specBrand => 'Бренд';
+
+  @override
+  String get specSku => 'Артикул';
+
+  @override
+  String get specWeight => 'Вес';
+
+  @override
+  String get specDimensions => 'Габариты';
+
+  @override
+  String get specWarranty => 'Гарантия';
+
+  @override
+  String get specDiagonal => 'Диагональ';
+
+  @override
+  String get specResolution => 'Разрешение';
+
+  @override
+  String get specRefreshRate => 'Частота обновления';
+
+  @override
+  String get specCapacity => 'Объём';
+
+  @override
+  String get specEnergyClass => 'Класс энергопотребления';
+
+  @override
+  String get specPower => 'Мощность';
+
+  @override
+  String get specConnection => 'Подключение';
+
+  @override
+  String get specBatteryLife => 'Время работы от батареи';
 }

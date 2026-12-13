@@ -274,5 +274,94 @@
   "catalogNoProducts": "В этой категории пока нет товаров",
   "@catalogNoProducts": {
     "description": "Пустая категория"
+  },
+  "stockIn": "В наличии",
+  "@stockIn": {
+    "description": "Товар в наличии"
+  },
+  "stockLow": "Осталось {count} шт.",
+  "@stockLow": {
+    "description": "Товара мало",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOut": "Нет в наличии",
+  "@stockOut": {
+    "description": "Товара нет"
+  },
+  "productDescription": "Описание",
+  "@productDescription": {
+    "description": "Заголовок блока описания"
+  },
+  "productSpecs": "Характеристики",
+  "@productSpecs": {
+    "description": "Заголовок блока характеристик"
+  },
+  "productPhoto": "Фото {index} из {count}",
+  "@productPhoto": {
+    "description": "Подпись фото галереи для экранного диктора",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "specBrand": "Бренд",
+  "@specBrand": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specSku": "Артикул",
+  "@specSku": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specWeight": "Вес",
+  "@specWeight": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specDimensions": "Габариты",
+  "@specDimensions": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specWarranty": "Гарантия",
+  "@specWarranty": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specDiagonal": "Диагональ",
+  "@specDiagonal": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specResolution": "Разрешение",
+  "@specResolution": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specRefreshRate": "Частота обновления",
+  "@specRefreshRate": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specCapacity": "Объём",
+  "@specCapacity": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specEnergyClass": "Класс энергопотребления",
+  "@specEnergyClass": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specPower": "Мощность",
+  "@specPower": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specConnection": "Подключение",
+  "@specConnection": {
+    "description": "Подпись характеристики товара (по key)"
+  },
+  "specBatteryLife": "Время работы от батареи",
+  "@specBatteryLife": {
+    "description": "Подпись характеристики товара (по key)"
   }
 }
