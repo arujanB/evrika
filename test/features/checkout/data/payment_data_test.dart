@@ -6,6 +6,7 @@ import 'package:evrika_shop/features/checkout/data/repositories/payment_reposito
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart';
 import 'package:evrika_shop/features/orders/data/models/order_dto.dart';
 import 'package:evrika_shop/features/orders/data/models/order_update_dto.dart';
+import 'package:evrika_shop/features/orders/data/orders_changes.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -32,6 +33,8 @@ void main() {
 
   setUpAll(() => registerFallbackValue(const OrderUpdateDto()));
 
+  late OrdersChanges changes;
+
   setUp(() {
     remote = _MockRemote();
     // mockapi обновляет переданные поля и отдаёт заказ целиком.
@@ -42,13 +45,17 @@ void main() {
         status: update.status ?? _stored.status,
       );
     });
+    changes = OrdersChanges();
     repository = PaymentRepositoryImpl(
       FakeAcquirerDataSource(remote, bankDelay: Duration.zero),
+      changes,
     );
   });
 
   test('обычная карта → PUT paid + processing → paid', () async {
+    final changed = expectLater(changes.stream, emits(null));
     final result = await repository.payByCard('12', '4242424242424242');
+    await changed;
 
     expect((result as Success<PaymentStatus>).value, PaymentStatus.paid);
     verify(

@@ -1,11 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:evrika_shop/core/error/failure.dart';
 import 'package:evrika_shop/core/error/result.dart';
+import 'package:evrika_shop/core/storage/cache_codec.dart';
+import 'package:evrika_shop/core/storage/cached.dart';
 import 'package:evrika_shop/core/utils/clock.dart';
 import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
+import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart';
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart';
+import 'package:evrika_shop/features/orders/data/logistics/logistics_simulator.dart';
 import 'package:evrika_shop/features/orders/data/models/order_dto.dart';
 import 'package:evrika_shop/features/orders/data/models/order_update_dto.dart';
+import 'package:evrika_shop/features/orders/data/orders_changes.dart';
 import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_draft.dart';
@@ -16,6 +21,8 @@ import 'package:mocktail/mocktail.dart';
 import '../../../helpers/dio_errors.dart';
 
 class _MockRemote extends Mock implements OrdersRemoteDataSource {}
+
+class _MockLocal extends Mock implements OrdersLocalDataSource {}
 
 class _MockClock extends Mock implements Clock {}
 
@@ -63,8 +70,22 @@ const _draft = OrderDraft(
 OrderDto _echo(Invocation inv) =>
     (inv.positionalArguments.single as OrderDto).copyWith(id: '12');
 
+/// Сохранённый на сервере заказ (как вернул бы mockapi).
+OrderDto _stored({
+  String id = '12',
+  int userId = 1,
+  String paymentStatus = 'paid',
+  DateTime? createdAt,
+}) => OrderRepositoryImpl.buildOrderDto(
+  _draft.copyWith(userId: userId),
+  createdAt ?? _now,
+).copyWith(id: id, paymentStatus: paymentStatus, status: 'processing');
+
 void main() {
   late _MockRemote remote;
+  late _MockLocal local;
+  late _MockClock clock;
+  late OrdersChanges changes;
   late OrderRepositoryImpl repository;
 
   setUpAll(() {
@@ -74,9 +95,20 @@ void main() {
 
   setUp(() {
     remote = _MockRemote();
-    final clock = _MockClock();
+    local = _MockLocal();
+    clock = _MockClock();
+    changes = OrdersChanges();
     when(clock.now).thenReturn(_now);
-    repository = OrderRepositoryImpl(remote, clock);
+    when(() => local.writeList(any(), any())).thenAnswer((_) async {});
+    when(() => local.writeItem(any(), any())).thenAnswer((_) async {});
+    when(() => local.readAllLists()).thenReturn(const []);
+    repository = OrderRepositoryImpl(
+      remote,
+      local,
+      const LogisticsSimulator(),
+      changes,
+      clock,
+    );
   });
 
   group('buildOrderDto (имитация сервера)', () {
@@ -168,29 +200,34 @@ void main() {
   });
 
   group('createOrder', () {
-    test('POST → entity с id от mockapi', () async {
-      when(() => remote.createOrder(any()))
-          .thenAnswer((inv) async => _echo(inv));
+    test(
+      'POST → entity с id от mockapi, событие «заказы изменились»',
+      () async {
+        when(() => remote.createOrder(any()))
+            .thenAnswer((inv) async => _echo(inv));
+        final changed = expectLater(changes.stream, emits(null));
 
-      final result = await repository.createOrder(_draft);
+        final result = await repository.createOrder(_draft);
+        await changed;
 
-      final Order order = (result as Success<Order>).value;
-      expect(order.id, '12');
-      expect(order.status, OrderStatus.awaitingPayment);
-      expect(order.paymentMethod, PaymentMethod.qr);
-      expect(order.shipments, hasLength(2));
-      expect(order.shipments.first.items.first.quantity, 1);
-      final entry = order.shipments.first.history.single;
-      expect(entry.status, ShipmentStatus.accepted);
-      // Номер заказа подставляется из id, который назначил mockapi.
-      expect(
-        entry.details,
-        ShipmentStatusDetails.accepted(
-          orderNumber: '12',
-          orderedAt: _now.toLocal(),
-        ),
-      );
-    });
+        final Order order = (result as Success<Order>).value;
+        expect(order.id, '12');
+        expect(order.status, OrderStatus.awaitingPayment);
+        expect(order.paymentMethod, PaymentMethod.qr);
+        expect(order.shipments, hasLength(2));
+        expect(order.shipments.first.items.first.quantity, 1);
+        final entry = order.shipments.first.history.single;
+        expect(entry.status, ShipmentStatus.accepted);
+        // Номер заказа подставляется из id, который назначил mockapi.
+        expect(
+          entry.details,
+          ShipmentStatusDetails.accepted(
+            orderNumber: '12',
+            orderedAt: _now.toLocal(),
+          ),
+        );
+      },
+    );
 
     test('нет сети → NetworkFailure', () async {
       when(() => remote.createOrder(any()))
@@ -313,6 +350,210 @@ void main() {
       final result = await repository.getOrder('12');
 
       expect((result as Err<Order>).failure, isA<ServerFailure>());
+    });
+  });
+
+  group('fetchOrders (сеть + кэш + логистика)', () {
+    void answerList(List<OrderDto> orders) {
+      when(
+        () => remote.getOrders(
+          userId: any(named: 'userId'),
+          sortBy: any(named: 'sortBy'),
+          order: any(named: 'order'),
+        ),
+      ).thenAnswer((_) async => orders);
+    }
+
+    test('только мои заказы, новые сверху, кэш записан', () async {
+      answerList([
+        _stored(id: '1', createdAt: _now.subtract(const Duration(seconds: 10))),
+        _stored(id: '2', userId: 10), // подстрока «1» — не мой
+        _stored(id: '3'),
+      ]);
+      // Время ещё не пришло — логистика ничего не меняет.
+      when(clock.now).thenReturn(_now.add(const Duration(seconds: 5)));
+
+      final result = await repository.fetchOrders(1);
+
+      final value = (result as Success<Cached<List<Order>>>).value;
+      expect(value.data.map((o) => o.id), ['3', '1']);
+      verify(
+        () => remote.getOrders(userId: 1, sortBy: 'createdAt', order: 'desc'),
+      );
+      verifyNever(() => remote.updateOrder(any(), any()));
+      final raw =
+          verify(() => local.writeList(1, captureAny())).captured.single
+              as String;
+      final payload = CacheCodec.decode(raw)?.payload as List<Object?>;
+      expect(payload, hasLength(2));
+    });
+
+    test('404 от mockapi → пустой список', () async {
+      when(
+        () => remote.getOrders(
+          userId: any(named: 'userId'),
+          sortBy: any(named: 'sortBy'),
+          order: any(named: 'order'),
+        ),
+      ).thenThrow(dioError(DioExceptionType.badResponse, status: 404));
+
+      final result = await repository.fetchOrders(1);
+
+      expect((result as Success<Cached<List<Order>>>).value.data, isEmpty);
+    });
+
+    test('нет сети → NetworkFailure, кэш не трогаем', () async {
+      when(
+        () => remote.getOrders(
+          userId: any(named: 'userId'),
+          sortBy: any(named: 'sortBy'),
+          order: any(named: 'order'),
+        ),
+      ).thenThrow(dioError(DioExceptionType.connectionError));
+
+      final result = await repository.fetchOrders(1);
+
+      expect(
+        (result as Err<Cached<List<Order>>>).failure,
+        isA<NetworkFailure>(),
+      );
+      verifyNever(() => local.writeList(any(), any()));
+    });
+
+    test('прошло ≥ 20 с: PUT со сдвинутыми отправлениями, в ответе — '
+        'новый статус', () async {
+      answerList([_stored()]);
+      when(clock.now).thenReturn(_now.add(LogisticsSimulator.stepInterval));
+      when(() => remote.updateOrder(any(), any())).thenAnswer((inv) async {
+        final update = inv.positionalArguments[1] as OrderUpdateDto;
+        return _stored().copyWith(shipments: update.shipments ?? const []);
+      });
+
+      final result = await repository.fetchOrders(1);
+
+      final update =
+          verify(() => remote.updateOrder('12', captureAny())).captured.single
+              as OrderUpdateDto;
+      expect(update.shipments?.map((s) => s.status), [
+        'processed',
+        'processed',
+      ]);
+      expect(update.status, 'processing');
+      final order = (result as Success<Cached<List<Order>>>).value.data.single;
+      expect(order.shipments.first.status, ShipmentStatus.processed);
+    });
+
+    test('неоплаченный заказ: PUT не делаем', () async {
+      answerList([_stored(paymentStatus: 'pending')]);
+      when(clock.now).thenReturn(_now.add(const Duration(hours: 1)));
+
+      await repository.fetchOrders(1);
+
+      verifyNever(() => remote.updateOrder(any(), any()));
+    });
+
+    test('PUT упал — заказ как был, список всё равно есть', () async {
+      answerList([_stored()]);
+      when(clock.now).thenReturn(_now.add(LogisticsSimulator.stepInterval));
+      when(() => remote.updateOrder(any(), any()))
+          .thenThrow(dioError(DioExceptionType.connectionError));
+
+      final result = await repository.fetchOrders(1);
+
+      final order = (result as Success<Cached<List<Order>>>).value.data.single;
+      expect(order.shipments.first.status, ShipmentStatus.accepted);
+    });
+  });
+
+  group('кэш', () {
+    test('getCachedOrders: нет записи → null', () async {
+      when(() => local.readList(1)).thenReturn(null);
+
+      final result = await repository.getCachedOrders(1);
+
+      expect((result as Success<Cached<List<Order>>?>).value, isNull);
+    });
+
+    test('getCachedOrders: данные и время сохранения', () async {
+      when(() => local.readList(1))
+          .thenReturn(CacheCodec.encode(_now, [_stored().toJson()]));
+
+      final value = ((await repository.getCachedOrders(
+        1,
+      )) as Success<Cached<List<Order>>?>).value;
+
+      expect(value?.data.single.id, '12');
+      expect(value?.updatedAt, _now.toLocal());
+      expect(
+        value?.data.single.shipments.first.history.single.status,
+        ShipmentStatus.accepted,
+      );
+    });
+
+    test('испорченный кэш → CacheFailure', () async {
+      when(() => local.readList(1)).thenReturn('{not json');
+
+      final result = await repository.getCachedOrders(1);
+
+      expect(
+        (result as Err<Cached<List<Order>>?>).failure,
+        isA<CacheFailure>(),
+      );
+    });
+
+    test('getCachedOrder: сначала item, иначе ищем в списках', () async {
+      when(() => local.readItem('12')).thenReturn(null);
+      when(() => local.readAllLists()).thenReturn([
+        CacheCodec.encode(_now, [
+          _stored(id: '7').toJson(),
+          _stored().toJson(),
+        ]),
+      ]);
+
+      final fromList = ((await repository.getCachedOrder(
+        '12',
+      )) as Success<Cached<Order>?>).value;
+      expect(fromList?.data.id, '12');
+
+      when(() => local.readItem('12')).thenReturn(
+        CacheCodec.encode(_now, _stored(paymentStatus: 'pending').toJson()),
+      );
+      final fromItem = ((await repository.getCachedOrder(
+        '12',
+      )) as Success<Cached<Order>?>).value;
+      expect(fromItem?.data.paymentStatus, PaymentStatus.pending);
+    });
+
+    test('getCachedOrder: нигде нет → null', () async {
+      when(() => local.readItem('99')).thenReturn(null);
+
+      final result = await repository.getCachedOrder('99');
+
+      expect((result as Success<Cached<Order>?>).value, isNull);
+    });
+  });
+
+  group('fetchOrder', () {
+    test('сеть → логистика → кэш item', () async {
+      when(() => remote.getOrder('12')).thenAnswer((_) async => _stored());
+      when(clock.now).thenReturn(_now.add(const Duration(seconds: 3)));
+
+      final result = await repository.fetchOrder('12');
+
+      final value = (result as Success<Cached<Order>>).value;
+      expect(value.data.id, '12');
+      expect(value.updatedAt, _now.add(const Duration(seconds: 3)));
+      verify(() => local.writeItem('12', any())).called(1);
+    });
+
+    test('нет сети → NetworkFailure', () async {
+      when(() => remote.getOrder('12'))
+          .thenThrow(dioError(DioExceptionType.connectionError));
+
+      final result = await repository.fetchOrder('12');
+
+      expect((result as Err<Cached<Order>>).failure, isA<NetworkFailure>());
+      verifyNever(() => local.writeItem(any(), any()));
     });
   });
 }

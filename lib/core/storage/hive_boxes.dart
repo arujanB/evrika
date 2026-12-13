@@ -13,4 +13,7 @@ abstract final class HiveBoxes {
 
   /// Корзина. Не кэш, а данные пользователя: работает полностью офлайн.
   static const String cart = 'cart';
+
+  /// Кэш заказов: списки пользователей и открытые заказы.
+  static const String orders = 'orders';
 }

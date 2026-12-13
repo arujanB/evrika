@@ -49,6 +49,43 @@ class _OrdersRemoteDataSource implements OrdersRemoteDataSource {
   }
 
   @override
+  Future<List<OrderDto>> getOrders({
+    required int userId,
+    required String sortBy,
+    required String order,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'userId': userId,
+      r'sortBy': sortBy,
+      r'order': order,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<OrderDto>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/orders',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<OrderDto> _value;
+    try {
+      _value = _result.data!
+          .map((dynamic i) => OrderDto.fromJson(i as Map<String, dynamic>))
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<OrderDto> getOrder(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

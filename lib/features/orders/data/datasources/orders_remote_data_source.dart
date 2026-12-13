@@ -20,6 +20,15 @@ abstract class OrdersRemoteDataSource {
   @POST('/orders')
   Future<OrderDto> createOrder(@Body() OrderDto body);
 
+  /// Заказы пользователя. mockapi ищет подстроку (`userId=1` найдёт и 10),
+  /// поэтому репозиторий перепроверяет точное совпадение.
+  @GET('/orders')
+  Future<List<OrderDto>> getOrders({
+    @Query('userId') required int userId,
+    @Query('sortBy') required String sortBy,
+    @Query('order') required String order,
+  });
+
   @GET('/orders/{id}')
   Future<OrderDto> getOrder(@Path('id') String id);
 

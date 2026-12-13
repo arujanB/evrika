@@ -113,16 +113,29 @@ import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.
     as _i273;
 import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_cubit.dart'
     as _i574;
+import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart'
+    as _i193;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
     as _i671;
 import 'package:evrika_shop/features/orders/data/logistics/logistics_simulator.dart'
     as _i935;
+import 'package:evrika_shop/features/orders/data/orders_changes.dart' as _i48;
 import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart'
     as _i618;
 import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart'
     as _i798;
+import 'package:evrika_shop/features/orders/domain/usecases/fetch_order.dart'
+    as _i617;
+import 'package:evrika_shop/features/orders/domain/usecases/fetch_orders.dart'
+    as _i18;
+import 'package:evrika_shop/features/orders/domain/usecases/get_cached_order.dart'
+    as _i541;
+import 'package:evrika_shop/features/orders/domain/usecases/get_cached_orders.dart'
+    as _i1033;
 import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart'
     as _i784;
+import 'package:evrika_shop/features/orders/domain/usecases/watch_orders_changes.dart'
+    as _i804;
 import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
     as _i523;
 import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
@@ -181,6 +194,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i935.LogisticsSimulator>(
       () => const _i935.LogisticsSimulator(),
     );
+    gh.lazySingleton<_i48.OrdersChanges>(
+      () => _i48.OrdersChanges(),
+      dispose: (i) => i.dispose(),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonRefreshDio,
       instanceName: 'dummyJsonRefresh',
@@ -223,6 +240,11 @@ extension GetItInjectableX on _i174.GetIt {
     await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.cartBox,
       instanceName: 'cart',
+      preResolve: true,
+    );
+    await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.ordersBox,
+      instanceName: 'orders',
       preResolve: true,
     );
     await gh.factoryAsync<_i1055.Box<String>>(
@@ -274,9 +296,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i512.Clock>(),
       ),
     );
-    gh.lazySingleton<_i894.PaymentRepository>(
-      () => _i753.PaymentRepositoryImpl(gh<_i529.FakeAcquirerDataSource>()),
-    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonDio(gh<_i286.AuthInterceptor>()),
       instanceName: 'dummyJson',
@@ -312,6 +331,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1055.Box<String>>(instanceName: 'settings'),
       ),
     );
+    gh.lazySingleton<_i193.OrdersLocalDataSource>(
+      () => _i193.OrdersLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'orders'),
+      ),
+    );
     gh.factory<_i540.AddToCart>(
       () => _i540.AddToCart(gh<_i184.CartRepository>()),
     );
@@ -344,20 +368,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i798.OrderRepository>(
       () => _i618.OrderRepositoryImpl(
         gh<_i671.OrdersRemoteDataSource>(),
+        gh<_i193.OrdersLocalDataSource>(),
+        gh<_i935.LogisticsSimulator>(),
+        gh<_i48.OrdersChanges>(),
         gh<_i512.Clock>(),
       ),
-    );
-    gh.factory<_i12.ExpireQrPayment>(
-      () => _i12.ExpireQrPayment(gh<_i798.OrderRepository>()),
-    );
-    gh.factory<_i171.PlaceOrder>(
-      () => _i171.PlaceOrder(gh<_i798.OrderRepository>()),
-    );
-    gh.factory<_i154.RestartQrPayment>(
-      () => _i154.RestartQrPayment(gh<_i798.OrderRepository>()),
-    );
-    gh.factory<_i784.GetOrder>(
-      () => _i784.GetOrder(gh<_i798.OrderRepository>()),
     );
     gh.factory<_i330.FetchProduct>(
       () => _i330.FetchProduct(gh<_i366.ProductRepository>()),
@@ -371,11 +386,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i341.GetCachedProducts>(
       () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
     );
-    gh.factory<_i976.PayByCard>(
-      () => _i976.PayByCard(gh<_i894.PaymentRepository>()),
-    );
-    gh.factory<_i132.SimulateQrBankPayment>(
-      () => _i132.SimulateQrBankPayment(gh<_i894.PaymentRepository>()),
+    gh.lazySingleton<_i894.PaymentRepository>(
+      () => _i753.PaymentRepositoryImpl(
+        gh<_i529.FakeAcquirerDataSource>(),
+        gh<_i48.OrdersChanges>(),
+      ),
     );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(
@@ -392,15 +407,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i821.WatchNetworkStatus>(),
       ),
     );
-    gh.factory<_i574.QrPaymentCubit>(
-      () => _i574.QrPaymentCubit(
-        gh<_i784.GetOrder>(),
-        gh<_i24.GetCheckoutConfig>(),
-        gh<_i132.SimulateQrBankPayment>(),
-        gh<_i12.ExpireQrPayment>(),
-        gh<_i154.RestartQrPayment>(),
-      ),
-    );
     gh.factory<_i407.GetSettings>(
       () => _i407.GetSettings(gh<_i548.SettingsRepository>()),
     );
@@ -409,13 +415,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i728.SaveThemeMode>(
       () => _i728.SaveThemeMode(gh<_i548.SettingsRepository>()),
-    );
-    gh.factory<_i940.CardPaymentCubit>(
-      () => _i940.CardPaymentCubit(
-        gh<_i784.GetOrder>(),
-        gh<_i976.PayByCard>(),
-        gh<_i512.Clock>(),
-      ),
     );
     gh.lazySingleton<_i151.CartCubit>(
       () => _i151.CartCubit(
@@ -433,12 +432,32 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i821.WatchNetworkStatus>(),
       ),
     );
-    gh.factory<_i273.CheckoutCubit>(
-      () => _i273.CheckoutCubit(
-        gh<_i1047.GetCheckoutOptions>(),
-        gh<_i171.PlaceOrder>(),
-        gh<_i821.WatchNetworkStatus>(),
-      ),
+    gh.factory<_i12.ExpireQrPayment>(
+      () => _i12.ExpireQrPayment(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i171.PlaceOrder>(
+      () => _i171.PlaceOrder(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i154.RestartQrPayment>(
+      () => _i154.RestartQrPayment(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i617.FetchOrder>(
+      () => _i617.FetchOrder(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i18.FetchOrders>(
+      () => _i18.FetchOrders(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i541.GetCachedOrder>(
+      () => _i541.GetCachedOrder(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i1033.GetCachedOrders>(
+      () => _i1033.GetCachedOrders(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i784.GetOrder>(
+      () => _i784.GetOrder(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i804.WatchOrdersChanges>(
+      () => _i804.WatchOrdersChanges(gh<_i798.OrderRepository>()),
     );
     gh.factory<_i1028.SettingsCubit>(
       () => _i1028.SettingsCubit(
@@ -469,12 +488,41 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i62.WatchSessionExpired>(
       () => _i62.WatchSessionExpired(gh<_i335.AuthRepository>()),
     );
+    gh.factory<_i976.PayByCard>(
+      () => _i976.PayByCard(gh<_i894.PaymentRepository>()),
+    );
+    gh.factory<_i132.SimulateQrBankPayment>(
+      () => _i132.SimulateQrBankPayment(gh<_i894.PaymentRepository>()),
+    );
+    gh.factory<_i574.QrPaymentCubit>(
+      () => _i574.QrPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i24.GetCheckoutConfig>(),
+        gh<_i132.SimulateQrBankPayment>(),
+        gh<_i12.ExpireQrPayment>(),
+        gh<_i154.RestartQrPayment>(),
+      ),
+    );
+    gh.factory<_i940.CardPaymentCubit>(
+      () => _i940.CardPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i976.PayByCard>(),
+        gh<_i512.Clock>(),
+      ),
+    );
     gh.singleton<_i582.AuthCubit>(
       () => _i582.AuthCubit(
         gh<_i389.GetCachedUser>(),
         gh<_i85.RefreshCurrentUser>(),
         gh<_i925.Logout>(),
         gh<_i62.WatchSessionExpired>(),
+      ),
+    );
+    gh.factory<_i273.CheckoutCubit>(
+      () => _i273.CheckoutCubit(
+        gh<_i1047.GetCheckoutOptions>(),
+        gh<_i171.PlaceOrder>(),
+        gh<_i821.WatchNetworkStatus>(),
       ),
     );
     gh.factory<_i710.LoginCubit>(() => _i710.LoginCubit(gh<_i797.Login>()));
