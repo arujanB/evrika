@@ -363,5 +363,18 @@
   "specBatteryLife": "Время работы от батареи",
   "@specBatteryLife": {
     "description": "Подпись характеристики товара (по key)"
+  },
+  "badgeOverflow": "{max}+",
+  "@badgeOverflow": {
+    "description": "Бейдж-счётчик, когда число больше максимума: «99+»",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartSaveError": "Не удалось сохранить корзину",
+  "@cartSaveError": {
+    "description": "SnackBar: ошибка записи корзины в хранилище"
   }
 }

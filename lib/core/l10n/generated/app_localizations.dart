@@ -577,6 +577,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Время работы от батареи'**
   String get specBatteryLife;
+
+  /// Бейдж-счётчик, когда число больше максимума: «99+»
+  ///
+  /// In ru, this message translates to:
+  /// **'{max}+'**
+  String badgeOverflow(int max);
+
+  /// SnackBar: ошибка записи корзины в хранилище
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить корзину'**
+  String get cartSaveError;
 }
 
 class _AppLocalizationsDelegate

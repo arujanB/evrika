@@ -1,3 +1,4 @@
+import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:evrika_shop/features/catalog/presentation/pages/catalog_page.dart';
 import 'package:evrika_shop/features/home/presentation/pages/home_page.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
@@ -49,5 +50,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(CatalogPage), findsOneWidget);
+  });
+
+  testWidgets('бейдж на вкладке «Корзина» — сумма штук', (tester) async {
+    await tester.pumpWidget(
+      await buildTestApp(
+        cartItems: const [
+          CartItem(
+            productId: 1,
+            title: 'A',
+            price: 100,
+            stock: 5,
+            dcId: 'dc-almaty',
+            quantity: 2,
+          ),
+          CartItem(
+            productId: 2,
+            title: 'B',
+            price: 100,
+            stock: 5,
+            dcId: 'dc-almaty',
+            quantity: 3,
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(of: find.byType(NavigationBar), matching: find.text('5')),
+      findsOneWidget,
+    );
   });
 }

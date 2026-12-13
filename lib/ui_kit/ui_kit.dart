@@ -3,6 +3,7 @@
 library;
 
 export 'app_network_image.dart';
+export 'count_badge.dart';
 export 'discount_badge.dart';
 export 'empty_view.dart';
 export 'failure_message.dart';

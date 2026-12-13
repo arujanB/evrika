@@ -6,6 +6,7 @@ import '../core/l10n/generated/app_localizations.dart';
 import '../core/l10n/l10n_delegates.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/presentation/cubit/auth_cubit.dart';
+import '../features/cart/presentation/cubit/cart_cubit.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/cubit/settings_state.dart';
 import 'settings_mapping.dart';
@@ -16,12 +17,14 @@ class App extends StatelessWidget {
     required this.router,
     required this.settingsCubit,
     required this.authCubit,
+    required this.cartCubit,
   });
 
   /// Роутер и cubit-ы передаём снаружи (из DI), чтобы в тестах дать свои.
   final GoRouter router;
   final SettingsCubit settingsCubit;
   final AuthCubit authCubit;
+  final CartCubit cartCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +33,7 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider.value(value: settingsCubit),
         BlocProvider.value(value: authCubit),
+        BlocProvider.value(value: cartCubit),
       ],
       // При смене темы/языка перестраивается MaterialApp — изменения
       // применяются сразу, без перезапуска.

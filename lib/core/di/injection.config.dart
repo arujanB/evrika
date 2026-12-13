@@ -63,6 +63,8 @@ import 'package:evrika_shop/features/cart/domain/usecases/get_cart.dart'
     as _i276;
 import 'package:evrika_shop/features/cart/domain/usecases/remove_from_cart.dart'
     as _i640;
+import 'package:evrika_shop/features/cart/presentation/cubit/cart_cubit.dart'
+    as _i151;
 import 'package:evrika_shop/features/catalog/data/datasources/catalog_local_data_source.dart'
     as _i876;
 import 'package:evrika_shop/features/catalog/data/repositories/category_repository_impl.dart'
@@ -283,6 +285,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i341.GetCachedProducts>(
       () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
+    );
+    gh.lazySingleton<_i151.CartCubit>(
+      () => _i151.CartCubit(
+        gh<_i276.GetCart>(),
+        gh<_i540.AddToCart>(),
+        gh<_i250.ChangeCartQuantity>(),
+        gh<_i640.RemoveFromCart>(),
+      ),
     );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(

@@ -275,4 +275,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get specBatteryLife => 'Время работы от батареи';
+
+  @override
+  String badgeOverflow(int max) {
+    return '$max+';
+  }
+
+  @override
+  String get cartSaveError => 'Не удалось сохранить корзину';
 }

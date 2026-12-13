@@ -276,4 +276,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get specBatteryLife => 'Батареядан жұмыс уақыты';
+
+  @override
+  String badgeOverflow(int max) {
+    return '$max+';
+  }
+
+  @override
+  String get cartSaveError => 'Себетті сақтау мүмкін болмады';
 }

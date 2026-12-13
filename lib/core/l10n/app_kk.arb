@@ -79,5 +79,7 @@
   "specEnergyClass": "Энергия тұтыну класы",
   "specPower": "Қуаты",
   "specConnection": "Қосылу",
-  "specBatteryLife": "Батареядан жұмыс уақыты"
+  "specBatteryLife": "Батареядан жұмыс уақыты",
+  "badgeOverflow": "{max}+",
+  "cartSaveError": "Себетті сақтау мүмкін болмады"
 }

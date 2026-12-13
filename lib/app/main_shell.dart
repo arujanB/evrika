@@ -1,7 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n/generated/app_localizations.dart';
+import '../features/cart/presentation/cubit/cart_cubit.dart';
+import '../features/cart/presentation/cubit/cart_state.dart';
+import '../ui_kit/ui_kit.dart';
 
 /// Каркас с нижней панелью вкладок.
 ///
@@ -40,8 +44,8 @@ class MainShell extends StatelessWidget {
             label: l10n.navCatalog,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.shopping_cart_outlined),
-            selectedIcon: const Icon(Icons.shopping_cart),
+            icon: const _CartIcon(Icons.shopping_cart_outlined),
+            selectedIcon: const _CartIcon(Icons.shopping_cart),
             label: l10n.navCart,
           ),
           NavigationDestination(
@@ -56,6 +60,24 @@ class MainShell extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Иконка вкладки «Корзина» со счётчиком штук.
+///
+/// `BlocSelector` перестраивает только иконку и только когда меняется
+/// число, а не при любом изменении корзины.
+class _CartIcon extends StatelessWidget {
+  const _CartIcon(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<CartCubit, CartState, int>(
+      selector: (state) => state.cart.totalQuantity,
+      builder: (context, count) => CountBadge(count: count, child: Icon(icon)),
     );
   }
 }
