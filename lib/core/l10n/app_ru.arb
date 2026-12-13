@@ -953,5 +953,25 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "homePopular": "Популярное",
+  "@homePopular": {
+    "description": "Заголовок блока товаров со скидкой на главной"
+  },
+  "homeEmpty": "Пока здесь пусто",
+  "@homeEmpty": {
+    "description": "Главная: нет ни баннеров, ни популярных товаров"
+  },
+  "homeBannerLabel": "Акция {index} из {count}",
+  "@homeBannerLabel": {
+    "description": "Описание баннера для экранного диктора",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -183,5 +183,8 @@
   "dcAlmaty": "Алматы",
   "dcAstana": "Астана",
   "dcShymkent": "Шымкент",
-  "orderItemLine": "{quantity} × {price} ₸"
+  "orderItemLine": "{quantity} × {price} ₸",
+  "homePopular": "Танымал",
+  "homeEmpty": "Әзірге мұнда бос",
+  "homeBannerLabel": "{count} акцияның {index}-сі"
 }

@@ -699,4 +699,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return '$quantity × $priceString ₸';
   }
+
+  @override
+  String get homePopular => 'Популярное';
+
+  @override
+  String get homeEmpty => 'Пока здесь пусто';
+
+  @override
+  String homeBannerLabel(int index, int count) {
+    return 'Акция $index из $count';
+  }
 }

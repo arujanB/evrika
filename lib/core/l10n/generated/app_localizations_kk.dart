@@ -694,4 +694,15 @@ class AppLocalizationsKk extends AppLocalizations {
 
     return '$quantity × $priceString ₸';
   }
+
+  @override
+  String get homePopular => 'Танымал';
+
+  @override
+  String get homeEmpty => 'Әзірге мұнда бос';
+
+  @override
+  String homeBannerLabel(int index, int count) {
+    return '$count акцияның $index-сі';
+  }
 }

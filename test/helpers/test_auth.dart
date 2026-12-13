@@ -26,6 +26,7 @@ import 'package:mocktail/mocktail.dart';
 import 'test_cart.dart';
 import 'test_catalog.dart';
 import 'test_checkout.dart';
+import 'test_home.dart';
 import 'test_orders.dart';
 import 'test_settings_cubit.dart';
 
@@ -97,6 +98,7 @@ Future<Widget> buildTestApp({
   AppLanguage language = AppLanguage.ru,
   Stream<void> sessionExpired = const Stream.empty(),
 }) async {
+  registerTestHome();
   registerTestCatalog(categories: categories);
   registerTestCheckout();
   registerTestOrders(orders: orders);

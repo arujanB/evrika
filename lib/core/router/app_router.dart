@@ -22,6 +22,7 @@ import '../../features/checkout/presentation/pages/card_payment_page.dart';
 import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/checkout/presentation/pages/qr_payment_page.dart';
+import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/cubit/order_details_cubit.dart';
 import '../../features/orders/presentation/cubit/orders_cubit.dart';
@@ -73,7 +74,7 @@ class AppRouter {
         ),
       ),
       // Карточка товара — на весь экран, поверх вкладок: её откроют
-      // и каталог, и (позже) главная, поиск, уведомления.
+      // и каталог, главная, уведомления.
       GoRoute(
         path: '${AppRoutes.product}/:${AppRoutes.productIdParam}',
         builder: (context, state) {
@@ -125,7 +126,14 @@ class AppRouter {
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
         branches: [
-          _branch(AppRoutes.home, const HomePage()),
+          _branch(
+            AppRoutes.home,
+            // Cubit живёт вместе с вкладкой: при возврате данные уже на экране.
+            BlocProvider(
+              create: (_) => getIt<HomeCubit>()..load(),
+              child: const HomePage(),
+            ),
+          ),
           _branch(
             AppRoutes.catalog,
             // Cubit создаётся при первом открытии вкладки и живёт, пока

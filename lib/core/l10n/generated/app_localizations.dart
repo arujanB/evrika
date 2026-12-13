@@ -1201,6 +1201,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{quantity} × {price} ₸'**
   String orderItemLine(int quantity, int price);
+
+  /// Заголовок блока товаров со скидкой на главной
+  ///
+  /// In ru, this message translates to:
+  /// **'Популярное'**
+  String get homePopular;
+
+  /// Главная: нет ни баннеров, ни популярных товаров
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока здесь пусто'**
+  String get homeEmpty;
+
+  /// Описание баннера для экранного диктора
+  ///
+  /// In ru, this message translates to:
+  /// **'Акция {index} из {count}'**
+  String homeBannerLabel(int index, int count);
 }
 
 class _AppLocalizationsDelegate
