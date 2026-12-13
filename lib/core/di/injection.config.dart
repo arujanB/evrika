@@ -21,6 +21,24 @@ import 'package:evrika_shop/core/network/network_module.dart' as _i649;
 import 'package:evrika_shop/core/router/app_router.dart' as _i267;
 import 'package:evrika_shop/core/storage/storage_module.dart' as _i94;
 import 'package:evrika_shop/core/storage/token_storage.dart' as _i165;
+import 'package:evrika_shop/features/auth/data/datasources/auth_local_data_source.dart'
+    as _i761;
+import 'package:evrika_shop/features/auth/data/datasources/auth_remote_data_source.dart'
+    as _i58;
+import 'package:evrika_shop/features/auth/data/repositories/auth_repository_impl.dart'
+    as _i397;
+import 'package:evrika_shop/features/auth/domain/repositories/auth_repository.dart'
+    as _i335;
+import 'package:evrika_shop/features/auth/domain/usecases/get_cached_user.dart'
+    as _i389;
+import 'package:evrika_shop/features/auth/domain/usecases/login.dart' as _i797;
+import 'package:evrika_shop/features/auth/domain/usecases/logout.dart' as _i925;
+import 'package:evrika_shop/features/auth/domain/usecases/refresh_current_user.dart'
+    as _i85;
+import 'package:evrika_shop/features/auth/domain/usecases/register.dart'
+    as _i813;
+import 'package:evrika_shop/features/auth/domain/usecases/watch_session_expired.dart'
+    as _i62;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
     as _i231;
 import 'package:evrika_shop/features/settings/data/repositories/settings_repository_impl.dart'
@@ -79,6 +97,11 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'settings',
       preResolve: true,
     );
+    await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.authBox,
+      instanceName: 'auth',
+      preResolve: true,
+    );
     gh.lazySingleton<_i763.NetworkInfo>(
       () => _i763.ConnectivityNetworkInfo(
         gh<_i895.Connectivity>(),
@@ -96,13 +119,29 @@ extension GetItInjectableX on _i174.GetIt {
       () => networkModule.dummyJsonDio(gh<_i286.AuthInterceptor>()),
       instanceName: 'dummyJson',
     );
+    gh.lazySingleton<_i58.AuthRemoteDataSource>(
+      () => _i58.AuthRemoteDataSource(gh<_i361.Dio>(instanceName: 'dummyJson')),
+    );
     gh.lazySingleton<_i231.SettingsLocalDataSource>(
       () => _i231.SettingsLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'settings'),
       ),
     );
+    gh.lazySingleton<_i761.AuthLocalDataSource>(
+      () => _i761.AuthLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'auth'),
+      ),
+    );
     gh.lazySingleton<_i548.SettingsRepository>(
       () => _i508.SettingsRepositoryImpl(gh<_i231.SettingsLocalDataSource>()),
+    );
+    gh.lazySingleton<_i335.AuthRepository>(
+      () => _i397.AuthRepositoryImpl(
+        gh<_i58.AuthRemoteDataSource>(),
+        gh<_i761.AuthLocalDataSource>(),
+        gh<_i165.TokenStorage>(),
+        gh<_i706.AuthSessionEvents>(),
+      ),
     );
     gh.factory<_i407.GetSettings>(
       () => _i407.GetSettings(gh<_i548.SettingsRepository>()),
@@ -119,6 +158,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i728.SaveThemeMode>(),
         gh<_i238.SaveLanguage>(),
       ),
+    );
+    gh.factory<_i389.GetCachedUser>(
+      () => _i389.GetCachedUser(gh<_i335.AuthRepository>()),
+    );
+    gh.factory<_i797.Login>(() => _i797.Login(gh<_i335.AuthRepository>()));
+    gh.factory<_i925.Logout>(() => _i925.Logout(gh<_i335.AuthRepository>()));
+    gh.factory<_i85.RefreshCurrentUser>(
+      () => _i85.RefreshCurrentUser(gh<_i335.AuthRepository>()),
+    );
+    gh.factory<_i813.Register>(
+      () => _i813.Register(gh<_i335.AuthRepository>()),
+    );
+    gh.factory<_i62.WatchSessionExpired>(
+      () => _i62.WatchSessionExpired(gh<_i335.AuthRepository>()),
     );
     return this;
   }
