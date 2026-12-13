@@ -143,6 +143,8 @@ import 'package:evrika_shop/features/notifications/domain/usecases/mark_notifica
     as _i944;
 import 'package:evrika_shop/features/notifications/domain/usecases/watch_notifications_changes.dart'
     as _i232;
+import 'package:evrika_shop/features/notifications/presentation/cubit/notifications_cubit.dart'
+    as _i549;
 import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart'
     as _i193;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
@@ -511,6 +513,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i728.SaveThemeMode>(
       () => _i728.SaveThemeMode(gh<_i548.SettingsRepository>()),
+    );
+    gh.factory<_i549.NotificationsCubit>(
+      () => _i549.NotificationsCubit(
+        gh<_i146.FetchNotifications>(),
+        gh<_i944.MarkNotificationRead>(),
+        gh<_i232.WatchNotificationsChanges>(),
+        gh<_i821.WatchNetworkStatus>(),
+      ),
     );
     gh.lazySingleton<_i151.CartCubit>(
       () => _i151.CartCubit(

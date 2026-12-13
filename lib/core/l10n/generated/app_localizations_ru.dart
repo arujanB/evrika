@@ -710,4 +710,75 @@ class AppLocalizationsRu extends AppLocalizations {
   String homeBannerLabel(int index, int count) {
     return 'Акция $index из $count';
   }
+
+  @override
+  String get notificationsTitle => 'Уведомления';
+
+  @override
+  String get notificationsEmpty => 'Уведомлений пока нет';
+
+  @override
+  String get notificationsUnread => 'Не прочитано';
+
+  @override
+  String get notificationsMarkReadFailed =>
+      'Не удалось отметить уведомление прочитанным. Проверьте подключение';
+
+  @override
+  String notificationDate(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String notificationOrderCreatedTitle(String orderId) {
+    return 'Заказ №$orderId оформлен';
+  }
+
+  @override
+  String get notificationOrderCreatedBody =>
+      'Следите за статусом в разделе «Заказы»';
+
+  @override
+  String notificationPaymentSucceededTitle(String orderId) {
+    return 'Заказ №$orderId оплачен';
+  }
+
+  @override
+  String get notificationPaymentSucceededBody =>
+      'Спасибо! Мы начали собирать заказ';
+
+  @override
+  String notificationPaymentFailedTitle(String orderId) {
+    return 'Оплата заказа №$orderId не прошла';
+  }
+
+  @override
+  String get notificationPaymentFailedBody =>
+      'Попробуйте оплатить ещё раз на странице заказа';
+
+  @override
+  String notificationShipmentStatusTitle(String shipment, String status) {
+    return 'Отправление $shipment: $status';
+  }
+
+  @override
+  String notificationShipmentUpdatedTitle(String shipment) {
+    return 'Отправление $shipment обновлено';
+  }
+
+  @override
+  String get notificationShipmentStatusBody =>
+      'Подробности — на странице заказа';
+
+  @override
+  String get notificationPromoTitle => 'Новая акция';
+
+  @override
+  String get notificationPromoBody => 'Загляните — скидки уже ждут';
 }

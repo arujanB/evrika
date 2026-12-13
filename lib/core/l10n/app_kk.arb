@@ -186,5 +186,21 @@
   "orderItemLine": "{quantity} × {price} ₸",
   "homePopular": "Танымал",
   "homeEmpty": "Әзірге мұнда бос",
-  "homeBannerLabel": "{count} акцияның {index}-сі"
+  "homeBannerLabel": "{count} акцияның {index}-сі",
+  "notificationsTitle": "Хабарландырулар",
+  "notificationsEmpty": "Әзірге хабарландыру жоқ",
+  "notificationsUnread": "Оқылмаған",
+  "notificationsMarkReadFailed": "Хабарландыруды оқылды деп белгілеу мүмкін болмады. Байланысты тексеріңіз",
+  "notificationDate": "{time}",
+  "notificationOrderCreatedTitle": "№{orderId} тапсырыс рәсімделді",
+  "notificationOrderCreatedBody": "Мәртебесін «Тапсырыстар» бөлімінен қадағалаңыз",
+  "notificationPaymentSucceededTitle": "№{orderId} тапсырыс төленді",
+  "notificationPaymentSucceededBody": "Рақмет! Тапсырысты жинай бастадық",
+  "notificationPaymentFailedTitle": "№{orderId} тапсырыс бойынша төлем өтпеді",
+  "notificationPaymentFailedBody": "Тапсырыс бетінде қайта төлеп көріңіз",
+  "notificationShipmentStatusTitle": "{shipment} жөнелтілімі: {status}",
+  "notificationShipmentUpdatedTitle": "{shipment} жөнелтілімі жаңартылды",
+  "notificationShipmentStatusBody": "Толығырақ — тапсырыс бетінде",
+  "notificationPromoTitle": "Жаңа акция",
+  "notificationPromoBody": "Кіріп көріңіз — жеңілдіктер күтіп тұр"
 }

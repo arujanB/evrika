@@ -32,6 +32,9 @@ abstract final class AppRoutes {
   /// продублирует страницу в стеке. Регистрацию можно `push` поверх входа:
   /// под ней в адресе остаётся `/login`.
   static const String login = '/login';
+
+  /// Уведомления на весь экран, поверх вкладок. Путь защищён: нужен вход.
+  static const String notifications = '/notifications';
   static const String register = '/register';
 
   /// Оформление заказа на весь экран. Путь защищён

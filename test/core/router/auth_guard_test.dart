@@ -33,6 +33,13 @@ void main() {
       );
     });
 
+    test('уведомления → вход с возвратом', () {
+      expect(
+        _redirect(AuthStatus.guest, '/notifications'),
+        '/login?from=%2Fnotifications',
+      );
+    });
+
     test('похожий, но другой путь не защищён', () {
       expect(_redirect(AuthStatus.guest, '/ordersfoo'), isNull);
     });

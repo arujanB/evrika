@@ -973,5 +973,104 @@
         "type": "int"
       }
     }
+  },
+  "notificationsTitle": "Уведомления",
+  "@notificationsTitle": {
+    "description": "Заголовок экрана уведомлений и подсказка колокольчика"
+  },
+  "notificationsEmpty": "Уведомлений пока нет",
+  "@notificationsEmpty": {
+    "description": "Экран уведомлений: список пуст"
+  },
+  "notificationsUnread": "Не прочитано",
+  "@notificationsUnread": {
+    "description": "Подпись точки непрочитанного уведомления для экранного диктора"
+  },
+  "notificationsMarkReadFailed": "Не удалось отметить уведомление прочитанным. Проверьте подключение",
+  "@notificationsMarkReadFailed": {
+    "description": "SnackBar: PUT прочтения не прошёл"
+  },
+  "notificationDate": "{time}",
+  "@notificationDate": {
+    "description": "Дата и время уведомления в списке",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "d MMM, HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "notificationOrderCreatedTitle": "Заказ №{orderId} оформлен",
+  "@notificationOrderCreatedTitle": {
+    "description": "Уведомление order_created: заголовок",
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationOrderCreatedBody": "Следите за статусом в разделе «Заказы»",
+  "@notificationOrderCreatedBody": {
+    "description": "Уведомление order_created: текст"
+  },
+  "notificationPaymentSucceededTitle": "Заказ №{orderId} оплачен",
+  "@notificationPaymentSucceededTitle": {
+    "description": "Уведомление payment_succeeded: заголовок",
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPaymentSucceededBody": "Спасибо! Мы начали собирать заказ",
+  "@notificationPaymentSucceededBody": {
+    "description": "Уведомление payment_succeeded: текст"
+  },
+  "notificationPaymentFailedTitle": "Оплата заказа №{orderId} не прошла",
+  "@notificationPaymentFailedTitle": {
+    "description": "Уведомление payment_failed: заголовок",
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPaymentFailedBody": "Попробуйте оплатить ещё раз на странице заказа",
+  "@notificationPaymentFailedBody": {
+    "description": "Уведомление payment_failed: текст"
+  },
+  "notificationShipmentStatusTitle": "Отправление {shipment}: {status}",
+  "@notificationShipmentStatusTitle": {
+    "description": "Уведомление shipment_status: заголовок; status — название статуса",
+    "placeholders": {
+      "shipment": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationShipmentUpdatedTitle": "Отправление {shipment} обновлено",
+  "@notificationShipmentUpdatedTitle": {
+    "description": "Уведомление shipment_status без статуса: заголовок",
+    "placeholders": {
+      "shipment": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationShipmentStatusBody": "Подробности — на странице заказа",
+  "@notificationShipmentStatusBody": {
+    "description": "Уведомление shipment_status: текст"
+  },
+  "notificationPromoTitle": "Новая акция",
+  "@notificationPromoTitle": {
+    "description": "Уведомление promo: заголовок"
+  },
+  "notificationPromoBody": "Загляните — скидки уже ждут",
+  "@notificationPromoBody": {
+    "description": "Уведомление promo: текст"
   }
 }

@@ -17,6 +17,7 @@ import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:evrika_shop/features/catalog/domain/entities/category.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/app_notification.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
 import 'package:get_it/get_it.dart';
@@ -27,6 +28,7 @@ import 'test_cart.dart';
 import 'test_catalog.dart';
 import 'test_checkout.dart';
 import 'test_home.dart';
+import 'test_notifications.dart';
 import 'test_orders.dart';
 import 'test_settings_cubit.dart';
 
@@ -97,6 +99,7 @@ Future<Widget> buildTestApp({
   List<Order> orders = const [],
   AppLanguage language = AppLanguage.ru,
   Stream<void> sessionExpired = const Stream.empty(),
+  List<AppNotification> notifications = const [],
 }) async {
   registerTestHome();
   registerTestCatalog(categories: categories);
@@ -111,5 +114,8 @@ Future<Widget> buildTestApp({
     settingsCubit: buildTestSettingsCubit(language: language),
     authCubit: auth,
     cartCubit: buildTestCartCubit(items: cartItems),
+    notificationsCubit: buildTestNotificationsCubit(
+      notifications: notifications,
+    ),
   );
 }

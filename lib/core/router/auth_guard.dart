@@ -5,9 +5,13 @@ import 'app_routes.dart';
 /// и проверялись обычным unit-тестом.
 enum AuthStatus { unknown, authenticated, guest }
 
-/// Пути, куда гостю нельзя: заказы и оформление заказа
+/// Пути, куда гостю нельзя: заказы, оформление заказа и уведомления
 /// (вместе со всеми вложенными путями, например `/orders/42`).
-const List<String> protectedPaths = [AppRoutes.orders, AppRoutes.checkout];
+const List<String> protectedPaths = [
+  AppRoutes.orders,
+  AppRoutes.checkout,
+  AppRoutes.notifications,
+];
 
 bool isProtectedPath(String path) =>
     protectedPaths.any((p) => path == p || path.startsWith('$p/'));

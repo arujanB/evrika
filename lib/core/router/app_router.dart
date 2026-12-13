@@ -24,6 +24,7 @@ import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/checkout/presentation/pages/qr_payment_page.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/orders/presentation/cubit/order_details_cubit.dart';
 import '../../features/orders/presentation/cubit/orders_cubit.dart';
 import '../../features/orders/presentation/pages/order_details_page.dart';
@@ -89,6 +90,12 @@ class AppRouter {
             child: const ProductDetailsPage(),
           );
         },
+      ),
+      // Уведомления — на весь экран. Cubit общий (из App), гостя
+      // redirect уводит на вход.
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => const NotificationsPage(),
       ),
       // Оформление заказа — на весь экран. Гостя redirect уводит на вход.
       GoRoute(

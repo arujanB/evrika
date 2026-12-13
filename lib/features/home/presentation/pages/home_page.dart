@@ -6,6 +6,9 @@ import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_link_navigation.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../ui_kit/ui_kit.dart';
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/cubit/auth_state.dart';
+import '../../../notifications/presentation/widgets/notifications_bell.dart';
 import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
 import '../widgets/banner_carousel.dart';
@@ -20,7 +23,18 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navHome)),
+      appBar: AppBar(
+        title: Text(l10n.navHome),
+        actions: [
+          // Гостю колокольчик не показываем: уведомления привязаны
+          // к пользователю.
+          BlocSelector<AuthCubit, AuthState, bool>(
+            selector: (state) => state is Authenticated,
+            builder: (context, signedIn) =>
+                signedIn ? const NotificationsBell() : const SizedBox.shrink(),
+          ),
+        ],
+      ),
       body: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           final cubit = context.read<HomeCubit>();

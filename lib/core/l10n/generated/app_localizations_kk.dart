@@ -705,4 +705,74 @@ class AppLocalizationsKk extends AppLocalizations {
   String homeBannerLabel(int index, int count) {
     return '$count акцияның $index-сі';
   }
+
+  @override
+  String get notificationsTitle => 'Хабарландырулар';
+
+  @override
+  String get notificationsEmpty => 'Әзірге хабарландыру жоқ';
+
+  @override
+  String get notificationsUnread => 'Оқылмаған';
+
+  @override
+  String get notificationsMarkReadFailed =>
+      'Хабарландыруды оқылды деп белгілеу мүмкін болмады. Байланысты тексеріңіз';
+
+  @override
+  String notificationDate(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String notificationOrderCreatedTitle(String orderId) {
+    return '№$orderId тапсырыс рәсімделді';
+  }
+
+  @override
+  String get notificationOrderCreatedBody =>
+      'Мәртебесін «Тапсырыстар» бөлімінен қадағалаңыз';
+
+  @override
+  String notificationPaymentSucceededTitle(String orderId) {
+    return '№$orderId тапсырыс төленді';
+  }
+
+  @override
+  String get notificationPaymentSucceededBody =>
+      'Рақмет! Тапсырысты жинай бастадық';
+
+  @override
+  String notificationPaymentFailedTitle(String orderId) {
+    return '№$orderId тапсырыс бойынша төлем өтпеді';
+  }
+
+  @override
+  String get notificationPaymentFailedBody =>
+      'Тапсырыс бетінде қайта төлеп көріңіз';
+
+  @override
+  String notificationShipmentStatusTitle(String shipment, String status) {
+    return '$shipment жөнелтілімі: $status';
+  }
+
+  @override
+  String notificationShipmentUpdatedTitle(String shipment) {
+    return '$shipment жөнелтілімі жаңартылды';
+  }
+
+  @override
+  String get notificationShipmentStatusBody => 'Толығырақ — тапсырыс бетінде';
+
+  @override
+  String get notificationPromoTitle => 'Жаңа акция';
+
+  @override
+  String get notificationPromoBody => 'Кіріп көріңіз — жеңілдіктер күтіп тұр';
 }

@@ -1219,6 +1219,102 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Акция {index} из {count}'**
   String homeBannerLabel(int index, int count);
+
+  /// Заголовок экрана уведомлений и подсказка колокольчика
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления'**
+  String get notificationsTitle;
+
+  /// Экран уведомлений: список пуст
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомлений пока нет'**
+  String get notificationsEmpty;
+
+  /// Подпись точки непрочитанного уведомления для экранного диктора
+  ///
+  /// In ru, this message translates to:
+  /// **'Не прочитано'**
+  String get notificationsUnread;
+
+  /// SnackBar: PUT прочтения не прошёл
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось отметить уведомление прочитанным. Проверьте подключение'**
+  String get notificationsMarkReadFailed;
+
+  /// Дата и время уведомления в списке
+  ///
+  /// In ru, this message translates to:
+  /// **'{time}'**
+  String notificationDate(DateTime time);
+
+  /// Уведомление order_created: заголовок
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ №{orderId} оформлен'**
+  String notificationOrderCreatedTitle(String orderId);
+
+  /// Уведомление order_created: текст
+  ///
+  /// In ru, this message translates to:
+  /// **'Следите за статусом в разделе «Заказы»'**
+  String get notificationOrderCreatedBody;
+
+  /// Уведомление payment_succeeded: заголовок
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ №{orderId} оплачен'**
+  String notificationPaymentSucceededTitle(String orderId);
+
+  /// Уведомление payment_succeeded: текст
+  ///
+  /// In ru, this message translates to:
+  /// **'Спасибо! Мы начали собирать заказ'**
+  String get notificationPaymentSucceededBody;
+
+  /// Уведомление payment_failed: заголовок
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата заказа №{orderId} не прошла'**
+  String notificationPaymentFailedTitle(String orderId);
+
+  /// Уведомление payment_failed: текст
+  ///
+  /// In ru, this message translates to:
+  /// **'Попробуйте оплатить ещё раз на странице заказа'**
+  String get notificationPaymentFailedBody;
+
+  /// Уведомление shipment_status: заголовок; status — название статуса
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправление {shipment}: {status}'**
+  String notificationShipmentStatusTitle(String shipment, String status);
+
+  /// Уведомление shipment_status без статуса: заголовок
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправление {shipment} обновлено'**
+  String notificationShipmentUpdatedTitle(String shipment);
+
+  /// Уведомление shipment_status: текст
+  ///
+  /// In ru, this message translates to:
+  /// **'Подробности — на странице заказа'**
+  String get notificationShipmentStatusBody;
+
+  /// Уведомление promo: заголовок
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая акция'**
+  String get notificationPromoTitle;
+
+  /// Уведомление promo: текст
+  ///
+  /// In ru, this message translates to:
+  /// **'Загляните — скидки уже ждут'**
+  String get notificationPromoBody;
 }
 
 class _AppLocalizationsDelegate
