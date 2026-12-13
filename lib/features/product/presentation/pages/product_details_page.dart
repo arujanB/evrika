@@ -6,12 +6,13 @@ import '../../../../ui_kit/ui_kit.dart';
 import '../../domain/entities/product.dart';
 import '../cubit/product_details_cubit.dart';
 import '../cubit/product_details_state.dart';
+import '../widgets/product_cart_action.dart';
 import '../widgets/product_gallery.dart';
 import '../widgets/product_specs.dart';
 import '../widgets/product_stock.dart';
 
-/// Карточка товара. [ProductDetailsCubit] даёт роутер.
-/// Кнопка «В корзину» появится в задаче корзины.
+/// Карточка товара. [ProductDetailsCubit] даёт роутер,
+/// `CartCubit` — приложение (он общий).
 class ProductDetailsPage extends StatelessWidget {
   const ProductDetailsPage({super.key});
 
@@ -20,6 +21,19 @@ class ProductDetailsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(),
+      // Кнопка корзины прибита к низу экрана, пока товар загружен.
+      bottomNavigationBar:
+          BlocSelector<ProductDetailsCubit, ProductDetailsState, Product?>(
+            selector: (state) => state.product,
+            builder: (context, product) => product == null
+                ? const SizedBox.shrink()
+                : SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                      child: ProductCartAction(product: product),
+                    ),
+                  ),
+          ),
       body: BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
         builder: (context, state) {
           final cubit = context.read<ProductDetailsCubit>();

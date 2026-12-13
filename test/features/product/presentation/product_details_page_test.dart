@@ -1,5 +1,6 @@
 import 'package:evrika_shop/core/error/result.dart';
 import 'package:evrika_shop/core/storage/cached.dart';
+import 'package:evrika_shop/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:evrika_shop/features/product/domain/entities/product.dart';
 import 'package:evrika_shop/features/product/domain/repositories/product_repository.dart';
 import 'package:evrika_shop/features/product/domain/usecases/fetch_product.dart';
@@ -9,8 +10,10 @@ import 'package:evrika_shop/features/product/presentation/pages/product_details_
 import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show FilledButton, Icons;
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/test_cart.dart';
 import '../../../helpers/test_catalog.dart';
 import '../../../ui_kit/test_app.dart';
 
@@ -34,7 +37,7 @@ const _product = Product(
   ],
 );
 
-Future<void> _pump(WidgetTester tester, Product product) async {
+Future<CartCubit> _pump(WidgetTester tester, Product product) async {
   // Экран телефона: при стандартных 800×600 квадратная галерея
   // заняла бы всю высоту, и ListView не построил бы блок под ней.
   tester.view.physicalSize = const Size(390, 844);
@@ -52,15 +55,21 @@ Future<void> _pump(WidgetTester tester, Product product) async {
     testWatchNetworkStatus(),
   );
   addTearDown(cubit.close);
+  final cart = buildTestCartCubit();
+  addTearDown(cart.close);
   await tester.pumpWidget(
     wrapWithApp(
-      BlocProvider.value(
-        value: cubit..load(product.id),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: cubit..load(product.id)),
+          BlocProvider.value(value: cart),
+        ],
         child: const ProductDetailsPage(),
       ),
     ),
   );
   await tester.pumpAndSettle();
+  return cart;
 }
 
 void main() {
@@ -93,5 +102,49 @@ void main() {
 
     expect(find.text('В наличии'), findsOneWidget);
     expect(find.textContaining('−'), findsNothing);
+  });
+
+  group('корзина', () {
+    testWidgets('«В корзину» → счётчик, «−» на единице → снова кнопка', (
+      tester,
+    ) async {
+      final cart = await _pump(tester, _product);
+
+      await tester.tap(find.text('В корзину'));
+      await tester.pumpAndSettle();
+
+      expect(cart.state.cart.quantityOf(_product.id), 1);
+      expect(find.text('В корзину'), findsNothing);
+      expect(find.text('В корзине'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.remove));
+      await tester.pumpAndSettle();
+
+      expect(cart.state.cart.isEmpty, isTrue);
+      expect(find.text('В корзину'), findsOneWidget);
+    });
+
+    testWidgets('«+» не больше остатка', (tester) async {
+      final cart = await _pump(tester, _product);
+
+      await tester.tap(find.text('В корзину'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 5; i++) {
+        await tester.tap(find.byIcon(Icons.add));
+        await tester.pumpAndSettle();
+      }
+
+      expect(cart.state.cart.quantityOf(_product.id), 3);
+      expect(find.text('Больше нет на складе'), findsOneWidget);
+    });
+
+    testWidgets('нет в наличии — кнопка неактивна', (tester) async {
+      final cart = await _pump(tester, _product.copyWith(stock: 0));
+
+      await tester.tap(find.widgetWithText(FilledButton, 'В корзину'));
+      await tester.pumpAndSettle();
+
+      expect(cart.state.cart.isEmpty, isTrue);
+    });
   });
 }

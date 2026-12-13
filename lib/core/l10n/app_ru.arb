@@ -376,5 +376,17 @@
   "cartSaveError": "Не удалось сохранить корзину",
   "@cartSaveError": {
     "description": "SnackBar: ошибка записи корзины в хранилище"
+  },
+  "cartAddToCart": "В корзину",
+  "@cartAddToCart": {
+    "description": "Кнопка на карточке товара"
+  },
+  "cartInCart": "В корзине",
+  "@cartInCart": {
+    "description": "Подпись рядом со счётчиком на карточке, когда товар уже в корзине"
+  },
+  "cartMaxStock": "Больше нет на складе",
+  "@cartMaxStock": {
+    "description": "Подсказка: в корзине уже весь остаток товара"
   }
 }

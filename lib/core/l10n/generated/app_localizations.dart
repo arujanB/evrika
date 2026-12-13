@@ -589,6 +589,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не удалось сохранить корзину'**
   String get cartSaveError;
+
+  /// Кнопка на карточке товара
+  ///
+  /// In ru, this message translates to:
+  /// **'В корзину'**
+  String get cartAddToCart;
+
+  /// Подпись рядом со счётчиком на карточке, когда товар уже в корзине
+  ///
+  /// In ru, this message translates to:
+  /// **'В корзине'**
+  String get cartInCart;
+
+  /// Подсказка: в корзине уже весь остаток товара
+  ///
+  /// In ru, this message translates to:
+  /// **'Больше нет на складе'**
+  String get cartMaxStock;
 }
 
 class _AppLocalizationsDelegate

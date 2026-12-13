@@ -284,4 +284,13 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get cartSaveError => 'Себетті сақтау мүмкін болмады';
+
+  @override
+  String get cartAddToCart => 'Себетке';
+
+  @override
+  String get cartInCart => 'Себетте';
+
+  @override
+  String get cartMaxStock => 'Қоймада бұдан артық жоқ';
 }

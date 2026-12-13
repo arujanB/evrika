@@ -81,5 +81,8 @@
   "specConnection": "Қосылу",
   "specBatteryLife": "Батареядан жұмыс уақыты",
   "badgeOverflow": "{max}+",
-  "cartSaveError": "Себетті сақтау мүмкін болмады"
+  "cartSaveError": "Себетті сақтау мүмкін болмады",
+  "cartAddToCart": "Себетке",
+  "cartInCart": "Себетте",
+  "cartMaxStock": "Қоймада бұдан артық жоқ"
 }

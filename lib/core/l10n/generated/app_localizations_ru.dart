@@ -283,4 +283,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cartSaveError => 'Не удалось сохранить корзину';
+
+  @override
+  String get cartAddToCart => 'В корзину';
+
+  @override
+  String get cartInCart => 'В корзине';
+
+  @override
+  String get cartMaxStock => 'Больше нет на складе';
 }
