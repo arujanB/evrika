@@ -115,6 +115,8 @@ import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_cubi
     as _i574;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
     as _i671;
+import 'package:evrika_shop/features/orders/data/logistics/logistics_simulator.dart'
+    as _i935;
 import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart'
     as _i618;
 import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart'
@@ -176,6 +178,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.secureStorage,
     );
     gh.lazySingleton<_i512.Clock>(() => const _i512.Clock());
+    gh.lazySingleton<_i935.LogisticsSimulator>(
+      () => const _i935.LogisticsSimulator(),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonRefreshDio,
       instanceName: 'dummyJsonRefresh',
