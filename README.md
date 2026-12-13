@@ -27,3 +27,146 @@ fvm flutter run
 ## Локализация
 
 ARB-файлы лежат в `lib/core/l10n/` (`app_ru.arb` — шаблон, `app_kk.arb`), код генерируется в `lib/core/l10n/generated/` (настройки в `l10n.yaml`).
+
+## Источники данных
+
+Используются только бесплатные мок-сервисы.
+
+| Данные | Сервис |
+|---|---|
+| Авторизация (login / me / refresh) | DummyJSON |
+| Смартфоны, ноутбуки, аксессуары | DummyJSON (`smartphones`, `laptops`, `mobile-accessories`) |
+| ТВ, бытовая техника, аудио; категории, баннеры, магазины, РЦ, конфиг, уведомления | mockapi.io, ресурс `/content` |
+| Заказы, отправления, оплата | mockapi.io, ресурс `/orders` |
+
+Почему так:
+- **DummyJSON** даёт настоящий JWT с refresh и сотни товаров с фото, поиском и пагинацией. Но в нём нет телевизоров, бытовой техники и аудио, и в него нельзя писать.
+- **mockapi.io** — единственный из разрешённых сервисов, где POST/PUT действительно сохраняются. На бесплатном плане 1 проект и **2 ресурса**, поэтому всё, кроме заказов, лежит в одном ресурсе `content` с полем `type`.
+- **my-json-server** не используется: на момент проектирования отвечал 530, и у него лимит ответа около 10 КБ.
+- **Beeceptor** не используется: 50 запросов в день и 3 правила, опрос статуса оплаты исчерпает лимит за пару минут.
+
+Картинки для своих товаров и баннеров берутся из генератора DummyJSON: `https://dummyjson.com/image/600x600/111827/ffffff?text=LG+OLED55C4`.
+
+### DummyJSON — `https://dummyjson.com`
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| POST | `/auth/login` `{username, password, expiresInMins}` | вход → `accessToken`, `refreshToken`, `id`, … |
+| GET | `/auth/me` (Bearer) | профиль |
+| POST | `/auth/refresh` `{refreshToken, expiresInMins}` | обновление токенов при 401 |
+| GET | `/products/category/{slug}?limit=20&skip=0` | товары категории |
+| GET | `/products/{id}` | карточка товара |
+| GET | `/products/search?q=` | поиск |
+
+Тестовый пользователь: `emilys` / `emilyspass` (id 1).
+
+Маппинг товаров DummyJSON в entity (слой data):
+- цена в USD × 500 → ₸, с округлением до 10;
+- `oldPrice = price / (1 − discountPercentage / 100)`, если скидка больше 0;
+- характеристики собираются из `brand`, `sku`, `weight`, `dimensions`, `warrantyInformation`;
+- `dcId` назначается по категории: смартфоны и аксессуары → `dc-almaty`, ноутбуки → `dc-astana`.
+
+ID товаров DummyJSON лежат в диапазоне 1–194, свои товары начинаются с 10000. По ID репозиторий понимает, в какой источник идти.
+
+### mockapi.io — `https://6b1d774b7373e3cd83ed2804.mockapi.io`
+
+#### Ресурс `content`
+
+Каждая запись выглядит так: `{ id, type, key, createdAt, data }`.
+
+| Поле | Тип | Смысл |
+|---|---|---|
+| `type` | String | `config`, `category`, `banner`, `store`, `dc`, `product`, `notification` |
+| `key` | String | ключ фильтра: у `product` это `categoryId`, у `notification` это `userId`, у `category` и `dc` это их id |
+| `createdAt` | Date | для сортировки уведомлений |
+| `data` | Object | полезные данные, формат зависит от `type` |
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| GET | `/content?type=config` | конфиг (первая запись) |
+| GET | `/content?type=category` / `banner` / `store` / `dc` | справочники |
+| GET | `/content?type=product&key=tv&page=1&limit=20` | свои товары категории |
+| GET | `/content?type=product` | все свои товары (поиск по `title` и карточка по `productId` на клиенте) |
+| GET | `/content?type=notification&key={userId}&sortBy=createdAt&order=desc` | уведомления |
+| PUT | `/content/{id}` | отметить уведомление прочитанным (отправляется **весь** `data` с `isRead: true`) |
+| POST | `/content` | новое уведомление |
+
+Примеры `data`:
+```json
+{ "type": "config", "data": { "cashOnDeliveryEnabled": true, "qrPollIntervalSec": 3, "qrTimeoutSec": 120, "qrAutoPayDelaySec": 10 } }
+{ "type": "category", "key": "tv", "data": { "id": "tv", "source": "evrika", "order": 3 } }
+{ "type": "category", "key": "smartphones", "data": { "id": "smartphones", "source": "dummyjson", "slug": "smartphones", "order": 1 } }
+{ "type": "banner", "data": { "imageUrl": "https://dummyjson.com/image/800x400/…", "link": "/catalog/tv", "order": 1 } }
+{ "type": "store", "data": { "storeId": 1, "city": "Алматы", "address": "пр. Абая, 44", "lat": 43.2389, "lng": 76.9286, "workHours": "10:00–21:00", "phone": "+77272000001" } }
+{ "type": "dc", "key": "dc-astana", "data": { "id": "dc-astana", "city": "Астана" } }
+{ "type": "product", "key": "tv", "data": {
+    "productId": 10001, "brand": "LG", "title": "LG OLED55C4", "description": "…",
+    "price": 649990, "oldPrice": 799990, "stock": 7, "dcId": "dc-astana",
+    "images": ["https://dummyjson.com/image/…", "…"],
+    "specs": [{ "key": "diagonal", "value": "55\"" }, { "key": "resolution", "value": "3840×2160" }] } }
+{ "type": "notification", "key": "1", "createdAt": "2026-12-12T09:00:00Z",
+  "data": { "kind": "promo", "link": "/catalog/tv", "orderId": null, "shipmentId": null, "status": null, "isRead": false } }
+```
+- Названия категорий, подписи характеристик (по `key`) и тексты уведомлений (по `kind`) берутся из ARB, на ru и kk.
+- `kind` уведомления: `order_created | payment_succeeded | payment_failed | shipment_status | promo`.
+
+#### Ресурс `orders`
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| POST | `/orders` | создать заказ |
+| GET | `/orders?userId={id}&sortBy=createdAt&order=desc` | мои заказы |
+| GET | `/orders/{id}` | детали, отслеживание, опрос статуса оплаты |
+| PUT | `/orders/{id}` | смена `paymentStatus` / статусов |
+
+```json
+{
+  "id": "1", "userId": 1, "createdAt": "2026-12-12T10:00:00Z",
+  "status": "awaiting_payment",
+  "paymentMethod": "qr", "paymentStatus": "pending",
+  "deliveryType": "pickup", "storeId": 1, "address": null,
+  "total": 699980,
+  "shipments": [
+    {
+      "id": "1-1", "dcId": "dc-astana", "status": "created",
+      "items": [{ "productId": 10001, "title": "LG OLED55C4", "price": 649990, "qty": 1, "imageUrl": "https://…" }],
+      "history": [{ "status": "created", "at": "2026-12-12T10:00:00Z" }]
+    }
+  ]
+}
+```
+Возможные значения полей:
+- `paymentMethod`: `card | qr | cash`
+- `paymentStatus`: `pending | paid | failed | expired`
+- `status`: `awaiting_payment | processing | completed | cancelled`
+- `shipment.status`: `created | assembling | in_transit | ready_for_pickup | delivered | cancelled`
+
+**Разбиение на отправления:** data-слой заказа группирует позиции корзины по `dcId` товара. Отдельного бэкенда нет, поэтому это имитация сервера.
+
+#### Особенности mockapi (проверены вручную)
+
+- **Фильтр `?field=value` ищет подстроку:** `?userId=1` вернёт и `userId: 10`. После ответа data-слой всегда перепроверяет точное совпадение.
+- **PUT обновляет только переданные поля верхнего уровня**, остальные сохраняются. Вложенный объект (`data`, `shipments`) заменяется целиком.
+- **`id` записи — строка**, mockapi назначает её сам.
+- **Фильтровать и сортировать можно только по полям верхнего уровня**, поэтому у `content` есть отдельные поля `key` и `createdAt`.
+
+### Оплата (имитация банка)
+
+- **Карта:** номер проверяется по алгоритму Луна, затем `FakeAcquirerDataSource` делает `PUT /orders/{id}`. Тестовая карта `4000 0000 0000 0002` даёт отказ (`failed`), любая другая валидная даёт `paid`.
+- **QR:** QR кодирует `evrika://pay/<orderId>`. Приложение раз в `qrPollIntervalSec` опрашивает `GET /orders/{id}`, по истечении `qrTimeoutSec` выставляет статус `expired`.
+  - Через `qrAutoPayDelaySec` `FakeAcquirerDataSource` проверяет статус. Если он всё ещё `pending`, делает `PUT {"paymentStatus":"paid"}`.
+  - Если пользователь ушёл с экрана QR, таймер отменяется.
+- Сменить статус вручную тоже можно, опрос это подхватит:
+  ```bash
+  curl -X PUT https://6b1d774b7373e3cd83ed2804.mockapi.io/orders/<id> \
+    -H 'Content-Type: application/json' -d '{"paymentStatus":"paid"}'
+  ```
+
+### Заполнение `content`
+
+Данные лежат в `tool/seed/content_seed.json`. Залить их:
+
+```bash
+fvm dart run tool/seed_content.dart          # только если content пуст
+fvm dart run tool/seed_content.dart --reset  # сначала удалить всё, кроме уведомлений
+```
