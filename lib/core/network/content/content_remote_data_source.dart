@@ -8,7 +8,7 @@ import 'content_record_dto.dart';
 part 'content_remote_data_source.g.dart';
 
 /// Ресурс mockapi `/content`. Лежит в core: его читают несколько фич
-/// (каталог, товары, позже главная, конфиг, уведомления).
+/// (каталог, товары, главная, конфиг, уведомления).
 ///
 /// Особенности mockapi (README): фильтр `?field=value` ищет **подстроку**,
 /// поэтому вызывающий код перепроверяет точное совпадение `type` и `key`.
@@ -27,5 +27,18 @@ abstract class ContentRemoteDataSource {
     @Query('key') String? key,
     @Query('page') int? page,
     @Query('limit') int? limit,
+    @Query('sortBy') String? sortBy,
+    @Query('order') String? order,
   });
+
+  /// Новая запись (уведомление). Отвечает созданной записью с `id`.
+  @POST('/content')
+  Future<ContentRecordDto> createContent(@Body() ContentRecordRequestDto body);
+
+  /// Заменить `data` записи [id] (отметить уведомление прочитанным).
+  @PUT('/content/{id}')
+  Future<ContentRecordDto> updateContent(
+    @Path('id') String id,
+    @Body() ContentDataUpdateDto body,
+  );
 }
