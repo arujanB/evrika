@@ -1,0 +1,251 @@
+[
+  {
+    "type": "config",
+    "key": "",
+    "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "cashOnDeliveryEnabled": true,
+      "qrPollIntervalSec": 3,
+      "qrTimeoutSec": 120,
+      "qrAutoPayDelaySec": 10
+    }
+  },
+
+  { "type": "category", "key": "smartphones", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "smartphones", "source": "dummyjson", "slug": "smartphones", "order": 1 } },
+  { "type": "category", "key": "laptops", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "laptops", "source": "dummyjson", "slug": "laptops", "order": 2 } },
+  { "type": "category", "key": "tv", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "tv", "source": "evrika", "order": 3 } },
+  { "type": "category", "key": "appliances", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "appliances", "source": "evrika", "order": 4 } },
+  { "type": "category", "key": "audio", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "audio", "source": "evrika", "order": 5 } },
+  { "type": "category", "key": "accessories", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "accessories", "source": "dummyjson", "slug": "mobile-accessories", "order": 6 } },
+
+  { "type": "dc", "key": "dc-almaty", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "dc-almaty", "city": "Алматы" } },
+  { "type": "dc", "key": "dc-astana", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "dc-astana", "city": "Астана" } },
+  { "type": "dc", "key": "dc-shymkent", "createdAt": "2026-12-01T00:00:00Z", "data": { "id": "dc-shymkent", "city": "Шымкент" } },
+
+  { "type": "store", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "storeId": 1, "city": "Алматы", "address": "пр. Абая, 44", "lat": 43.2389, "lng": 76.9286, "workHours": "10:00–21:00", "phone": "+77272000001" } },
+  { "type": "store", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "storeId": 2, "city": "Алматы", "address": "ул. Розыбакиева, 247", "lat": 43.2015, "lng": 76.8925, "workHours": "10:00–22:00", "phone": "+77272000002" } },
+  { "type": "store", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "storeId": 3, "city": "Астана", "address": "пр. Туран, 37", "lat": 51.1283, "lng": 71.4305, "workHours": "10:00–22:00", "phone": "+77172000003" } },
+  { "type": "store", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "storeId": 4, "city": "Шымкент", "address": "пр. Тауке хана, 15", "lat": 42.3155, "lng": 69.5869, "workHours": "10:00–21:00", "phone": "+77252000004" } },
+
+  { "type": "banner", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "imageUrl": "https://dummyjson.com/image/800x400/1e3a8a/ffffff?text=OLED+TV+-20%25", "link": "/catalog/tv", "order": 1 } },
+  { "type": "banner", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "imageUrl": "https://dummyjson.com/image/800x400/065f46/ffffff?text=Home+Appliances+Week", "link": "/catalog/appliances", "order": 2 } },
+  { "type": "banner", "key": "", "createdAt": "2026-12-01T00:00:00Z", "data": { "imageUrl": "https://dummyjson.com/image/800x400/7c2d12/ffffff?text=Audio+Sale", "link": "/catalog/audio", "order": 3 } },
+
+  {
+    "type": "product", "key": "tv", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10001, "brand": "LG", "title": "LG OLED55C4",
+      "description": "OLED-телевизор 55\" с процессором α9 Gen7, Dolby Vision и webOS.",
+      "price": 649990, "oldPrice": 799990, "stock": 7, "dcId": "dc-astana",
+      "images": [
+        "https://dummyjson.com/image/600x600/111827/ffffff?text=LG+OLED55C4",
+        "https://dummyjson.com/image/600x600/1f2937/ffffff?text=LG+OLED55C4+side",
+        "https://dummyjson.com/image/600x600/374151/ffffff?text=LG+OLED55C4+back"
+      ],
+      "specs": [
+        { "key": "diagonal", "value": "55\"" },
+        { "key": "resolution", "value": "3840×2160" },
+        { "key": "refreshRate", "value": "120 Гц" },
+        { "key": "warranty", "value": "24 мес." }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "tv", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10002, "brand": "Samsung", "title": "Samsung QE55Q80D",
+      "description": "QLED-телевизор 55\" с Full Array подсветкой и Tizen.",
+      "price": 489990, "oldPrice": null, "stock": 12, "dcId": "dc-astana",
+      "images": [
+        "https://dummyjson.com/image/600x600/111827/ffffff?text=Samsung+Q80D",
+        "https://dummyjson.com/image/600x600/1f2937/ffffff?text=Samsung+Q80D+side"
+      ],
+      "specs": [
+        { "key": "diagonal", "value": "55\"" },
+        { "key": "resolution", "value": "3840×2160" },
+        { "key": "refreshRate", "value": "120 Гц" },
+        { "key": "warranty", "value": "12 мес." }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "tv", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10003, "brand": "Sony", "title": "Sony Bravia 55X85L",
+      "description": "4K-телевизор с Google TV и процессором X1.",
+      "price": 429990, "oldPrice": 469990, "stock": 0, "dcId": "dc-shymkent",
+      "images": [
+        "https://dummyjson.com/image/600x600/111827/ffffff?text=Sony+55X85L",
+        "https://dummyjson.com/image/600x600/1f2937/ffffff?text=Sony+55X85L+side"
+      ],
+      "specs": [
+        { "key": "diagonal", "value": "55\"" },
+        { "key": "resolution", "value": "3840×2160" },
+        { "key": "refreshRate", "value": "100 Гц" }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "tv", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10004, "brand": "LG", "title": "LG 43UR78",
+      "description": "Компактный 4K-телевизор 43\" для кухни или спальни.",
+      "price": 179990, "oldPrice": 209990, "stock": 25, "dcId": "dc-astana",
+      "images": [
+        "https://dummyjson.com/image/600x600/111827/ffffff?text=LG+43UR78",
+        "https://dummyjson.com/image/600x600/1f2937/ffffff?text=LG+43UR78+side"
+      ],
+      "specs": [
+        { "key": "diagonal", "value": "43\"" },
+        { "key": "resolution", "value": "3840×2160" },
+        { "key": "refreshRate", "value": "60 Гц" }
+      ]
+    }
+  },
+
+  {
+    "type": "product", "key": "appliances", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10101, "brand": "Samsung", "title": "Стиральная машина Samsung WW80T",
+      "description": "Загрузка 8 кг, инверторный мотор, пар против аллергенов.",
+      "price": 259990, "oldPrice": 299990, "stock": 9, "dcId": "dc-shymkent",
+      "images": [
+        "https://dummyjson.com/image/600x600/064e3b/ffffff?text=Samsung+WW80T",
+        "https://dummyjson.com/image/600x600/065f46/ffffff?text=Samsung+WW80T+open"
+      ],
+      "specs": [
+        { "key": "capacity", "value": "8 кг" },
+        { "key": "energyClass", "value": "A+++" },
+        { "key": "power", "value": "2200 Вт" },
+        { "key": "warranty", "value": "24 мес." }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "appliances", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10102, "brand": "LG", "title": "Холодильник LG GA-B509",
+      "description": "Двухкамерный холодильник No Frost с инверторным компрессором.",
+      "price": 389990, "oldPrice": null, "stock": 4, "dcId": "dc-shymkent",
+      "images": [
+        "https://dummyjson.com/image/600x600/064e3b/ffffff?text=LG+GA-B509",
+        "https://dummyjson.com/image/600x600/065f46/ffffff?text=LG+GA-B509+open"
+      ],
+      "specs": [
+        { "key": "capacity", "value": "419 л" },
+        { "key": "energyClass", "value": "A++" },
+        { "key": "weight", "value": "68 кг" }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "appliances", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10103, "brand": "Bosch", "title": "Посудомоечная машина Bosch SMS4",
+      "description": "Отдельностоящая, на 13 комплектов, 6 программ.",
+      "price": 279990, "oldPrice": 319990, "stock": 6, "dcId": "dc-astana",
+      "images": [
+        "https://dummyjson.com/image/600x600/064e3b/ffffff?text=Bosch+SMS4",
+        "https://dummyjson.com/image/600x600/065f46/ffffff?text=Bosch+SMS4+open"
+      ],
+      "specs": [
+        { "key": "capacity", "value": "13 комплектов" },
+        { "key": "energyClass", "value": "A++" },
+        { "key": "power", "value": "2400 Вт" }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "appliances", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10104, "brand": "Samsung", "title": "Пылесос Samsung Jet 75",
+      "description": "Беспроводной вертикальный пылесос с моющейся системой фильтрации.",
+      "price": 199990, "oldPrice": null, "stock": 15, "dcId": "dc-almaty",
+      "images": [
+        "https://dummyjson.com/image/600x600/064e3b/ffffff?text=Samsung+Jet+75",
+        "https://dummyjson.com/image/600x600/065f46/ffffff?text=Samsung+Jet+75+kit"
+      ],
+      "specs": [
+        { "key": "power", "value": "550 Вт" },
+        { "key": "batteryLife", "value": "до 60 мин" },
+        { "key": "weight", "value": "2,6 кг" }
+      ]
+    }
+  },
+
+  {
+    "type": "product", "key": "audio", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10201, "brand": "Sony", "title": "Sony WH-1000XM5",
+      "description": "Полноразмерные наушники с активным шумоподавлением.",
+      "price": 179990, "oldPrice": 199990, "stock": 20, "dcId": "dc-almaty",
+      "images": [
+        "https://dummyjson.com/image/600x600/7c2d12/ffffff?text=Sony+XM5",
+        "https://dummyjson.com/image/600x600/9a3412/ffffff?text=Sony+XM5+case",
+        "https://dummyjson.com/image/600x600/c2410c/ffffff?text=Sony+XM5+side"
+      ],
+      "specs": [
+        { "key": "connection", "value": "Bluetooth 5.2" },
+        { "key": "batteryLife", "value": "до 30 ч" },
+        { "key": "weight", "value": "250 г" },
+        { "key": "warranty", "value": "12 мес." }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "audio", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10202, "brand": "JBL", "title": "JBL Charge 5",
+      "description": "Портативная колонка с защитой IP67 и функцией powerbank.",
+      "price": 79990, "oldPrice": null, "stock": 30, "dcId": "dc-almaty",
+      "images": [
+        "https://dummyjson.com/image/600x600/7c2d12/ffffff?text=JBL+Charge+5",
+        "https://dummyjson.com/image/600x600/9a3412/ffffff?text=JBL+Charge+5+side"
+      ],
+      "specs": [
+        { "key": "connection", "value": "Bluetooth 5.1" },
+        { "key": "batteryLife", "value": "до 20 ч" },
+        { "key": "power", "value": "40 Вт" }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "audio", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10203, "brand": "Marshall", "title": "Marshall Emberton II",
+      "description": "Компактная колонка с фирменным звуком Marshall и защитой IP67.",
+      "price": 89990, "oldPrice": 99990, "stock": 8, "dcId": "dc-almaty",
+      "images": [
+        "https://dummyjson.com/image/600x600/7c2d12/ffffff?text=Emberton+II",
+        "https://dummyjson.com/image/600x600/9a3412/ffffff?text=Emberton+II+top"
+      ],
+      "specs": [
+        { "key": "connection", "value": "Bluetooth 5.1" },
+        { "key": "batteryLife", "value": "до 30 ч" },
+        { "key": "weight", "value": "700 г" }
+      ]
+    }
+  },
+  {
+    "type": "product", "key": "audio", "createdAt": "2026-12-01T00:00:00Z",
+    "data": {
+      "productId": 10204, "brand": "Samsung", "title": "Samsung Galaxy Buds3",
+      "description": "Беспроводные наушники-вкладыши с шумоподавлением.",
+      "price": 69990, "oldPrice": 84990, "stock": 18, "dcId": "dc-almaty",
+      "images": [
+        "https://dummyjson.com/image/600x600/7c2d12/ffffff?text=Galaxy+Buds3",
+        "https://dummyjson.com/image/600x600/9a3412/ffffff?text=Galaxy+Buds3+case"
+      ],
+      "specs": [
+        { "key": "connection", "value": "Bluetooth 5.4" },
+        { "key": "batteryLife", "value": "до 24 ч с кейсом" },
+        { "key": "warranty", "value": "12 мес." }
+      ]
+    }
+  },
+
+  {
+    "type": "notification", "key": "1", "createdAt": "2026-12-12T09:00:00Z",
+    "data": { "kind": "promo", "link": "/catalog/tv", "orderId": null, "shipmentId": null, "status": null, "isRead": false }
+  }
+]
