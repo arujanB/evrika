@@ -22,7 +22,7 @@ fvm flutter run
 | `hive_ce_flutter` | `Hive.initFlutter()`: инициализирует hive_ce в папке приложения на устройстве. |
 | `hive_ce_generator` (dev) | Генерирует адаптеры hive_ce, чтобы не писать сериализацию для кэша руками. |
 | `mocktail` (dev) | Моки зависимостей в unit-тестах без кодогенерации (в отличие от mockito). |
-| `connectivity_plus` | Стрим событий подключения от ОС для offline-first, без постоянных запросов; наличие интернета перепроверяется запросом `GET dummyjson.com/test`. |
+| `connectivity_plus` **7.0.0** (зафиксирована) | Стрим событий подключения от ОС для offline-first, без постоянных запросов; наличие интернета перепроверяется запросом `GET dummyjson.com/test`. Начиная с 7.1.0 плагин использует `NWPath.isUltraConstrained` (SDK iOS 26, Xcode 26+) и не собирается в Xcode 16.x; не поднимать без перехода на Xcode 26. |
 | `cupertino_ui` | В Flutter 3.50 `GlobalCupertinoLocalizations` переехал из `flutter_localizations` сюда. |
 
 ## Локализация
