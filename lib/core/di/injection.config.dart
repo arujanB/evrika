@@ -59,6 +59,8 @@ import 'package:evrika_shop/features/cart/domain/usecases/add_to_cart.dart'
     as _i540;
 import 'package:evrika_shop/features/cart/domain/usecases/change_cart_quantity.dart'
     as _i250;
+import 'package:evrika_shop/features/cart/domain/usecases/clear_cart.dart'
+    as _i155;
 import 'package:evrika_shop/features/cart/domain/usecases/get_cart.dart'
     as _i276;
 import 'package:evrika_shop/features/cart/domain/usecases/remove_from_cart.dart'
@@ -81,6 +83,14 @@ import 'package:evrika_shop/features/catalog/presentation/cubit/categories_cubit
     as _i197;
 import 'package:evrika_shop/features/catalog/presentation/cubit/category_products_cubit.dart'
     as _i353;
+import 'package:evrika_shop/features/checkout/data/repositories/checkout_repository_impl.dart'
+    as _i806;
+import 'package:evrika_shop/features/checkout/domain/repositories/checkout_repository.dart'
+    as _i101;
+import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart'
+    as _i1047;
+import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart'
+    as _i171;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
     as _i671;
 import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart'
@@ -216,6 +226,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i706.AuthSessionEvents>(),
       ),
     );
+    gh.lazySingleton<_i101.CheckoutRepository>(
+      () => _i806.CheckoutRepositoryImpl(gh<_i81.ContentRemoteDataSource>()),
+    );
     gh.factory<_i821.WatchNetworkStatus>(
       () => _i821.WatchNetworkStatus(gh<_i763.NetworkInfo>()),
     );
@@ -255,6 +268,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i184.CartRepository>(
       () => _i287.CartRepositoryImpl(gh<_i951.CartLocalDataSource>()),
     );
+    gh.factory<_i1047.GetCheckoutOptions>(
+      () => _i1047.GetCheckoutOptions(gh<_i101.CheckoutRepository>()),
+    );
     gh.lazySingleton<_i231.SettingsLocalDataSource>(
       () => _i231.SettingsLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'settings'),
@@ -265,6 +281,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i250.ChangeCartQuantity>(
       () => _i250.ChangeCartQuantity(gh<_i184.CartRepository>()),
+    );
+    gh.factory<_i155.ClearCart>(
+      () => _i155.ClearCart(gh<_i184.CartRepository>()),
     );
     gh.factory<_i276.GetCart>(() => _i276.GetCart(gh<_i184.CartRepository>()));
     gh.factory<_i640.RemoveFromCart>(
@@ -292,6 +311,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i512.Clock>(),
       ),
     );
+    gh.factory<_i171.PlaceOrder>(
+      () => _i171.PlaceOrder(gh<_i798.OrderRepository>()),
+    );
     gh.factory<_i784.GetOrder>(
       () => _i784.GetOrder(gh<_i798.OrderRepository>()),
     );
@@ -306,14 +328,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i341.GetCachedProducts>(
       () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
-    );
-    gh.lazySingleton<_i151.CartCubit>(
-      () => _i151.CartCubit(
-        gh<_i276.GetCart>(),
-        gh<_i540.AddToCart>(),
-        gh<_i250.ChangeCartQuantity>(),
-        gh<_i640.RemoveFromCart>(),
-      ),
     );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(
@@ -338,6 +352,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i728.SaveThemeMode>(
       () => _i728.SaveThemeMode(gh<_i548.SettingsRepository>()),
+    );
+    gh.lazySingleton<_i151.CartCubit>(
+      () => _i151.CartCubit(
+        gh<_i276.GetCart>(),
+        gh<_i540.AddToCart>(),
+        gh<_i250.ChangeCartQuantity>(),
+        gh<_i640.RemoveFromCart>(),
+        gh<_i155.ClearCart>(),
+      ),
     );
     gh.factory<_i509.ProductDetailsCubit>(
       () => _i509.ProductDetailsCubit(

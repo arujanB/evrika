@@ -25,4 +25,6 @@ abstract class ContentRecordDto with _$ContentRecordDto {
 abstract final class ContentType {
   static const String category = 'category';
   static const String product = 'product';
+  static const String config = 'config';
+  static const String store = 'store';
 }

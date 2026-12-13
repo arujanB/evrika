@@ -4,6 +4,7 @@ import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:evrika_shop/features/cart/domain/repositories/cart_repository.dart';
 import 'package:evrika_shop/features/cart/domain/usecases/add_to_cart.dart';
 import 'package:evrika_shop/features/cart/domain/usecases/change_cart_quantity.dart';
+import 'package:evrika_shop/features/cart/domain/usecases/clear_cart.dart';
 import 'package:evrika_shop/features/cart/domain/usecases/get_cart.dart';
 import 'package:evrika_shop/features/cart/domain/usecases/remove_from_cart.dart';
 import 'package:evrika_shop/features/cart/presentation/cubit/cart_cubit.dart';
@@ -38,5 +39,6 @@ CartCubit buildTestCartCubit({
     AddToCart(repo),
     ChangeCartQuantity(repo),
     RemoveFromCart(repo),
+    ClearCart(repo),
   )..load();
 }

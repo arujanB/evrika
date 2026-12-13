@@ -6,6 +6,7 @@ import '../../../product/domain/entities/product.dart';
 import '../../domain/entities/cart.dart';
 import '../../domain/usecases/add_to_cart.dart';
 import '../../domain/usecases/change_cart_quantity.dart';
+import '../../domain/usecases/clear_cart.dart';
 import '../../domain/usecases/get_cart.dart';
 import '../../domain/usecases/remove_from_cart.dart';
 import 'cart_state.dart';
@@ -21,12 +22,14 @@ class CartCubit extends Cubit<CartState> {
     this._addToCart,
     this._changeQuantity,
     this._removeFromCart,
+    this._clearCart,
   ) : super(const CartState());
 
   final GetCart _getCart;
   final AddToCart _addToCart;
   final ChangeCartQuantity _changeQuantity;
   final RemoveFromCart _removeFromCart;
+  final ClearCart _clearCart;
 
   /// Синхронно, до первого кадра: бейдж сразу с верным числом.
   void load() => _apply(_getCart());
@@ -49,6 +52,9 @@ class CartCubit extends Cubit<CartState> {
         emit(CartState(cart: before, failure: failure));
     }
   }
+
+  /// После оформления заказа.
+  Future<void> clear() async => _apply(await _clearCart());
 
   /// Успех — новая корзина без ошибки; ошибка — корзина прежняя.
   void _apply(Result<Cart> result) {
