@@ -49,6 +49,10 @@ import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart'
     as _i710;
 import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart'
     as _i59;
+import 'package:evrika_shop/features/cart/data/datasources/cart_local_data_source.dart'
+    as _i951;
+import 'package:evrika_shop/features/cart/data/repositories/cart_repository_impl.dart'
+    as _i287;
 import 'package:evrika_shop/features/cart/domain/repositories/cart_repository.dart'
     as _i184;
 import 'package:evrika_shop/features/cart/domain/usecases/add_to_cart.dart'
@@ -139,16 +143,6 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'catalog',
       preResolve: true,
     );
-    gh.factory<_i540.AddToCart>(
-      () => _i540.AddToCart(gh<_i184.CartRepository>()),
-    );
-    gh.factory<_i250.ChangeCartQuantity>(
-      () => _i250.ChangeCartQuantity(gh<_i184.CartRepository>()),
-    );
-    gh.factory<_i276.GetCart>(() => _i276.GetCart(gh<_i184.CartRepository>()));
-    gh.factory<_i640.RemoveFromCart>(
-      () => _i640.RemoveFromCart(gh<_i184.CartRepository>()),
-    );
     await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.productsBox,
       instanceName: 'products',
@@ -176,6 +170,11 @@ extension GetItInjectableX on _i174.GetIt {
           _i81.ContentRemoteDataSource(gh<_i361.Dio>(instanceName: 'mockApi')),
     );
     await gh.factoryAsync<_i1055.Box<String>>(
+      () => storageModule.cartBox,
+      instanceName: 'cart',
+      preResolve: true,
+    );
+    await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.authBox,
       instanceName: 'auth',
       preResolve: true,
@@ -189,6 +188,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i994.ProductsLocalDataSource>(
       () => _i994.ProductsLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'products'),
+      ),
+    );
+    gh.lazySingleton<_i951.CartLocalDataSource>(
+      () => _i951.CartLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'cart'),
       ),
     );
     gh.lazySingleton<_i286.AuthInterceptor>(
@@ -234,10 +238,23 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'dummyJson'),
       ),
     );
+    gh.lazySingleton<_i184.CartRepository>(
+      () => _i287.CartRepositoryImpl(gh<_i951.CartLocalDataSource>()),
+    );
     gh.lazySingleton<_i231.SettingsLocalDataSource>(
       () => _i231.SettingsLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'settings'),
       ),
+    );
+    gh.factory<_i540.AddToCart>(
+      () => _i540.AddToCart(gh<_i184.CartRepository>()),
+    );
+    gh.factory<_i250.ChangeCartQuantity>(
+      () => _i250.ChangeCartQuantity(gh<_i184.CartRepository>()),
+    );
+    gh.factory<_i276.GetCart>(() => _i276.GetCart(gh<_i184.CartRepository>()));
+    gh.factory<_i640.RemoveFromCart>(
+      () => _i640.RemoveFromCart(gh<_i184.CartRepository>()),
     );
     gh.lazySingleton<_i761.AuthLocalDataSource>(
       () => _i761.AuthLocalDataSource(

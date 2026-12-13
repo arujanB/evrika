@@ -28,6 +28,10 @@ abstract class StorageModule {
   Future<Box<String>> get productsBox =>
       Hive.openBox<String>(HiveBoxes.products);
 
+  @preResolve
+  @Named(HiveBoxes.cart)
+  Future<Box<String>> get cartBox => Hive.openBox<String>(HiveBoxes.cart);
+
   /// Защищённое хранилище для токенов (см. `SecureTokenStorage`).
   @lazySingleton
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
