@@ -1009,6 +1009,138 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{total, plural, one{Вручено {delivered} из {total} отправления} other{Вручено {delivered} из {total} отправлений}}'**
   String orderShipmentsDelivered(int delivered, int total);
+
+  /// Статус отправления 1/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Принят'**
+  String get shipmentStatusAccepted;
+
+  /// Статус отправления 2/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Обработан'**
+  String get shipmentStatusProcessed;
+
+  /// Статус отправления 3/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Собран'**
+  String get shipmentStatusAssembled;
+
+  /// Статус отправления 4/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Передан курьеру'**
+  String get shipmentStatusHandedToCourier;
+
+  /// Статус отправления 5/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Передан в сортировочный центр'**
+  String get shipmentStatusAtSortingCenter;
+
+  /// Статус отправления 6/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Едет к покупателю'**
+  String get shipmentStatusOutForDelivery;
+
+  /// Статус отправления 7/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Ожидает покупателя'**
+  String get shipmentStatusAwaitingCustomer;
+
+  /// Статус отправления 8/8
+  ///
+  /// In ru, this message translates to:
+  /// **'Вручён'**
+  String get shipmentStatusDelivered;
+
+  /// Данные статуса «Принят»: номер и дата заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ №{number} от {date}'**
+  String shipmentAcceptedInfo(String number, DateTime date);
+
+  /// Данные статуса «Обработан»
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтверждён магазином'**
+  String get shipmentProcessedInfo;
+
+  /// Данные статуса «Собран»
+  ///
+  /// In ru, this message translates to:
+  /// **'Собран на складе'**
+  String get shipmentAssembledInfo;
+
+  /// Данные статуса «Передан курьеру»
+  ///
+  /// In ru, this message translates to:
+  /// **'Курьерская служба: {service}'**
+  String shipmentCourierInfo(String service);
+
+  /// Данные статуса «Передан в сортировочный центр»: название и город
+  ///
+  /// In ru, this message translates to:
+  /// **'{name}, г. {city}'**
+  String shipmentSortingCenterInfo(String name, String city);
+
+  /// Данные статуса «Едет к покупателю»
+  ///
+  /// In ru, this message translates to:
+  /// **'Ожидаемая дата доставки: {date}'**
+  String shipmentExpectedDateInfo(DateTime date);
+
+  /// Подпись над крупным кодом получения
+  ///
+  /// In ru, this message translates to:
+  /// **'Код получения'**
+  String get shipmentPickupCode;
+
+  /// Адрес магазина самовывоза
+  ///
+  /// In ru, this message translates to:
+  /// **'Пункт выдачи: {address}'**
+  String shipmentPickupAddress(String address);
+
+  /// Окно курьерской доставки
+  ///
+  /// In ru, this message translates to:
+  /// **'Окно доставки: {from}–{to}'**
+  String shipmentDeliveryWindow(DateTime from, DateTime to);
+
+  /// Данные статуса «Вручён»: дата вручения
+  ///
+  /// In ru, this message translates to:
+  /// **'Вручён {date}'**
+  String shipmentDeliveredInfo(DateTime date);
+
+  /// Когда отправление получило статус
+  ///
+  /// In ru, this message translates to:
+  /// **'{time}'**
+  String shipmentStatusTime(DateTime time);
+
+  /// Для экранного диктора: статус уже пройден
+  ///
+  /// In ru, this message translates to:
+  /// **'пройден'**
+  String get shipmentStepDone;
+
+  /// Для экранного диктора: текущий статус
+  ///
+  /// In ru, this message translates to:
+  /// **'текущий статус'**
+  String get shipmentStepCurrent;
+
+  /// Для экранного диктора: статус ещё впереди
+  ///
+  /// In ru, this message translates to:
+  /// **'впереди'**
+  String get shipmentStepUpcoming;
 }
 
 class _AppLocalizationsDelegate

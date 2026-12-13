@@ -534,4 +534,118 @@ class AppLocalizationsKk extends AppLocalizations {
   String orderShipmentsDelivered(int delivered, int total) {
     return '$total жөнелтімнің $delivered табысталды';
   }
+
+  @override
+  String get shipmentStatusAccepted => 'Қабылданды';
+
+  @override
+  String get shipmentStatusProcessed => 'Өңделді';
+
+  @override
+  String get shipmentStatusAssembled => 'Жиналды';
+
+  @override
+  String get shipmentStatusHandedToCourier => 'Курьерге берілді';
+
+  @override
+  String get shipmentStatusAtSortingCenter => 'Сұрыптау орталығына берілді';
+
+  @override
+  String get shipmentStatusOutForDelivery => 'Сатып алушыға жолда';
+
+  @override
+  String get shipmentStatusAwaitingCustomer => 'Сатып алушыны күтуде';
+
+  @override
+  String get shipmentStatusDelivered => 'Табысталды';
+
+  @override
+  String shipmentAcceptedInfo(String number, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '№$number тапсырыс, $dateString';
+  }
+
+  @override
+  String get shipmentProcessedInfo => 'Дүкен растады';
+
+  @override
+  String get shipmentAssembledInfo => 'Қоймада жиналды';
+
+  @override
+  String shipmentCourierInfo(String service) {
+    return 'Курьерлік қызмет: $service';
+  }
+
+  @override
+  String shipmentSortingCenterInfo(String name, String city) {
+    return '$name, $city қ.';
+  }
+
+  @override
+  String shipmentExpectedDateInfo(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMMM',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Күтілетін жеткізу күні: $dateString';
+  }
+
+  @override
+  String get shipmentPickupCode => 'Алу коды';
+
+  @override
+  String shipmentPickupAddress(String address) {
+    return 'Беру пункті: $address';
+  }
+
+  @override
+  String shipmentDeliveryWindow(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat('HH:mm', localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'Жеткізу уақыты: $fromString–$toString';
+  }
+
+  @override
+  String shipmentDeliveredInfo(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y, HH:mm',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Табысталды: $dateString';
+  }
+
+  @override
+  String shipmentStatusTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get shipmentStepDone => 'өтті';
+
+  @override
+  String get shipmentStepCurrent => 'ағымдағы мәртебе';
+
+  @override
+  String get shipmentStepUpcoming => 'алда';
 }

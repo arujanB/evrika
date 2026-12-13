@@ -730,5 +730,154 @@
         "type": "int"
       }
     }
+  },
+  "shipmentStatusAccepted": "Принят",
+  "@shipmentStatusAccepted": {
+    "description": "Статус отправления 1/8"
+  },
+  "shipmentStatusProcessed": "Обработан",
+  "@shipmentStatusProcessed": {
+    "description": "Статус отправления 2/8"
+  },
+  "shipmentStatusAssembled": "Собран",
+  "@shipmentStatusAssembled": {
+    "description": "Статус отправления 3/8"
+  },
+  "shipmentStatusHandedToCourier": "Передан курьеру",
+  "@shipmentStatusHandedToCourier": {
+    "description": "Статус отправления 4/8"
+  },
+  "shipmentStatusAtSortingCenter": "Передан в сортировочный центр",
+  "@shipmentStatusAtSortingCenter": {
+    "description": "Статус отправления 5/8"
+  },
+  "shipmentStatusOutForDelivery": "Едет к покупателю",
+  "@shipmentStatusOutForDelivery": {
+    "description": "Статус отправления 6/8"
+  },
+  "shipmentStatusAwaitingCustomer": "Ожидает покупателя",
+  "@shipmentStatusAwaitingCustomer": {
+    "description": "Статус отправления 7/8"
+  },
+  "shipmentStatusDelivered": "Вручён",
+  "@shipmentStatusDelivered": {
+    "description": "Статус отправления 8/8"
+  },
+  "shipmentAcceptedInfo": "Заказ №{number} от {date}",
+  "@shipmentAcceptedInfo": {
+    "description": "Данные статуса «Принят»: номер и дата заказа",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "d MMM y",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "shipmentProcessedInfo": "Подтверждён магазином",
+  "@shipmentProcessedInfo": {
+    "description": "Данные статуса «Обработан»"
+  },
+  "shipmentAssembledInfo": "Собран на складе",
+  "@shipmentAssembledInfo": {
+    "description": "Данные статуса «Собран»"
+  },
+  "shipmentCourierInfo": "Курьерская служба: {service}",
+  "@shipmentCourierInfo": {
+    "description": "Данные статуса «Передан курьеру»",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "shipmentSortingCenterInfo": "{name}, г. {city}",
+  "@shipmentSortingCenterInfo": {
+    "description": "Данные статуса «Передан в сортировочный центр»: название и город",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "shipmentExpectedDateInfo": "Ожидаемая дата доставки: {date}",
+  "@shipmentExpectedDateInfo": {
+    "description": "Данные статуса «Едет к покупателю»",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d MMMM",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "shipmentPickupCode": "Код получения",
+  "@shipmentPickupCode": {
+    "description": "Подпись над крупным кодом получения"
+  },
+  "shipmentPickupAddress": "Пункт выдачи: {address}",
+  "@shipmentPickupAddress": {
+    "description": "Адрес магазина самовывоза",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "shipmentDeliveryWindow": "Окно доставки: {from}–{to}",
+  "@shipmentDeliveryWindow": {
+    "description": "Окно курьерской доставки",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "d MMM, HH:mm",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "shipmentDeliveredInfo": "Вручён {date}",
+  "@shipmentDeliveredInfo": {
+    "description": "Данные статуса «Вручён»: дата вручения",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d MMM y, HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "shipmentStatusTime": "{time}",
+  "@shipmentStatusTime": {
+    "description": "Когда отправление получило статус",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "d MMM, HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "shipmentStepDone": "пройден",
+  "@shipmentStepDone": {
+    "description": "Для экранного диктора: статус уже пройден"
+  },
+  "shipmentStepCurrent": "текущий статус",
+  "@shipmentStepCurrent": {
+    "description": "Для экранного диктора: текущий статус"
+  },
+  "shipmentStepUpcoming": "впереди",
+  "@shipmentStepUpcoming": {
+    "description": "Для экранного диктора: статус ещё впереди"
   }
 }

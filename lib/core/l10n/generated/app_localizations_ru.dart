@@ -539,4 +539,118 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get shipmentStatusAccepted => 'Принят';
+
+  @override
+  String get shipmentStatusProcessed => 'Обработан';
+
+  @override
+  String get shipmentStatusAssembled => 'Собран';
+
+  @override
+  String get shipmentStatusHandedToCourier => 'Передан курьеру';
+
+  @override
+  String get shipmentStatusAtSortingCenter => 'Передан в сортировочный центр';
+
+  @override
+  String get shipmentStatusOutForDelivery => 'Едет к покупателю';
+
+  @override
+  String get shipmentStatusAwaitingCustomer => 'Ожидает покупателя';
+
+  @override
+  String get shipmentStatusDelivered => 'Вручён';
+
+  @override
+  String shipmentAcceptedInfo(String number, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Заказ №$number от $dateString';
+  }
+
+  @override
+  String get shipmentProcessedInfo => 'Подтверждён магазином';
+
+  @override
+  String get shipmentAssembledInfo => 'Собран на складе';
+
+  @override
+  String shipmentCourierInfo(String service) {
+    return 'Курьерская служба: $service';
+  }
+
+  @override
+  String shipmentSortingCenterInfo(String name, String city) {
+    return '$name, г. $city';
+  }
+
+  @override
+  String shipmentExpectedDateInfo(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMMM',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Ожидаемая дата доставки: $dateString';
+  }
+
+  @override
+  String get shipmentPickupCode => 'Код получения';
+
+  @override
+  String shipmentPickupAddress(String address) {
+    return 'Пункт выдачи: $address';
+  }
+
+  @override
+  String shipmentDeliveryWindow(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat('HH:mm', localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'Окно доставки: $fromString–$toString';
+  }
+
+  @override
+  String shipmentDeliveredInfo(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y, HH:mm',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Вручён $dateString';
+  }
+
+  @override
+  String shipmentStatusTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get shipmentStepDone => 'пройден';
+
+  @override
+  String get shipmentStepCurrent => 'текущий статус';
+
+  @override
+  String get shipmentStepUpcoming => 'впереди';
 }
