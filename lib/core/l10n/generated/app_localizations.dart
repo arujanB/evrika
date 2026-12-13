@@ -403,6 +403,66 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Нет сети. Обновлено {time}'**
   String offlineBannerUpdated(DateTime time);
+
+  /// Ошибка: нет сети (общая, для экранов данных)
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет подключения к интернету'**
+  String get errorNoNetwork;
+
+  /// Ошибка: запрошенного нет на сервере (404)
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не нашлось'**
+  String get errorNotFound;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Смартфоны'**
+  String get categorySmartphones;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Ноутбуки'**
+  String get categoryLaptops;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Телевизоры'**
+  String get categoryTv;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Бытовая техника'**
+  String get categoryAppliances;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Аудиотехника'**
+  String get categoryAudio;
+
+  /// Категория
+  ///
+  /// In ru, this message translates to:
+  /// **'Аксессуары'**
+  String get categoryAccessories;
+
+  /// Пустой каталог
+  ///
+  /// In ru, this message translates to:
+  /// **'Категорий пока нет'**
+  String get catalogEmpty;
+
+  /// Пустая категория
+  ///
+  /// In ru, this message translates to:
+  /// **'В этой категории пока нет товаров'**
+  String get catalogNoProducts;
 }
 
 class _AppLocalizationsDelegate

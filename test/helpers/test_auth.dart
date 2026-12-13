@@ -15,11 +15,13 @@ import 'package:evrika_shop/features/auth/domain/usecases/watch_session_expired.
 import 'package:evrika_shop/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart';
+import 'package:evrika_shop/features/catalog/domain/entities/category.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import 'test_catalog.dart';
 import 'test_settings_cubit.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -86,9 +88,11 @@ Future<AuthCubit> buildTestAuthCubit({
 /// Всё приложение с тестовыми cubit-ами (без hive, сети и DI-инициализации).
 Future<Widget> buildTestApp({
   User? user,
+  List<Category>? categories,
   AppLanguage language = AppLanguage.ru,
   Stream<void> sessionExpired = const Stream.empty(),
 }) async {
+  registerTestCatalog(categories: categories);
   final auth = await buildTestAuthCubit(
     user: user,
     sessionExpired: sessionExpired,

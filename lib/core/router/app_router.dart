@@ -11,7 +11,10 @@ import '../../features/auth/presentation/cubit/register_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/cart/presentation/pages/cart_page.dart';
+import '../../features/catalog/presentation/cubit/categories_cubit.dart';
+import '../../features/catalog/presentation/cubit/category_products_cubit.dart';
 import '../../features/catalog/presentation/pages/catalog_page.dart';
+import '../../features/catalog/presentation/pages/category_products_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/settings/presentation/pages/profile_page.dart';
@@ -62,7 +65,28 @@ class AppRouter {
             MainShell(navigationShell: navigationShell),
         branches: [
           _branch(AppRoutes.home, const HomePage()),
-          _branch(AppRoutes.catalog, const CatalogPage()),
+          _branch(
+            AppRoutes.catalog,
+            // Cubit создаётся при первом открытии вкладки и живёт, пока
+            // жива вкладка: при возврате категории уже на экране.
+            BlocProvider(
+              create: (_) => getIt<CategoriesCubit>()..load(),
+              child: const CatalogPage(),
+            ),
+            routes: [
+              GoRoute(
+                path: ':${AppRoutes.categoryIdParam}',
+                builder: (context, state) {
+                  final String id =
+                      state.pathParameters[AppRoutes.categoryIdParam] ?? '';
+                  return BlocProvider(
+                    create: (_) => getIt<CategoryProductsCubit>()..load(id),
+                    child: CategoryProductsPage(categoryId: id),
+                  );
+                },
+              ),
+            ],
+          ),
           _branch(AppRoutes.cart, const CartPage()),
           _branch(AppRoutes.orders, const OrdersPage()),
           _branch(

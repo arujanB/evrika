@@ -61,6 +61,10 @@ import 'package:evrika_shop/features/catalog/domain/usecases/get_cached_categori
     as _i269;
 import 'package:evrika_shop/features/catalog/domain/usecases/get_category.dart'
     as _i1000;
+import 'package:evrika_shop/features/catalog/presentation/cubit/categories_cubit.dart'
+    as _i197;
+import 'package:evrika_shop/features/catalog/presentation/cubit/category_products_cubit.dart'
+    as _i353;
 import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
     as _i523;
 import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
@@ -249,6 +253,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i706.AuthSessionEvents>(),
       ),
     );
+    gh.factory<_i197.CategoriesCubit>(
+      () => _i197.CategoriesCubit(
+        gh<_i269.GetCachedCategories>(),
+        gh<_i875.FetchCategories>(),
+        gh<_i821.WatchNetworkStatus>(),
+      ),
+    );
     gh.factory<_i407.GetSettings>(
       () => _i407.GetSettings(gh<_i548.SettingsRepository>()),
     );
@@ -263,6 +274,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i407.GetSettings>(),
         gh<_i728.SaveThemeMode>(),
         gh<_i238.SaveLanguage>(),
+      ),
+    );
+    gh.factory<_i353.CategoryProductsCubit>(
+      () => _i353.CategoryProductsCubit(
+        gh<_i1000.GetCategory>(),
+        gh<_i341.GetCachedProducts>(),
+        gh<_i995.FetchProductsPage>(),
+        gh<_i821.WatchNetworkStatus>(),
       ),
     );
     gh.factory<_i389.GetCachedUser>(

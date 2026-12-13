@@ -50,5 +50,15 @@
   "priceTenge": "{price} ₸",
   "discountBadge": "−{percent}%",
   "offlineBanner": "Желі жоқ. Сақталған деректер көрсетілген",
-  "offlineBannerUpdated": "Желі жоқ. Жаңартылды: {time}"
+  "offlineBannerUpdated": "Желі жоқ. Жаңартылды: {time}",
+  "errorNoNetwork": "Интернетке қосылым жоқ",
+  "errorNotFound": "Ештеңе табылмады",
+  "categorySmartphones": "Смартфондар",
+  "categoryLaptops": "Ноутбуктер",
+  "categoryTv": "Теледидарлар",
+  "categoryAppliances": "Тұрмыстық техника",
+  "categoryAudio": "Аудиотехника",
+  "categoryAccessories": "Аксессуарлар",
+  "catalogEmpty": "Санаттар әзірге жоқ",
+  "catalogNoProducts": "Бұл санатта әзірге тауар жоқ"
 }

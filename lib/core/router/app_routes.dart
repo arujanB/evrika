@@ -7,6 +7,15 @@ abstract final class AppRoutes {
   static const String orders = '/orders';
   static const String profile = '/profile';
 
+  /// Товары категории внутри вкладки «Каталог»: `/catalog/tv`.
+  static const String categoryIdParam = 'categoryId';
+  static String categoryProducts(String categoryId) => '$catalog/$categoryId';
+
+  /// Карточка товара на весь экран: `/product/10001`.
+  static const String product = '/product';
+  static const String productIdParam = 'productId';
+  static String productDetails(int id) => '$product/$id';
+
   /// Настройки вложены в профиль: открываются внутри вкладки «Профиль».
   /// [settingsSegment] — относительный путь для GoRoute, [settings] — полный.
   static const String settingsSegment = 'settings';

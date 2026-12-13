@@ -185,4 +185,34 @@ class AppLocalizationsKk extends AppLocalizations {
 
     return 'Желі жоқ. Жаңартылды: $timeString';
   }
+
+  @override
+  String get errorNoNetwork => 'Интернетке қосылым жоқ';
+
+  @override
+  String get errorNotFound => 'Ештеңе табылмады';
+
+  @override
+  String get categorySmartphones => 'Смартфондар';
+
+  @override
+  String get categoryLaptops => 'Ноутбуктер';
+
+  @override
+  String get categoryTv => 'Теледидарлар';
+
+  @override
+  String get categoryAppliances => 'Тұрмыстық техника';
+
+  @override
+  String get categoryAudio => 'Аудиотехника';
+
+  @override
+  String get categoryAccessories => 'Аксессуарлар';
+
+  @override
+  String get catalogEmpty => 'Санаттар әзірге жоқ';
+
+  @override
+  String get catalogNoProducts => 'Бұл санатта әзірге тауар жоқ';
 }

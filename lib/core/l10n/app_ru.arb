@@ -234,5 +234,45 @@
         "isCustomDateFormat": "true"
       }
     }
+  },
+  "errorNoNetwork": "Нет подключения к интернету",
+  "@errorNoNetwork": {
+    "description": "Ошибка: нет сети (общая, для экранов данных)"
+  },
+  "errorNotFound": "Ничего не нашлось",
+  "@errorNotFound": {
+    "description": "Ошибка: запрошенного нет на сервере (404)"
+  },
+  "categorySmartphones": "Смартфоны",
+  "@categorySmartphones": {
+    "description": "Категория"
+  },
+  "categoryLaptops": "Ноутбуки",
+  "@categoryLaptops": {
+    "description": "Категория"
+  },
+  "categoryTv": "Телевизоры",
+  "@categoryTv": {
+    "description": "Категория"
+  },
+  "categoryAppliances": "Бытовая техника",
+  "@categoryAppliances": {
+    "description": "Категория"
+  },
+  "categoryAudio": "Аудиотехника",
+  "@categoryAudio": {
+    "description": "Категория"
+  },
+  "categoryAccessories": "Аксессуары",
+  "@categoryAccessories": {
+    "description": "Категория"
+  },
+  "catalogEmpty": "Категорий пока нет",
+  "@catalogEmpty": {
+    "description": "Пустой каталог"
+  },
+  "catalogNoProducts": "В этой категории пока нет товаров",
+  "@catalogNoProducts": {
+    "description": "Пустая категория"
   }
 }

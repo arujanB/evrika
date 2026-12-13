@@ -5,6 +5,7 @@ library;
 export 'app_network_image.dart';
 export 'discount_badge.dart';
 export 'empty_view.dart';
+export 'failure_message.dart';
 export 'error_view.dart';
 export 'loading_view.dart';
 export 'offline_banner.dart';

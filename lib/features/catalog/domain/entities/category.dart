@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../product/domain/entities/product_list_source.dart';
+
 part 'category.freezed.dart';
 
 /// Откуда берутся товары категории.
@@ -24,4 +26,15 @@ abstract class Category with _$Category {
     /// Порядок в списке.
     @Default(0) int order,
   }) = _Category;
+
+  const Category._();
+
+  /// Откуда грузить товары этой категории.
+  ProductListSource get listSource => switch (source) {
+    CategorySource.dummyJson => ProductListSource.dummyJson(
+      categoryId: id,
+      slug: slug ?? id,
+    ),
+    CategorySource.evrika => ProductListSource.evrika(categoryId: id),
+  };
 }

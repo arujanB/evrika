@@ -184,4 +184,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return 'Нет сети. Обновлено $timeString';
   }
+
+  @override
+  String get errorNoNetwork => 'Нет подключения к интернету';
+
+  @override
+  String get errorNotFound => 'Ничего не нашлось';
+
+  @override
+  String get categorySmartphones => 'Смартфоны';
+
+  @override
+  String get categoryLaptops => 'Ноутбуки';
+
+  @override
+  String get categoryTv => 'Телевизоры';
+
+  @override
+  String get categoryAppliances => 'Бытовая техника';
+
+  @override
+  String get categoryAudio => 'Аудиотехника';
+
+  @override
+  String get categoryAccessories => 'Аксессуары';
+
+  @override
+  String get catalogEmpty => 'Категорий пока нет';
+
+  @override
+  String get catalogNoProducts => 'В этой категории пока нет товаров';
 }
