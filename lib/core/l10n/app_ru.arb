@@ -75,5 +75,114 @@
   "languageKazakh": "Қазақша",
   "@languageKazakh": {
     "description": "Название казахского языка (на самом языке, чтобы его было легко найти)"
+  },
+  "commonCancel": "Отмена",
+  "@commonCancel": {
+    "description": "Кнопка отмены в диалогах"
+  },
+  "authLoginTitle": "Вход",
+  "@authLoginTitle": {
+    "description": "Заголовок экрана входа"
+  },
+  "authRegisterTitle": "Регистрация",
+  "@authRegisterTitle": {
+    "description": "Заголовок экрана регистрации"
+  },
+  "authIdentifier": "Email или телефон",
+  "@authIdentifier": {
+    "description": "Поле логина: email или телефон"
+  },
+  "authIdentifierHint": "name@mail.kz или +7 701 123 45 67",
+  "@authIdentifierHint": {
+    "description": "Подсказка-пример в поле логина"
+  },
+  "authPassword": "Пароль",
+  "@authPassword": {
+    "description": "Поле пароля"
+  },
+  "authPasswordRepeat": "Повторите пароль",
+  "@authPasswordRepeat": {
+    "description": "Поле повтора пароля при регистрации"
+  },
+  "authFirstName": "Имя",
+  "@authFirstName": {
+    "description": "Поле имени"
+  },
+  "authLastName": "Фамилия",
+  "@authLastName": {
+    "description": "Поле фамилии"
+  },
+  "authSignIn": "Войти",
+  "@authSignIn": {
+    "description": "Кнопка входа"
+  },
+  "authSignUp": "Зарегистрироваться",
+  "@authSignUp": {
+    "description": "Кнопка регистрации"
+  },
+  "authNoAccount": "Нет аккаунта? Зарегистрироваться",
+  "@authNoAccount": {
+    "description": "Ссылка с экрана входа на регистрацию"
+  },
+  "authHaveAccount": "Уже есть аккаунт? Войти",
+  "@authHaveAccount": {
+    "description": "Ссылка с экрана регистрации на вход"
+  },
+  "authShowPassword": "Показать пароль",
+  "@authShowPassword": {
+    "description": "Подсказка кнопки-глаза"
+  },
+  "authHidePassword": "Скрыть пароль",
+  "@authHidePassword": {
+    "description": "Подсказка кнопки-глаза"
+  },
+  "authErrorRequired": "Заполните поле",
+  "@authErrorRequired": {
+    "description": "Ошибка: пустое поле"
+  },
+  "authErrorIdentifierFormat": "Введите email или телефон в формате +7 701 123 45 67",
+  "@authErrorIdentifierFormat": {
+    "description": "Ошибка: неверный формат email/телефона"
+  },
+  "authErrorPasswordShort": "Минимум {min} символов",
+  "@authErrorPasswordShort": {
+    "description": "Ошибка: короткий пароль",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authErrorPasswordMismatch": "Пароли не совпадают",
+  "@authErrorPasswordMismatch": {
+    "description": "Ошибка: повтор пароля не совпал"
+  },
+  "authErrorInvalidCredentials": "Неверный email/телефон или пароль",
+  "@authErrorInvalidCredentials": {
+    "description": "Ошибка входа: пользователь не найден или пароль неверный"
+  },
+  "authErrorNoNetwork": "Нет подключения к интернету. Проверьте сеть и попробуйте снова",
+  "@authErrorNoNetwork": {
+    "description": "Ошибка: нет сети"
+  },
+  "authSessionExpired": "Сессия истекла. Войдите снова",
+  "@authSessionExpired": {
+    "description": "Баннер на экране входа после истечения сессии"
+  },
+  "authRegisterDemoNotice": "Аккаунт создан (демо). Сервер не сохраняет новых пользователей, поэтому вы вошли под тестовым аккаунтом",
+  "@authRegisterDemoNotice": {
+    "description": "SnackBar после регистрации"
+  },
+  "authDemoHint": "Демо-вход: {email} / {password}",
+  "@authDemoHint": {
+    "description": "Подсказка с данными тестового пользователя на экране входа",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
   }
 }

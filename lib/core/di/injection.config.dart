@@ -39,6 +39,12 @@ import 'package:evrika_shop/features/auth/domain/usecases/register.dart'
     as _i813;
 import 'package:evrika_shop/features/auth/domain/usecases/watch_session_expired.dart'
     as _i62;
+import 'package:evrika_shop/features/auth/presentation/cubit/auth_cubit.dart'
+    as _i582;
+import 'package:evrika_shop/features/auth/presentation/cubit/login_cubit.dart'
+    as _i710;
+import 'package:evrika_shop/features/auth/presentation/cubit/register_cubit.dart'
+    as _i59;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
     as _i231;
 import 'package:evrika_shop/features/settings/data/repositories/settings_repository_impl.dart'
@@ -172,6 +178,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i62.WatchSessionExpired>(
       () => _i62.WatchSessionExpired(gh<_i335.AuthRepository>()),
+    );
+    gh.singleton<_i582.AuthCubit>(
+      () => _i582.AuthCubit(
+        gh<_i389.GetCachedUser>(),
+        gh<_i85.RefreshCurrentUser>(),
+        gh<_i925.Logout>(),
+        gh<_i62.WatchSessionExpired>(),
+      ),
+    );
+    gh.factory<_i710.LoginCubit>(() => _i710.LoginCubit(gh<_i797.Login>()));
+    gh.factory<_i59.RegisterCubit>(
+      () => _i59.RegisterCubit(gh<_i813.Register>()),
     );
     return this;
   }

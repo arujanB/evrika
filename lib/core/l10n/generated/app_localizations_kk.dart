@@ -65,4 +65,84 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get languageKazakh => 'Қазақша';
+
+  @override
+  String get commonCancel => 'Болдырмау';
+
+  @override
+  String get authLoginTitle => 'Кіру';
+
+  @override
+  String get authRegisterTitle => 'Тіркелу';
+
+  @override
+  String get authIdentifier => 'Email немесе телефон';
+
+  @override
+  String get authIdentifierHint => 'name@mail.kz немесе +7 701 123 45 67';
+
+  @override
+  String get authPassword => 'Құпиясөз';
+
+  @override
+  String get authPasswordRepeat => 'Құпиясөзді қайталаңыз';
+
+  @override
+  String get authFirstName => 'Аты';
+
+  @override
+  String get authLastName => 'Тегі';
+
+  @override
+  String get authSignIn => 'Кіру';
+
+  @override
+  String get authSignUp => 'Тіркелу';
+
+  @override
+  String get authNoAccount => 'Аккаунтыңыз жоқ па? Тіркеліңіз';
+
+  @override
+  String get authHaveAccount => 'Аккаунтыңыз бар ма? Кіріңіз';
+
+  @override
+  String get authShowPassword => 'Құпиясөзді көрсету';
+
+  @override
+  String get authHidePassword => 'Құпиясөзді жасыру';
+
+  @override
+  String get authErrorRequired => 'Өрісті толтырыңыз';
+
+  @override
+  String get authErrorIdentifierFormat =>
+      'Email немесе телефонды +7 701 123 45 67 форматында енгізіңіз';
+
+  @override
+  String authErrorPasswordShort(int min) {
+    return 'Кемінде $min таңба';
+  }
+
+  @override
+  String get authErrorPasswordMismatch => 'Құпиясөздер сәйкес келмейді';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'Email/телефон немесе құпиясөз қате';
+
+  @override
+  String get authErrorNoNetwork =>
+      'Интернетке қосылым жоқ. Желіні тексеріп, қайталап көріңіз';
+
+  @override
+  String get authSessionExpired => 'Сессия мерзімі бітті. Қайта кіріңіз';
+
+  @override
+  String get authRegisterDemoNotice =>
+      'Аккаунт құрылды (демо). Сервер жаңа пайдаланушыларды сақтамайды, сондықтан сіз тестілік аккаунтпен кірдіңіз';
+
+  @override
+  String authDemoHint(String email, String password) {
+    return 'Демо кіру: $email / $password';
+  }
 }

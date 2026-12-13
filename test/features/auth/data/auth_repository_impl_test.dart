@@ -7,7 +7,7 @@ import 'package:evrika_shop/core/network/auth_session_events.dart';
 import 'package:evrika_shop/core/storage/token_storage.dart';
 import 'package:evrika_shop/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:evrika_shop/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:evrika_shop/features/auth/data/demo_account.dart';
+import 'package:evrika_shop/features/auth/domain/demo_account.dart';
 import 'package:evrika_shop/features/auth/data/models/add_user_request_dto.dart';
 import 'package:evrika_shop/features/auth/data/models/login_request_dto.dart';
 import 'package:evrika_shop/features/auth/data/models/login_response_dto.dart';

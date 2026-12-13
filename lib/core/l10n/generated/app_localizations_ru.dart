@@ -65,4 +65,83 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get languageKazakh => 'Қазақша';
+
+  @override
+  String get commonCancel => 'Отмена';
+
+  @override
+  String get authLoginTitle => 'Вход';
+
+  @override
+  String get authRegisterTitle => 'Регистрация';
+
+  @override
+  String get authIdentifier => 'Email или телефон';
+
+  @override
+  String get authIdentifierHint => 'name@mail.kz или +7 701 123 45 67';
+
+  @override
+  String get authPassword => 'Пароль';
+
+  @override
+  String get authPasswordRepeat => 'Повторите пароль';
+
+  @override
+  String get authFirstName => 'Имя';
+
+  @override
+  String get authLastName => 'Фамилия';
+
+  @override
+  String get authSignIn => 'Войти';
+
+  @override
+  String get authSignUp => 'Зарегистрироваться';
+
+  @override
+  String get authNoAccount => 'Нет аккаунта? Зарегистрироваться';
+
+  @override
+  String get authHaveAccount => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get authShowPassword => 'Показать пароль';
+
+  @override
+  String get authHidePassword => 'Скрыть пароль';
+
+  @override
+  String get authErrorRequired => 'Заполните поле';
+
+  @override
+  String get authErrorIdentifierFormat =>
+      'Введите email или телефон в формате +7 701 123 45 67';
+
+  @override
+  String authErrorPasswordShort(int min) {
+    return 'Минимум $min символов';
+  }
+
+  @override
+  String get authErrorPasswordMismatch => 'Пароли не совпадают';
+
+  @override
+  String get authErrorInvalidCredentials => 'Неверный email/телефон или пароль';
+
+  @override
+  String get authErrorNoNetwork =>
+      'Нет подключения к интернету. Проверьте сеть и попробуйте снова';
+
+  @override
+  String get authSessionExpired => 'Сессия истекла. Войдите снова';
+
+  @override
+  String get authRegisterDemoNotice =>
+      'Аккаунт создан (демо). Сервер не сохраняет новых пользователей, поэтому вы вошли под тестовым аккаунтом';
+
+  @override
+  String authDemoHint(String email, String password) {
+    return 'Демо-вход: $email / $password';
+  }
 }

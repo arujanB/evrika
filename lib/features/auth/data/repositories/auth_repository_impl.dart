@@ -14,7 +14,7 @@ import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_local_data_source.dart';
 import '../datasources/auth_remote_data_source.dart';
-import '../demo_account.dart';
+import '../../domain/demo_account.dart';
 import '../mappers/user_mapper.dart';
 import '../models/add_user_request_dto.dart';
 import '../models/login_request_dto.dart';

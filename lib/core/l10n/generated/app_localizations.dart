@@ -211,6 +211,150 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Қазақша'**
   String get languageKazakh;
+
+  /// Кнопка отмены в диалогах
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get commonCancel;
+
+  /// Заголовок экрана входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход'**
+  String get authLoginTitle;
+
+  /// Заголовок экрана регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Регистрация'**
+  String get authRegisterTitle;
+
+  /// Поле логина: email или телефон
+  ///
+  /// In ru, this message translates to:
+  /// **'Email или телефон'**
+  String get authIdentifier;
+
+  /// Подсказка-пример в поле логина
+  ///
+  /// In ru, this message translates to:
+  /// **'name@mail.kz или +7 701 123 45 67'**
+  String get authIdentifierHint;
+
+  /// Поле пароля
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get authPassword;
+
+  /// Поле повтора пароля при регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите пароль'**
+  String get authPasswordRepeat;
+
+  /// Поле имени
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get authFirstName;
+
+  /// Поле фамилии
+  ///
+  /// In ru, this message translates to:
+  /// **'Фамилия'**
+  String get authLastName;
+
+  /// Кнопка входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти'**
+  String get authSignIn;
+
+  /// Кнопка регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Зарегистрироваться'**
+  String get authSignUp;
+
+  /// Ссылка с экрана входа на регистрацию
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет аккаунта? Зарегистрироваться'**
+  String get authNoAccount;
+
+  /// Ссылка с экрана регистрации на вход
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже есть аккаунт? Войти'**
+  String get authHaveAccount;
+
+  /// Подсказка кнопки-глаза
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать пароль'**
+  String get authShowPassword;
+
+  /// Подсказка кнопки-глаза
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть пароль'**
+  String get authHidePassword;
+
+  /// Ошибка: пустое поле
+  ///
+  /// In ru, this message translates to:
+  /// **'Заполните поле'**
+  String get authErrorRequired;
+
+  /// Ошибка: неверный формат email/телефона
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите email или телефон в формате +7 701 123 45 67'**
+  String get authErrorIdentifierFormat;
+
+  /// Ошибка: короткий пароль
+  ///
+  /// In ru, this message translates to:
+  /// **'Минимум {min} символов'**
+  String authErrorPasswordShort(int min);
+
+  /// Ошибка: повтор пароля не совпал
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароли не совпадают'**
+  String get authErrorPasswordMismatch;
+
+  /// Ошибка входа: пользователь не найден или пароль неверный
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный email/телефон или пароль'**
+  String get authErrorInvalidCredentials;
+
+  /// Ошибка: нет сети
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет подключения к интернету. Проверьте сеть и попробуйте снова'**
+  String get authErrorNoNetwork;
+
+  /// Баннер на экране входа после истечения сессии
+  ///
+  /// In ru, this message translates to:
+  /// **'Сессия истекла. Войдите снова'**
+  String get authSessionExpired;
+
+  /// SnackBar после регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Аккаунт создан (демо). Сервер не сохраняет новых пользователей, поэтому вы вошли под тестовым аккаунтом'**
+  String get authRegisterDemoNotice;
+
+  /// Подсказка с данными тестового пользователя на экране входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Демо-вход: {email} / {password}'**
+  String authDemoHint(String email, String password);
 }
 
 class _AppLocalizationsDelegate
