@@ -1,3 +1,4 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:injectable/injectable.dart';
 
@@ -13,4 +14,8 @@ abstract class StorageModule {
   @Named(HiveBoxes.settings)
   Future<Box<String>> get settingsBox =>
       Hive.openBox<String>(HiveBoxes.settings);
+
+  /// Защищённое хранилище для токенов (см. `SecureTokenStorage`).
+  @lazySingleton
+  FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
 }

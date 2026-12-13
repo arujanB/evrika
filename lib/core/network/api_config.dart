@@ -16,4 +16,7 @@ abstract final class ApiConfig {
 abstract final class DioNames {
   static const String dummyJson = 'dummyJson';
   static const String mockApi = 'mockApi';
+
+  /// DummyJSON без `AuthInterceptor`: для refresh и повтора запросов.
+  static const String dummyJsonRefresh = 'dummyJsonRefresh';
 }
