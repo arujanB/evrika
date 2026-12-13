@@ -127,6 +127,8 @@ import 'package:evrika_shop/features/home/domain/usecases/get_cached_banners.dar
     as _i733;
 import 'package:evrika_shop/features/home/domain/usecases/get_cached_popular_products.dart'
     as _i465;
+import 'package:evrika_shop/features/home/presentation/cubit/home_cubit.dart'
+    as _i531;
 import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart'
     as _i193;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
@@ -421,6 +423,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i465.GetCachedPopularProducts>(
       () => _i465.GetCachedPopularProducts(gh<_i401.HomeRepository>()),
+    );
+    gh.factory<_i531.HomeCubit>(
+      () => _i531.HomeCubit(
+        gh<_i733.GetCachedBanners>(),
+        gh<_i879.FetchBanners>(),
+        gh<_i465.GetCachedPopularProducts>(),
+        gh<_i881.FetchPopularProducts>(),
+        gh<_i821.WatchNetworkStatus>(),
+      ),
     );
     gh.factory<_i330.FetchProduct>(
       () => _i330.FetchProduct(gh<_i366.ProductRepository>()),
