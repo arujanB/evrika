@@ -23,6 +23,7 @@ import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/checkout/presentation/pages/qr_payment_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/orders/presentation/cubit/orders_cubit.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/product/presentation/cubit/product_details_cubit.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
@@ -146,7 +147,22 @@ class AppRouter {
             ],
           ),
           _branch(AppRoutes.cart, const CartPage()),
-          _branch(AppRoutes.orders, const OrdersPage()),
+          _branch(
+            AppRoutes.orders,
+            // Cubit живёт вместе с вкладкой. Вкладка защищена (вход нужен),
+            // поэтому пользователь уже известен; смену пользователя
+            // страница отслеживает сама.
+            BlocProvider(
+              create: (_) {
+                final cubit = getIt<OrdersCubit>();
+                if (_auth.state case Authenticated(:final user)) {
+                  cubit.load(user.id);
+                }
+                return cubit;
+              },
+              child: const OrdersPage(),
+            ),
+          ),
           _branch(
             AppRoutes.profile,
             const ProfilePage(),

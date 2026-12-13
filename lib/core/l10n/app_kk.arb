@@ -140,5 +140,16 @@
   "qrWaiting": "Банктің растауын күтеміз…",
   "qrDemoHint": "Демо: «банк» тапсырысты {seconds} с кейін өзі төлейді",
   "qrExpired": "Төлеу уақыты өтіп кетті",
-  "qrSemantics": "{id} тапсырысын төлеуге арналған QR-код"
+  "qrSemantics": "{id} тапсырысын төлеуге арналған QR-код",
+  "ordersEmpty": "Сізде әзірге тапсырыс жоқ",
+  "orderNumber": "№{id} тапсырыс",
+  "orderCreatedAt": "Рәсімделді: {date}",
+  "paymentStatusPending": "Төлемді күтуде",
+  "paymentStatusPaid": "Төленді",
+  "paymentStatusFailed": "Төлем өтпеді",
+  "paymentStatusExpired": "Төлеу уақыты өтті",
+  "paymentStatusOnDelivery": "Алған кезде төлеу",
+  "orderStatusCancelled": "Бас тартылды",
+  "orderDelivered": "Тапсырыс табысталды",
+  "orderShipmentsDelivered": "{total} жөнелтімнің {delivered} табысталды"
 }

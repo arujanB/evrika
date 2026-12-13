@@ -489,4 +489,49 @@ class AppLocalizationsKk extends AppLocalizations {
   String qrSemantics(String id) {
     return '$id тапсырысын төлеуге арналған QR-код';
   }
+
+  @override
+  String get ordersEmpty => 'Сізде әзірге тапсырыс жоқ';
+
+  @override
+  String orderNumber(String id) {
+    return '№$id тапсырыс';
+  }
+
+  @override
+  String orderCreatedAt(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y, HH:mm',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Рәсімделді: $dateString';
+  }
+
+  @override
+  String get paymentStatusPending => 'Төлемді күтуде';
+
+  @override
+  String get paymentStatusPaid => 'Төленді';
+
+  @override
+  String get paymentStatusFailed => 'Төлем өтпеді';
+
+  @override
+  String get paymentStatusExpired => 'Төлеу уақыты өтті';
+
+  @override
+  String get paymentStatusOnDelivery => 'Алған кезде төлеу';
+
+  @override
+  String get orderStatusCancelled => 'Бас тартылды';
+
+  @override
+  String get orderDelivered => 'Тапсырыс табысталды';
+
+  @override
+  String orderShipmentsDelivered(int delivered, int total) {
+    return '$total жөнелтімнің $delivered табысталды';
+  }
 }

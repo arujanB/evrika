@@ -488,4 +488,55 @@ class AppLocalizationsRu extends AppLocalizations {
   String qrSemantics(String id) {
     return 'QR-код для оплаты заказа $id';
   }
+
+  @override
+  String get ordersEmpty => 'У вас пока нет заказов';
+
+  @override
+  String orderNumber(String id) {
+    return 'Заказ №$id';
+  }
+
+  @override
+  String orderCreatedAt(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'd MMM y, HH:mm',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Оформлен $dateString';
+  }
+
+  @override
+  String get paymentStatusPending => 'Ожидает оплаты';
+
+  @override
+  String get paymentStatusPaid => 'Оплачен';
+
+  @override
+  String get paymentStatusFailed => 'Оплата не прошла';
+
+  @override
+  String get paymentStatusExpired => 'Время оплаты истекло';
+
+  @override
+  String get paymentStatusOnDelivery => 'Оплата при получении';
+
+  @override
+  String get orderStatusCancelled => 'Отменён';
+
+  @override
+  String get orderDelivered => 'Заказ вручён';
+
+  @override
+  String orderShipmentsDelivered(int delivered, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Вручено $delivered из $total отправлений',
+      one: 'Вручено $delivered из $total отправления',
+    );
+    return '$_temp0';
+  }
 }

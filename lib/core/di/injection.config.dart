@@ -136,6 +136,8 @@ import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart'
     as _i784;
 import 'package:evrika_shop/features/orders/domain/usecases/watch_orders_changes.dart'
     as _i804;
+import 'package:evrika_shop/features/orders/presentation/cubit/orders_cubit.dart'
+    as _i160;
 import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
     as _i523;
 import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
@@ -523,6 +525,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1047.GetCheckoutOptions>(),
         gh<_i171.PlaceOrder>(),
         gh<_i821.WatchNetworkStatus>(),
+      ),
+    );
+    gh.factory<_i160.OrdersCubit>(
+      () => _i160.OrdersCubit(
+        gh<_i1033.GetCachedOrders>(),
+        gh<_i18.FetchOrders>(),
+        gh<_i821.WatchNetworkStatus>(),
+        gh<_i804.WatchOrdersChanges>(),
       ),
     );
     gh.factory<_i710.LoginCubit>(() => _i710.LoginCubit(gh<_i797.Login>()));

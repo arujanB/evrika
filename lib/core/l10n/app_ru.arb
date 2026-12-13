@@ -666,5 +666,69 @@
         "type": "String"
       }
     }
+  },
+  "ordersEmpty": "У вас пока нет заказов",
+  "@ordersEmpty": {
+    "description": "Пустой список заказов"
+  },
+  "orderNumber": "Заказ №{id}",
+  "@orderNumber": {
+    "description": "Номер заказа в заголовке",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCreatedAt": "Оформлен {date}",
+  "@orderCreatedAt": {
+    "description": "Дата и время оформления заказа",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d MMM y, HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "paymentStatusPending": "Ожидает оплаты",
+  "@paymentStatusPending": {
+    "description": "Статус оплаты: не оплачен"
+  },
+  "paymentStatusPaid": "Оплачен",
+  "@paymentStatusPaid": {
+    "description": "Статус оплаты: оплачен"
+  },
+  "paymentStatusFailed": "Оплата не прошла",
+  "@paymentStatusFailed": {
+    "description": "Статус оплаты: банк отклонил"
+  },
+  "paymentStatusExpired": "Время оплаты истекло",
+  "@paymentStatusExpired": {
+    "description": "Статус оплаты: QR истёк"
+  },
+  "paymentStatusOnDelivery": "Оплата при получении",
+  "@paymentStatusOnDelivery": {
+    "description": "Статус оплаты: наличными при получении, ещё не оплачен"
+  },
+  "orderStatusCancelled": "Отменён",
+  "@orderStatusCancelled": {
+    "description": "Заказ отменён"
+  },
+  "orderDelivered": "Заказ вручён",
+  "@orderDelivered": {
+    "description": "Все отправления заказа вручены"
+  },
+  "orderShipmentsDelivered": "{total, plural, one{Вручено {delivered} из {total} отправления} other{Вручено {delivered} из {total} отправлений}}",
+  "@orderShipmentsDelivered": {
+    "description": "Сколько отправлений заказа вручено",
+    "placeholders": {
+      "delivered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

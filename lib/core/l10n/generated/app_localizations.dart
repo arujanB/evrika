@@ -943,6 +943,72 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'QR-код для оплаты заказа {id}'**
   String qrSemantics(String id);
+
+  /// Пустой список заказов
+  ///
+  /// In ru, this message translates to:
+  /// **'У вас пока нет заказов'**
+  String get ordersEmpty;
+
+  /// Номер заказа в заголовке
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ №{id}'**
+  String orderNumber(String id);
+
+  /// Дата и время оформления заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Оформлен {date}'**
+  String orderCreatedAt(DateTime date);
+
+  /// Статус оплаты: не оплачен
+  ///
+  /// In ru, this message translates to:
+  /// **'Ожидает оплаты'**
+  String get paymentStatusPending;
+
+  /// Статус оплаты: оплачен
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплачен'**
+  String get paymentStatusPaid;
+
+  /// Статус оплаты: банк отклонил
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата не прошла'**
+  String get paymentStatusFailed;
+
+  /// Статус оплаты: QR истёк
+  ///
+  /// In ru, this message translates to:
+  /// **'Время оплаты истекло'**
+  String get paymentStatusExpired;
+
+  /// Статус оплаты: наличными при получении, ещё не оплачен
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата при получении'**
+  String get paymentStatusOnDelivery;
+
+  /// Заказ отменён
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменён'**
+  String get orderStatusCancelled;
+
+  /// Все отправления заказа вручены
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ вручён'**
+  String get orderDelivered;
+
+  /// Сколько отправлений заказа вручено
+  ///
+  /// In ru, this message translates to:
+  /// **'{total, plural, one{Вручено {delivered} из {total} отправления} other{Вручено {delivered} из {total} отправлений}}'**
+  String orderShipmentsDelivered(int delivered, int total);
 }
 
 class _AppLocalizationsDelegate
