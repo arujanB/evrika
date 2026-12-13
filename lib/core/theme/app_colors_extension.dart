@@ -16,6 +16,8 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.rating,
     required this.offlineBanner,
     required this.onOfflineBanner,
+    required this.qrForeground,
+    required this.qrBackground,
   });
 
   final Color success;
@@ -28,6 +30,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color offlineBanner;
   final Color onOfflineBanner;
 
+  /// Модули и фон QR-кода оплаты.
+  final Color qrForeground;
+  final Color qrBackground;
+
   static const AppColorsExtension light = AppColorsExtension(
     success: AppPalette.successLight,
     warning: AppPalette.warningLight,
@@ -36,6 +42,8 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     rating: AppPalette.ratingLight,
     offlineBanner: AppPalette.offlineBannerLight,
     onOfflineBanner: AppPalette.onOfflineBannerLight,
+    qrForeground: AppPalette.qrForeground,
+    qrBackground: AppPalette.qrBackground,
   );
 
   static const AppColorsExtension dark = AppColorsExtension(
@@ -46,6 +54,8 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     rating: AppPalette.ratingDark,
     offlineBanner: AppPalette.offlineBannerDark,
     onOfflineBanner: AppPalette.onOfflineBannerDark,
+    qrForeground: AppPalette.qrForeground,
+    qrBackground: AppPalette.qrBackground,
   );
 
   @override
@@ -57,6 +67,8 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? rating,
     Color? offlineBanner,
     Color? onOfflineBanner,
+    Color? qrForeground,
+    Color? qrBackground,
   }) {
     return AppColorsExtension(
       success: success ?? this.success,
@@ -66,6 +78,8 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       rating: rating ?? this.rating,
       offlineBanner: offlineBanner ?? this.offlineBanner,
       onOfflineBanner: onOfflineBanner ?? this.onOfflineBanner,
+      qrForeground: qrForeground ?? this.qrForeground,
+      qrBackground: qrBackground ?? this.qrBackground,
     );
   }
 
@@ -84,6 +98,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       onOfflineBanner:
           Color.lerp(onOfflineBanner, other.onOfflineBanner, t) ??
           onOfflineBanner,
+      qrForeground:
+          Color.lerp(qrForeground, other.qrForeground, t) ?? qrForeground,
+      qrBackground:
+          Color.lerp(qrBackground, other.qrBackground, t) ?? qrBackground,
     );
   }
 }

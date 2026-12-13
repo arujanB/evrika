@@ -623,5 +623,48 @@
   "cardNumberHint": "0000 0000 0000 0000",
   "@cardNumberHint": {
     "description": "Подсказка формата в поле номера карты"
+  },
+  "qrTitle": "Оплата по QR",
+  "@qrTitle": {
+    "description": "Заголовок экрана оплаты по QR"
+  },
+  "qrScanHint": "Отсканируйте код в приложении банка",
+  "@qrScanHint": {
+    "description": "Подсказка над QR-кодом"
+  },
+  "qrTimeLeft": "Код действует ещё {time}",
+  "@qrTimeLeft": {
+    "description": "Обратный отсчёт действия QR, time — «1:45»",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "qrWaiting": "Ждём подтверждения от банка…",
+  "@qrWaiting": {
+    "description": "Статус под QR-кодом"
+  },
+  "qrDemoHint": "Демо: «банк» сам оплатит заказ через {seconds} с",
+  "@qrDemoHint": {
+    "description": "Подсказка об имитации оплаты",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "qrExpired": "Время на оплату истекло",
+  "@qrExpired": {
+    "description": "QR-код больше не действует"
+  },
+  "qrSemantics": "QR-код для оплаты заказа {id}",
+  "@qrSemantics": {
+    "description": "Описание QR-кода для экранного диктора",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

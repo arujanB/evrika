@@ -901,6 +901,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'0000 0000 0000 0000'**
   String get cardNumberHint;
+
+  /// Заголовок экрана оплаты по QR
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата по QR'**
+  String get qrTitle;
+
+  /// Подсказка над QR-кодом
+  ///
+  /// In ru, this message translates to:
+  /// **'Отсканируйте код в приложении банка'**
+  String get qrScanHint;
+
+  /// Обратный отсчёт действия QR, time — «1:45»
+  ///
+  /// In ru, this message translates to:
+  /// **'Код действует ещё {time}'**
+  String qrTimeLeft(String time);
+
+  /// Статус под QR-кодом
+  ///
+  /// In ru, this message translates to:
+  /// **'Ждём подтверждения от банка…'**
+  String get qrWaiting;
+
+  /// Подсказка об имитации оплаты
+  ///
+  /// In ru, this message translates to:
+  /// **'Демо: «банк» сам оплатит заказ через {seconds} с'**
+  String qrDemoHint(int seconds);
+
+  /// QR-код больше не действует
+  ///
+  /// In ru, this message translates to:
+  /// **'Время на оплату истекло'**
+  String get qrExpired;
+
+  /// Описание QR-кода для экранного диктора
+  ///
+  /// In ru, this message translates to:
+  /// **'QR-код для оплаты заказа {id}'**
+  String qrSemantics(String id);
 }
 
 class _AppLocalizationsDelegate

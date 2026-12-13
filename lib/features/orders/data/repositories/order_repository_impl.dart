@@ -50,18 +50,17 @@ class OrderRepositoryImpl implements OrderRepository {
     for (final CartItem item in draft.items) {
       byDc.putIfAbsent(item.dcId, () => []).add(item);
     }
-    final String created = OrderCodes.shipmentStatus[ShipmentStatus.created]!;
+    final String created = OrderCodes.shipmentStatus(ShipmentStatus.created);
     final bool payNow = draft.paymentMethod != PaymentMethod.cash;
     return OrderDto(
       userId: draft.userId,
       createdAt: at,
-      status:
-          OrderCodes.orderStatus[payNow
-              ? OrderStatus.awaitingPayment
-              : OrderStatus.processing]!,
-      paymentMethod: OrderCodes.paymentMethod[draft.paymentMethod]!,
-      paymentStatus: OrderCodes.paymentStatus[PaymentStatus.pending]!,
-      deliveryType: OrderCodes.deliveryType[draft.deliveryType]!,
+      status: OrderCodes.orderStatus(
+        payNow ? OrderStatus.awaitingPayment : OrderStatus.processing,
+      ),
+      paymentMethod: OrderCodes.paymentMethod(draft.paymentMethod),
+      paymentStatus: OrderCodes.paymentStatus(PaymentStatus.pending),
+      deliveryType: OrderCodes.deliveryType(draft.deliveryType),
       storeId: draft.deliveryType == DeliveryType.pickup ? draft.storeId : null,
       address: draft.deliveryType == DeliveryType.delivery
           ? draft.address

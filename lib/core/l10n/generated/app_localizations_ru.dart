@@ -461,4 +461,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cardNumberHint => '0000 0000 0000 0000';
+
+  @override
+  String get qrTitle => 'Оплата по QR';
+
+  @override
+  String get qrScanHint => 'Отсканируйте код в приложении банка';
+
+  @override
+  String qrTimeLeft(String time) {
+    return 'Код действует ещё $time';
+  }
+
+  @override
+  String get qrWaiting => 'Ждём подтверждения от банка…';
+
+  @override
+  String qrDemoHint(int seconds) {
+    return 'Демо: «банк» сам оплатит заказ через $seconds с';
+  }
+
+  @override
+  String get qrExpired => 'Время на оплату истекло';
+
+  @override
+  String qrSemantics(String id) {
+    return 'QR-код для оплаты заказа $id';
+  }
 }

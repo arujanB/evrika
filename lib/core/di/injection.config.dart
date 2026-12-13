@@ -93,16 +93,26 @@ import 'package:evrika_shop/features/checkout/domain/repositories/checkout_repos
     as _i101;
 import 'package:evrika_shop/features/checkout/domain/repositories/payment_repository.dart'
     as _i894;
+import 'package:evrika_shop/features/checkout/domain/usecases/expire_qr_payment.dart'
+    as _i12;
+import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_config.dart'
+    as _i24;
 import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart'
     as _i1047;
 import 'package:evrika_shop/features/checkout/domain/usecases/pay_by_card.dart'
     as _i976;
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart'
     as _i171;
+import 'package:evrika_shop/features/checkout/domain/usecases/restart_qr_payment.dart'
+    as _i154;
+import 'package:evrika_shop/features/checkout/domain/usecases/simulate_qr_bank_payment.dart'
+    as _i132;
 import 'package:evrika_shop/features/checkout/presentation/cubit/card_payment_cubit.dart'
     as _i940;
 import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.dart'
     as _i273;
+import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_cubit.dart'
+    as _i574;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
     as _i671;
 import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart'
@@ -286,6 +296,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i184.CartRepository>(
       () => _i287.CartRepositoryImpl(gh<_i951.CartLocalDataSource>()),
     );
+    gh.factory<_i24.GetCheckoutConfig>(
+      () => _i24.GetCheckoutConfig(gh<_i101.CheckoutRepository>()),
+    );
     gh.factory<_i1047.GetCheckoutOptions>(
       () => _i1047.GetCheckoutOptions(gh<_i101.CheckoutRepository>()),
     );
@@ -329,8 +342,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i512.Clock>(),
       ),
     );
+    gh.factory<_i12.ExpireQrPayment>(
+      () => _i12.ExpireQrPayment(gh<_i798.OrderRepository>()),
+    );
     gh.factory<_i171.PlaceOrder>(
       () => _i171.PlaceOrder(gh<_i798.OrderRepository>()),
+    );
+    gh.factory<_i154.RestartQrPayment>(
+      () => _i154.RestartQrPayment(gh<_i798.OrderRepository>()),
     );
     gh.factory<_i784.GetOrder>(
       () => _i784.GetOrder(gh<_i798.OrderRepository>()),
@@ -350,6 +369,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i976.PayByCard>(
       () => _i976.PayByCard(gh<_i894.PaymentRepository>()),
     );
+    gh.factory<_i132.SimulateQrBankPayment>(
+      () => _i132.SimulateQrBankPayment(gh<_i894.PaymentRepository>()),
+    );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(
         gh<_i58.AuthRemoteDataSource>(),
@@ -363,6 +385,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i269.GetCachedCategories>(),
         gh<_i875.FetchCategories>(),
         gh<_i821.WatchNetworkStatus>(),
+      ),
+    );
+    gh.factory<_i574.QrPaymentCubit>(
+      () => _i574.QrPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i24.GetCheckoutConfig>(),
+        gh<_i132.SimulateQrBankPayment>(),
+        gh<_i12.ExpireQrPayment>(),
+        gh<_i154.RestartQrPayment>(),
       ),
     );
     gh.factory<_i407.GetSettings>(

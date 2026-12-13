@@ -31,4 +31,16 @@ class FakeAcquirerDataSource {
         : PaymentStatus.paid;
     return _orders.updateOrder(orderId, paymentStatusUpdate(status));
   }
+
+  /// «Клиент оплатил QR в банке»: если заказ всё ещё `pending`, ставим
+  /// `paid`. Иначе (QR истёк, уже оплачен) ничего не меняем.
+  Future<OrderDto> payQrIfPending(String orderId) async {
+    final OrderDto order = await _orders.getOrder(orderId);
+    final String pending = OrderCodes.paymentStatus(PaymentStatus.pending);
+    if (order.paymentStatus != pending) return order;
+    return _orders.updateOrder(
+      orderId,
+      paymentStatusUpdate(PaymentStatus.paid),
+    );
+  }
 }

@@ -92,4 +92,30 @@ void main() {
 
     expect((result as Err<PaymentStatus>).failure, isA<NetworkFailure>());
   });
+
+  group('QR: имитация банка', () {
+    test('заказ ждёт оплаты → PUT paid', () async {
+      when(() => remote.getOrder('12')).thenAnswer((_) async => _stored);
+
+      final result = await repository.simulateQrBankPayment('12');
+
+      expect((result as Success<PaymentStatus>).value, PaymentStatus.paid);
+      verify(
+        () => remote.updateOrder(
+          '12',
+          const OrderUpdateDto(paymentStatus: 'paid', status: 'processing'),
+        ),
+      ).called(1);
+    });
+
+    test('QR уже истёк → ничего не меняем', () async {
+      when(() => remote.getOrder('12'))
+          .thenAnswer((_) async => _stored.copyWith(paymentStatus: 'expired'));
+
+      final result = await repository.simulateQrBankPayment('12');
+
+      expect((result as Success<PaymentStatus>).value, PaymentStatus.expired);
+      verifyNever(() => remote.updateOrder(any(), any()));
+    });
+  });
 }
