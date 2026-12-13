@@ -21,9 +21,8 @@ void main() {
 
   test('GetCachedCategories отдаёт кэш репозитория', () async {
     final cached = Cached([_tv], _time);
-    when(
-      repository.getCachedCategories,
-    ).thenAnswer((_) async => Success(cached));
+    when(repository.getCachedCategories)
+        .thenAnswer((_) async => Success(cached));
 
     final result = await GetCachedCategories(repository)();
 
@@ -31,9 +30,8 @@ void main() {
   });
 
   test('FetchCategories отдаёт ответ сети', () async {
-    when(
-      repository.fetchCategories,
-    ).thenAnswer((_) async => const Err(NetworkFailure()));
+    when(repository.fetchCategories)
+        .thenAnswer((_) async => const Err(NetworkFailure()));
 
     final result = await FetchCategories(repository)();
 
@@ -42,9 +40,8 @@ void main() {
 
   group('GetCategory', () {
     test('есть в кэше → без сети', () async {
-      when(
-        repository.getCachedCategories,
-      ).thenAnswer((_) async => Success(Cached([_tv], _time)));
+      when(repository.getCachedCategories)
+          .thenAnswer((_) async => Success(Cached([_tv], _time)));
 
       final result = await GetCategory(repository)('tv');
 
@@ -53,12 +50,10 @@ void main() {
     });
 
     test('нет в кэше → берёт из сети', () async {
-      when(
-        repository.getCachedCategories,
-      ).thenAnswer((_) async => const Success(null));
-      when(
-        repository.fetchCategories,
-      ).thenAnswer((_) async => Success(Cached([_tv], _time)));
+      when(repository.getCachedCategories)
+          .thenAnswer((_) async => const Success(null));
+      when(repository.fetchCategories)
+          .thenAnswer((_) async => Success(Cached([_tv], _time)));
 
       final result = await GetCategory(repository)('tv');
 
@@ -66,12 +61,10 @@ void main() {
     });
 
     test('нет нигде → ServerFailure 404', () async {
-      when(
-        repository.getCachedCategories,
-      ).thenAnswer((_) async => const Success(null));
-      when(
-        repository.fetchCategories,
-      ).thenAnswer((_) async => Success(Cached([_tv], _time)));
+      when(repository.getCachedCategories)
+          .thenAnswer((_) async => const Success(null));
+      when(repository.fetchCategories)
+          .thenAnswer((_) async => Success(Cached([_tv], _time)));
 
       final result = await GetCategory(repository)('laptops');
 
@@ -82,12 +75,10 @@ void main() {
     });
 
     test('ошибка сети пробрасывается', () async {
-      when(
-        repository.getCachedCategories,
-      ).thenAnswer((_) async => const Success(null));
-      when(
-        repository.fetchCategories,
-      ).thenAnswer((_) async => const Err(NetworkFailure()));
+      when(repository.getCachedCategories)
+          .thenAnswer((_) async => const Success(null));
+      when(repository.fetchCategories)
+          .thenAnswer((_) async => const Err(NetworkFailure()));
 
       final result = await GetCategory(repository)('tv');
 

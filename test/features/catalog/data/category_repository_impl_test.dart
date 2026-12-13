@@ -62,9 +62,8 @@ void main() {
 
   group('fetchCategories', () {
     test('точный type, без неизвестных, по order; пишет кэш', () async {
-      when(
-        () => remote.getContent(type: 'category'),
-      ).thenAnswer((_) async => _records);
+      when(() => remote.getContent(type: 'category'))
+          .thenAnswer((_) async => _records);
 
       final result = await repository.fetchCategories();
 
@@ -78,9 +77,8 @@ void main() {
     });
 
     test('нет сети → NetworkFailure, кэш не трогаем', () async {
-      when(
-        () => remote.getContent(type: 'category'),
-      ).thenThrow(dioError(DioExceptionType.connectionError));
+      when(() => remote.getContent(type: 'category'))
+          .thenThrow(dioError(DioExceptionType.connectionError));
 
       final result = await repository.fetchCategories();
 
@@ -89,9 +87,8 @@ void main() {
     });
 
     test('404 от mockapi → пустой список', () async {
-      when(() => remote.getContent(type: 'category')).thenThrow(
-        dioError(DioExceptionType.badResponse, status: 404),
-      );
+      when(() => remote.getContent(type: 'category'))
+          .thenThrow(dioError(DioExceptionType.badResponse, status: 404));
 
       final result = await repository.fetchCategories();
 
@@ -99,9 +96,8 @@ void main() {
     });
 
     test('ошибка записи кэша не мешает ответу', () async {
-      when(
-        () => remote.getContent(type: 'category'),
-      ).thenAnswer((_) async => _records);
+      when(() => remote.getContent(type: 'category'))
+          .thenAnswer((_) async => _records);
       when(() => local.writeCategories(any())).thenThrow(Exception('disk'));
 
       final result = await repository.fetchCategories();
@@ -118,9 +114,8 @@ void main() {
     });
 
     test('что записали, то и прочитали', () async {
-      when(
-        () => remote.getContent(type: 'category'),
-      ).thenAnswer((_) async => _records);
+      when(() => remote.getContent(type: 'category'))
+          .thenAnswer((_) async => _records);
       await repository.fetchCategories();
       final String raw =
           verify(() => local.writeCategories(captureAny())).captured.single

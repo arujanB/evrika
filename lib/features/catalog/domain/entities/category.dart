@@ -17,8 +17,10 @@ abstract class Category with _$Category {
   const factory Category({
     required String id,
     required CategorySource source,
+
     /// Slug категории в DummyJSON. Только для [CategorySource.dummyJson].
     String? slug,
+
     /// Порядок в списке.
     @Default(0) int order,
   }) = _Category;

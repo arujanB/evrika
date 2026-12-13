@@ -60,6 +60,22 @@ import 'package:evrika_shop/features/catalog/domain/usecases/get_cached_categori
     as _i269;
 import 'package:evrika_shop/features/catalog/domain/usecases/get_category.dart'
     as _i1000;
+import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
+    as _i523;
+import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
+    as _i994;
+import 'package:evrika_shop/features/product/data/repositories/product_repository_impl.dart'
+    as _i812;
+import 'package:evrika_shop/features/product/domain/repositories/product_repository.dart'
+    as _i366;
+import 'package:evrika_shop/features/product/domain/usecases/fetch_product.dart'
+    as _i330;
+import 'package:evrika_shop/features/product/domain/usecases/fetch_products_page.dart'
+    as _i995;
+import 'package:evrika_shop/features/product/domain/usecases/get_cached_product.dart'
+    as _i431;
+import 'package:evrika_shop/features/product/domain/usecases/get_cached_products.dart'
+    as _i341;
 import 'package:evrika_shop/features/settings/data/datasources/settings_local_data_source.dart'
     as _i231;
 import 'package:evrika_shop/features/settings/data/repositories/settings_repository_impl.dart'
@@ -143,6 +159,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i56.InternetProbe>(),
       ),
     );
+    gh.lazySingleton<_i994.ProductsLocalDataSource>(
+      () => _i994.ProductsLocalDataSource(
+        gh<_i1055.Box<String>>(instanceName: 'products'),
+      ),
+    );
     gh.lazySingleton<_i286.AuthInterceptor>(
       () => _i286.AuthInterceptor(
         gh<_i165.TokenStorage>(),
@@ -178,6 +199,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i58.AuthRemoteDataSource>(
       () => _i58.AuthRemoteDataSource(gh<_i361.Dio>(instanceName: 'dummyJson')),
     );
+    gh.lazySingleton<_i523.DummyJsonProductsDataSource>(
+      () => _i523.DummyJsonProductsDataSource(
+        gh<_i361.Dio>(instanceName: 'dummyJson'),
+      ),
+    );
     gh.lazySingleton<_i231.SettingsLocalDataSource>(
       () => _i231.SettingsLocalDataSource(
         gh<_i1055.Box<String>>(instanceName: 'settings'),
@@ -190,6 +216,26 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i548.SettingsRepository>(
       () => _i508.SettingsRepositoryImpl(gh<_i231.SettingsLocalDataSource>()),
+    );
+    gh.lazySingleton<_i366.ProductRepository>(
+      () => _i812.ProductRepositoryImpl(
+        gh<_i523.DummyJsonProductsDataSource>(),
+        gh<_i81.ContentRemoteDataSource>(),
+        gh<_i994.ProductsLocalDataSource>(),
+        gh<_i512.Clock>(),
+      ),
+    );
+    gh.factory<_i330.FetchProduct>(
+      () => _i330.FetchProduct(gh<_i366.ProductRepository>()),
+    );
+    gh.factory<_i995.FetchProductsPage>(
+      () => _i995.FetchProductsPage(gh<_i366.ProductRepository>()),
+    );
+    gh.factory<_i431.GetCachedProduct>(
+      () => _i431.GetCachedProduct(gh<_i366.ProductRepository>()),
+    );
+    gh.factory<_i341.GetCachedProducts>(
+      () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
     );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(
