@@ -673,6 +673,138 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Оформление заказа'**
   String get checkoutTitle;
+
+  /// Секция оформления: доставка или самовывоз
+  ///
+  /// In ru, this message translates to:
+  /// **'Способ получения'**
+  String get checkoutDeliveryTitle;
+
+  /// Способ получения: курьером по адресу
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставка'**
+  String get deliveryCourier;
+
+  /// Способ получения: из магазина
+  ///
+  /// In ru, this message translates to:
+  /// **'Самовывоз'**
+  String get deliveryPickup;
+
+  /// Поле адреса
+  ///
+  /// In ru, this message translates to:
+  /// **'Адрес доставки'**
+  String get checkoutAddress;
+
+  /// Подсказка в поле адреса
+  ///
+  /// In ru, this message translates to:
+  /// **'Город, улица, дом, квартира'**
+  String get checkoutAddressHint;
+
+  /// Ошибка: адрес пустой или слишком короткий
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите адрес полностью'**
+  String get checkoutAddressError;
+
+  /// Ошибка: самовывоз без магазина
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите магазин'**
+  String get checkoutStoreError;
+
+  /// Список магазинов пуст
+  ///
+  /// In ru, this message translates to:
+  /// **'Магазинов для самовывоза пока нет'**
+  String get checkoutNoStores;
+
+  /// Подпись магазина: город и часы работы
+  ///
+  /// In ru, this message translates to:
+  /// **'{city} · {hours}'**
+  String checkoutStoreSubtitle(String city, String hours);
+
+  /// Секция выбора оплаты
+  ///
+  /// In ru, this message translates to:
+  /// **'Способ оплаты'**
+  String get checkoutPaymentTitle;
+
+  /// Способ оплаты
+  ///
+  /// In ru, this message translates to:
+  /// **'Картой онлайн'**
+  String get paymentCard;
+
+  /// Способ оплаты
+  ///
+  /// In ru, this message translates to:
+  /// **'По QR-коду'**
+  String get paymentQr;
+
+  /// Способ оплаты: наличными или картой курьеру/в магазине
+  ///
+  /// In ru, this message translates to:
+  /// **'При получении'**
+  String get paymentCash;
+
+  /// Ошибка: наличные выключили, пока экран был открыт
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата при получении сейчас недоступна'**
+  String get checkoutCashUnavailable;
+
+  /// Ошибка: оформление с пустой корзиной
+  ///
+  /// In ru, this message translates to:
+  /// **'В корзине нет товаров'**
+  String get checkoutEmptyCart;
+
+  /// Кнопка создания заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердить заказ'**
+  String get checkoutConfirm;
+
+  /// Экран оформления без сети
+  ///
+  /// In ru, this message translates to:
+  /// **'Оформить заказ можно только при подключении к интернету. Корзина сохранена'**
+  String get checkoutOffline;
+
+  /// SnackBar: сеть пропала при создании заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет сети. Заказ не оформлен, попробуйте ещё раз'**
+  String get checkoutSubmitOffline;
+
+  /// SnackBar: ошибка сервера при создании заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось оформить заказ. Попробуйте ещё раз'**
+  String get checkoutSubmitError;
+
+  /// Экран после успешного оформления
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ оформлен'**
+  String get orderSuccessTitle;
+
+  /// Номер созданного заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер заказа: {id}'**
+  String orderSuccessNumber(String id);
+
+  /// Кнопка на экране «Заказ оформлен»
+  ///
+  /// In ru, this message translates to:
+  /// **'К заказам'**
+  String get orderSuccessToOrders;
 }
 
 class _AppLocalizationsDelegate

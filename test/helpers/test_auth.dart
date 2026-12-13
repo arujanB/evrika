@@ -24,6 +24,7 @@ import 'package:mocktail/mocktail.dart';
 
 import 'test_cart.dart';
 import 'test_catalog.dart';
+import 'test_checkout.dart';
 import 'test_settings_cubit.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -94,6 +95,7 @@ Future<Widget> buildTestApp({
   Stream<void> sessionExpired = const Stream.empty(),
 }) async {
   registerTestCatalog(categories: categories);
+  registerTestCheckout();
   final auth = await buildTestAuthCubit(
     user: user,
     sessionExpired: sessionExpired,

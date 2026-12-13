@@ -335,4 +335,78 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get checkoutTitle => 'Оформление заказа';
+
+  @override
+  String get checkoutDeliveryTitle => 'Способ получения';
+
+  @override
+  String get deliveryCourier => 'Доставка';
+
+  @override
+  String get deliveryPickup => 'Самовывоз';
+
+  @override
+  String get checkoutAddress => 'Адрес доставки';
+
+  @override
+  String get checkoutAddressHint => 'Город, улица, дом, квартира';
+
+  @override
+  String get checkoutAddressError => 'Укажите адрес полностью';
+
+  @override
+  String get checkoutStoreError => 'Выберите магазин';
+
+  @override
+  String get checkoutNoStores => 'Магазинов для самовывоза пока нет';
+
+  @override
+  String checkoutStoreSubtitle(String city, String hours) {
+    return '$city · $hours';
+  }
+
+  @override
+  String get checkoutPaymentTitle => 'Способ оплаты';
+
+  @override
+  String get paymentCard => 'Картой онлайн';
+
+  @override
+  String get paymentQr => 'По QR-коду';
+
+  @override
+  String get paymentCash => 'При получении';
+
+  @override
+  String get checkoutCashUnavailable =>
+      'Оплата при получении сейчас недоступна';
+
+  @override
+  String get checkoutEmptyCart => 'В корзине нет товаров';
+
+  @override
+  String get checkoutConfirm => 'Подтвердить заказ';
+
+  @override
+  String get checkoutOffline =>
+      'Оформить заказ можно только при подключении к интернету. Корзина сохранена';
+
+  @override
+  String get checkoutSubmitOffline =>
+      'Нет сети. Заказ не оформлен, попробуйте ещё раз';
+
+  @override
+  String get checkoutSubmitError =>
+      'Не удалось оформить заказ. Попробуйте ещё раз';
+
+  @override
+  String get orderSuccessTitle => 'Заказ оформлен';
+
+  @override
+  String orderSuccessNumber(String id) {
+    return 'Номер заказа: $id';
+  }
+
+  @override
+  String get orderSuccessToOrders => 'К заказам';
 }

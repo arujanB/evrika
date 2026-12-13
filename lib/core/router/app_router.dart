@@ -15,7 +15,9 @@ import '../../features/catalog/presentation/cubit/categories_cubit.dart';
 import '../../features/catalog/presentation/cubit/category_products_cubit.dart';
 import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/catalog/presentation/pages/category_products_page.dart';
+import '../../features/checkout/presentation/cubit/checkout_cubit.dart';
 import '../../features/checkout/presentation/pages/checkout_page.dart';
+import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/product/presentation/cubit/product_details_cubit.dart';
@@ -83,7 +85,23 @@ class AppRouter {
       // Оформление заказа — на весь экран. Гостя redirect уводит на вход.
       GoRoute(
         path: AppRoutes.checkout,
-        builder: (context, state) => const CheckoutPage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<CheckoutCubit>()..load(),
+          child: const CheckoutPage(),
+        ),
+      ),
+      // Экраны оплаты — заглушки до следующих коммитов.
+      GoRoute(
+        path: AppRoutes.checkoutCardPath,
+        builder: (context, state) => const _PaymentStub(),
+      ),
+      GoRoute(
+        path: AppRoutes.checkoutQrPath,
+        builder: (context, state) => const _PaymentStub(),
+      ),
+      GoRoute(
+        path: AppRoutes.checkoutSuccessPath,
+        builder: (context, state) => OrderSuccessPage(orderId: _orderId(state)),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -141,6 +159,9 @@ class AppRouter {
     );
   }
 
+  static String _orderId(GoRouterState state) =>
+      state.pathParameters[AppRoutes.orderIdParam] ?? '';
+
   static String? _from(GoRouterState state) =>
       safeFrom(state.uri.queryParameters[AppRoutes.fromParam]);
 
@@ -162,4 +183,11 @@ class AppRouter {
       router.go(AppRoutes.withFrom(AppRoutes.login, current.toString()));
     }
   }
+}
+
+class _PaymentStub extends StatelessWidget {
+  const _PaymentStub();
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: SizedBox());
 }

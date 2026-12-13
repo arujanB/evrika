@@ -448,5 +448,106 @@
   "checkoutTitle": "Оформление заказа",
   "@checkoutTitle": {
     "description": "Заголовок экрана оформления заказа"
+  },
+  "checkoutDeliveryTitle": "Способ получения",
+  "@checkoutDeliveryTitle": {
+    "description": "Секция оформления: доставка или самовывоз"
+  },
+  "deliveryCourier": "Доставка",
+  "@deliveryCourier": {
+    "description": "Способ получения: курьером по адресу"
+  },
+  "deliveryPickup": "Самовывоз",
+  "@deliveryPickup": {
+    "description": "Способ получения: из магазина"
+  },
+  "checkoutAddress": "Адрес доставки",
+  "@checkoutAddress": {
+    "description": "Поле адреса"
+  },
+  "checkoutAddressHint": "Город, улица, дом, квартира",
+  "@checkoutAddressHint": {
+    "description": "Подсказка в поле адреса"
+  },
+  "checkoutAddressError": "Укажите адрес полностью",
+  "@checkoutAddressError": {
+    "description": "Ошибка: адрес пустой или слишком короткий"
+  },
+  "checkoutStoreError": "Выберите магазин",
+  "@checkoutStoreError": {
+    "description": "Ошибка: самовывоз без магазина"
+  },
+  "checkoutNoStores": "Магазинов для самовывоза пока нет",
+  "@checkoutNoStores": {
+    "description": "Список магазинов пуст"
+  },
+  "checkoutStoreSubtitle": "{city} · {hours}",
+  "@checkoutStoreSubtitle": {
+    "description": "Подпись магазина: город и часы работы",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutPaymentTitle": "Способ оплаты",
+  "@checkoutPaymentTitle": {
+    "description": "Секция выбора оплаты"
+  },
+  "paymentCard": "Картой онлайн",
+  "@paymentCard": {
+    "description": "Способ оплаты"
+  },
+  "paymentQr": "По QR-коду",
+  "@paymentQr": {
+    "description": "Способ оплаты"
+  },
+  "paymentCash": "При получении",
+  "@paymentCash": {
+    "description": "Способ оплаты: наличными или картой курьеру/в магазине"
+  },
+  "checkoutCashUnavailable": "Оплата при получении сейчас недоступна",
+  "@checkoutCashUnavailable": {
+    "description": "Ошибка: наличные выключили, пока экран был открыт"
+  },
+  "checkoutEmptyCart": "В корзине нет товаров",
+  "@checkoutEmptyCart": {
+    "description": "Ошибка: оформление с пустой корзиной"
+  },
+  "checkoutConfirm": "Подтвердить заказ",
+  "@checkoutConfirm": {
+    "description": "Кнопка создания заказа"
+  },
+  "checkoutOffline": "Оформить заказ можно только при подключении к интернету. Корзина сохранена",
+  "@checkoutOffline": {
+    "description": "Экран оформления без сети"
+  },
+  "checkoutSubmitOffline": "Нет сети. Заказ не оформлен, попробуйте ещё раз",
+  "@checkoutSubmitOffline": {
+    "description": "SnackBar: сеть пропала при создании заказа"
+  },
+  "checkoutSubmitError": "Не удалось оформить заказ. Попробуйте ещё раз",
+  "@checkoutSubmitError": {
+    "description": "SnackBar: ошибка сервера при создании заказа"
+  },
+  "orderSuccessTitle": "Заказ оформлен",
+  "@orderSuccessTitle": {
+    "description": "Экран после успешного оформления"
+  },
+  "orderSuccessNumber": "Номер заказа: {id}",
+  "@orderSuccessNumber": {
+    "description": "Номер созданного заказа",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSuccessToOrders": "К заказам",
+  "@orderSuccessToOrders": {
+    "description": "Кнопка на экране «Заказ оформлен»"
   }
 }

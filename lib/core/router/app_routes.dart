@@ -35,6 +35,17 @@ abstract final class AppRoutes {
   /// (см. `auth_guard.dart`): нужен вход.
   static const String checkout = '/checkout';
 
+  /// Оплата и итог заказа — тоже на весь экран и тоже под защитой
+  /// (`/checkout/...`). Отдельные маршруты верхнего уровня, а не вложенные:
+  /// экран оплаты заменяет оформление, а не ложится поверх него.
+  static const String orderIdParam = 'orderId';
+  static const String checkoutCardPath = '$checkout/card/:$orderIdParam';
+  static const String checkoutQrPath = '$checkout/qr/:$orderIdParam';
+  static const String checkoutSuccessPath = '$checkout/success/:$orderIdParam';
+  static String checkoutCard(String orderId) => '$checkout/card/$orderId';
+  static String checkoutQr(String orderId) => '$checkout/qr/$orderId';
+  static String checkoutSuccess(String orderId) => '$checkout/success/$orderId';
+
   /// Куда вернуться после входа: `/login?from=/orders`.
   static const String fromParam = 'from';
 

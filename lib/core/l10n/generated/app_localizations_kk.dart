@@ -336,4 +336,77 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get checkoutTitle => 'Тапсырысты рәсімдеу';
+
+  @override
+  String get checkoutDeliveryTitle => 'Алу тәсілі';
+
+  @override
+  String get deliveryCourier => 'Жеткізу';
+
+  @override
+  String get deliveryPickup => 'Өзі алып кету';
+
+  @override
+  String get checkoutAddress => 'Жеткізу мекенжайы';
+
+  @override
+  String get checkoutAddressHint => 'Қала, көше, үй, пәтер';
+
+  @override
+  String get checkoutAddressError => 'Мекенжайды толық көрсетіңіз';
+
+  @override
+  String get checkoutStoreError => 'Дүкенді таңдаңыз';
+
+  @override
+  String get checkoutNoStores => 'Өзі алып кетуге арналған дүкендер әзірге жоқ';
+
+  @override
+  String checkoutStoreSubtitle(String city, String hours) {
+    return '$city · $hours';
+  }
+
+  @override
+  String get checkoutPaymentTitle => 'Төлем тәсілі';
+
+  @override
+  String get paymentCard => 'Картамен онлайн';
+
+  @override
+  String get paymentQr => 'QR-код арқылы';
+
+  @override
+  String get paymentCash => 'Алған кезде';
+
+  @override
+  String get checkoutCashUnavailable => 'Алған кезде төлеу қазір қолжетімсіз';
+
+  @override
+  String get checkoutEmptyCart => 'Себетте тауар жоқ';
+
+  @override
+  String get checkoutConfirm => 'Тапсырысты растау';
+
+  @override
+  String get checkoutOffline =>
+      'Тапсырысты тек интернетке қосылған кезде рәсімдеуге болады. Себет сақталды';
+
+  @override
+  String get checkoutSubmitOffline =>
+      'Желі жоқ. Тапсырыс рәсімделмеді, қайталап көріңіз';
+
+  @override
+  String get checkoutSubmitError =>
+      'Тапсырысты рәсімдеу мүмкін болмады. Қайталап көріңіз';
+
+  @override
+  String get orderSuccessTitle => 'Тапсырыс рәсімделді';
+
+  @override
+  String orderSuccessNumber(String id) {
+    return 'Тапсырыс нөмірі: $id';
+  }
+
+  @override
+  String get orderSuccessToOrders => 'Тапсырыстарға';
 }
