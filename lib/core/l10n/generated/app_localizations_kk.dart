@@ -145,4 +145,16 @@ class AppLocalizationsKk extends AppLocalizations {
   String authDemoHint(String email, String password) {
     return 'Демо кіру: $email / $password';
   }
+
+  @override
+  String get profileSignIn => 'Кіру немесе тіркелу';
+
+  @override
+  String get profileGuestHint => 'Тапсырыс беру және оны бақылау үшін';
+
+  @override
+  String get profileLogout => 'Шығу';
+
+  @override
+  String get profileLogoutConfirm => 'Аккаунттан шығасыз ба?';
 }

@@ -1,17 +1,15 @@
-import 'package:evrika_shop/app/app.dart';
-import 'package:evrika_shop/core/router/app_router.dart';
 import 'package:evrika_shop/features/catalog/presentation/pages/catalog_page.dart';
 import 'package:evrika_shop/features/home/presentation/pages/home_page.dart';
 import 'package:evrika_shop/features/settings/domain/entities/app_language.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'helpers/test_settings_cubit.dart';
+import 'helpers/test_auth.dart';
 
 void main() {
   testWidgets('на ru видны 5 вкладок, стартуем с главной', (tester) async {
     await tester.pumpWidget(
-      App(router: AppRouter().router, settingsCubit: buildTestSettingsCubit()),
+      await buildTestApp(),
     );
     await tester.pumpAndSettle();
 
@@ -33,10 +31,7 @@ void main() {
 
   testWidgets('сохранённый kk применяется на старте', (tester) async {
     await tester.pumpWidget(
-      App(
-        router: AppRouter().router,
-        settingsCubit: buildTestSettingsCubit(language: AppLanguage.kk),
-      ),
+      await buildTestApp(language: AppLanguage.kk),
     );
     await tester.pumpAndSettle();
 
@@ -47,7 +42,7 @@ void main() {
 
   testWidgets('тап по «Каталог» открывает каталог', (tester) async {
     await tester.pumpWidget(
-      App(router: AppRouter().router, settingsCubit: buildTestSettingsCubit()),
+      await buildTestApp(),
     );
     await tester.pumpAndSettle();
 

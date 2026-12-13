@@ -144,4 +144,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String authDemoHint(String email, String password) {
     return 'Демо-вход: $email / $password';
   }
+
+  @override
+  String get profileSignIn => 'Войти или зарегистрироваться';
+
+  @override
+  String get profileGuestHint => 'Чтобы оформлять и отслеживать заказы';
+
+  @override
+  String get profileLogout => 'Выйти';
+
+  @override
+  String get profileLogoutConfirm => 'Выйти из аккаунта?';
 }

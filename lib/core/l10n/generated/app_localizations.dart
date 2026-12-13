@@ -355,6 +355,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Демо-вход: {email} / {password}'**
   String authDemoHint(String email, String password);
+
+  /// Пункт профиля для гостя
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти или зарегистрироваться'**
+  String get profileSignIn;
+
+  /// Пояснение под «Войти» в профиле
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы оформлять и отслеживать заказы'**
+  String get profileGuestHint;
+
+  /// Пункт профиля и кнопка в диалоге выхода
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти'**
+  String get profileLogout;
+
+  /// Заголовок диалога подтверждения выхода
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти из аккаунта?'**
+  String get profileLogoutConfirm;
 }
 
 class _AppLocalizationsDelegate

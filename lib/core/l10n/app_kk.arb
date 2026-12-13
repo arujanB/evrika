@@ -42,5 +42,9 @@
   "authErrorNoNetwork": "Интернетке қосылым жоқ. Желіні тексеріп, қайталап көріңіз",
   "authSessionExpired": "Сессия мерзімі бітті. Қайта кіріңіз",
   "authRegisterDemoNotice": "Аккаунт құрылды (демо). Сервер жаңа пайдаланушыларды сақтамайды, сондықтан сіз тестілік аккаунтпен кірдіңіз",
-  "authDemoHint": "Демо кіру: {email} / {password}"
+  "authDemoHint": "Демо кіру: {email} / {password}",
+  "profileSignIn": "Кіру немесе тіркелу",
+  "profileGuestHint": "Тапсырыс беру және оны бақылау үшін",
+  "profileLogout": "Шығу",
+  "profileLogoutConfirm": "Аккаунттан шығасыз ба?"
 }

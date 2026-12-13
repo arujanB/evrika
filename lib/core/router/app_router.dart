@@ -1,28 +1,62 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/main_shell.dart';
+import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/auth/presentation/cubit/auth_state.dart';
+import '../../features/auth/presentation/cubit/login_cubit.dart';
+import '../../features/auth/presentation/cubit/register_cubit.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/cart/presentation/pages/cart_page.dart';
 import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/settings/presentation/pages/profile_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
+import '../di/injection.dart';
 import 'app_routes.dart';
+import 'auth_guard.dart';
+import 'stream_listenable.dart';
 
 /// Навигация приложения.
 ///
 /// Нижние вкладки сделаны через [StatefulShellRoute.indexedStack]: у каждой
 /// вкладки (branch) свой стек экранов, и при переключении он сохраняется.
+///
+/// Вход и регистрация — маршруты верхнего уровня (на весь экран).
+/// Доступ к защищённым путям проверяет [authRedirect]; при каждой смене
+/// [AuthCubit] роутер перезапускает redirect (`refreshListenable`).
 @singleton
 class AppRouter {
-  AppRouter();
+  AppRouter(this._auth) {
+    _auth.stream.listen(_onAuthChanged);
+  }
+
+  final AuthCubit _auth;
 
   late final GoRouter router = GoRouter(
     initialLocation: AppRoutes.home,
+    refreshListenable: StreamListenable(_auth.stream),
     redirect: _redirect,
     routes: [
+      GoRoute(
+        path: AppRoutes.login,
+        // Свой cubit формы на каждое открытие; закроется вместе с экраном.
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<LoginCubit>(),
+          child: LoginPage(from: _from(state)),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<RegisterCubit>(),
+          child: RegisterPage(from: _from(state)),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
@@ -58,11 +92,25 @@ class AppRouter {
     );
   }
 
-  /// Место для проверки авторизации.
-  ///
-  /// Позже здесь будем смотреть состояние AuthCubit: неавторизованного
-  /// пользователя отправлять на экран входа (вернуть его путь), а при смене
-  /// состояния перезапускать redirect через `refreshListenable`.
-  /// `null` означает «остаться на запрошенном пути».
-  String? _redirect(BuildContext context, GoRouterState state) => null;
+  static String? _from(GoRouterState state) =>
+      safeFrom(state.uri.queryParameters[AppRoutes.fromParam]);
+
+  String? _redirect(BuildContext context, GoRouterState state) =>
+      authRedirect(status: _status(_auth.state), uri: state.uri);
+
+  static AuthStatus _status(AuthState state) => switch (state) {
+    AuthUnknown() => AuthStatus.unknown,
+    Authenticated() => AuthStatus.authenticated,
+    Unauthenticated() => AuthStatus.guest,
+  };
+
+  /// Сессия истекла (`AuthSessionEvents.expired`) — отправляем на вход
+  /// с любого экрана, а после входа вернём туда же.
+  void _onAuthChanged(AuthState state) {
+    if (state case Unauthenticated(sessionExpired: true)) {
+      final Uri current = router.routerDelegate.currentConfiguration.uri;
+      if (current.path == AppRoutes.login) return;
+      router.go(AppRoutes.withFrom(AppRoutes.login, current.toString()));
+    }
+  }
 }

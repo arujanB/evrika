@@ -184,5 +184,21 @@
         "type": "String"
       }
     }
+  },
+  "profileSignIn": "Войти или зарегистрироваться",
+  "@profileSignIn": {
+    "description": "Пункт профиля для гостя"
+  },
+  "profileGuestHint": "Чтобы оформлять и отслеживать заказы",
+  "@profileGuestHint": {
+    "description": "Пояснение под «Войти» в профиле"
+  },
+  "profileLogout": "Выйти",
+  "@profileLogout": {
+    "description": "Пункт профиля и кнопка в диалоге выхода"
+  },
+  "profileLogoutConfirm": "Выйти из аккаунта?",
+  "@profileLogoutConfirm": {
+    "description": "Заголовок диалога подтверждения выхода"
   }
 }

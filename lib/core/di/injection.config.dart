@@ -73,7 +73,6 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final networkModule = _$NetworkModule();
     final storageModule = _$StorageModule();
-    gh.singleton<_i267.AppRouter>(() => _i267.AppRouter());
     gh.lazySingleton<_i706.AuthSessionEvents>(
       () => _i706.AuthSessionEvents(),
       dispose: (i) => i.dispose(),
@@ -191,6 +190,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i59.RegisterCubit>(
       () => _i59.RegisterCubit(gh<_i813.Register>()),
     );
+    gh.singleton<_i267.AppRouter>(() => _i267.AppRouter(gh<_i582.AuthCubit>()));
     return this;
   }
 }

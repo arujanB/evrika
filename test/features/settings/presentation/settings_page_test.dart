@@ -1,14 +1,12 @@
-import 'package:evrika_shop/app/app.dart';
-import 'package:evrika_shop/core/router/app_router.dart';
 import 'package:evrika_shop/features/settings/presentation/pages/settings_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../helpers/test_settings_cubit.dart';
+import '../../../helpers/test_auth.dart';
 
 Future<void> _openSettings(WidgetTester tester) async {
   await tester.pumpWidget(
-    App(router: AppRouter().router, settingsCubit: buildTestSettingsCubit()),
+    await buildTestApp(),
   );
   await tester.pumpAndSettle();
   await tester.tap(find.text('Профиль'));
