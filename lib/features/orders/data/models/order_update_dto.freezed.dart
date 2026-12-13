@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderUpdateDto {
 
- String? get paymentStatus; String? get status;
+ String? get paymentStatus; String? get status; List<ShipmentDto>? get shipments;
 /// Create a copy of OrderUpdateDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $OrderUpdateDtoCopyWith<OrderUpdateDto> get copyWith => _$OrderUpdateDtoCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as OrderUpdateDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderUpdateDto&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderUpdateDto&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.shipments, _this.shipments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderUpdateDto;
-  return Object.hash(runtimeType,_this.paymentStatus,_this.status);
+  return Object.hash(runtimeType,_this.paymentStatus,_this.status,const DeepCollectionEquality().hash(_this.shipments));
 }
 
 @override
 String toString() {
   final _this = this as OrderUpdateDto;
-  return 'OrderUpdateDto(paymentStatus: ${_this.paymentStatus}, status: ${_this.status})';
+  return 'OrderUpdateDto(paymentStatus: ${_this.paymentStatus}, status: ${_this.status}, shipments: ${_this.shipments})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $OrderUpdateDtoCopyWith<$Res>  {
   factory $OrderUpdateDtoCopyWith(OrderUpdateDto value, $Res Function(OrderUpdateDto) _then) = _$OrderUpdateDtoCopyWithImpl;
 @useResult
 $Res call({
- String? paymentStatus, String? status
+ String? paymentStatus, String? status, List<ShipmentDto>? shipments
 });
 
 
@@ -71,11 +71,12 @@ class _$OrderUpdateDtoCopyWithImpl<$Res>
 
 /// Create a copy of OrderUpdateDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? paymentStatus = freezed,Object? status = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? paymentStatus = freezed,Object? status = freezed,Object? shipments = freezed,}) {
   return _then(OrderUpdateDto(
 paymentStatus: freezed == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,shipments: freezed == shipments ? _self.shipments : shipments // ignore: cast_nullable_to_non_nullable
+as List<ShipmentDto>?,
   ));
 }
 
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? paymentStatus,  String? status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? paymentStatus,  String? status,  List<ShipmentDto>? shipments)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderUpdateDto() when $default != null:
-return $default(_that.paymentStatus,_that.status);case _:
+return $default(_that.paymentStatus,_that.status,_that.shipments);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.paymentStatus,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? paymentStatus,  String? status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? paymentStatus,  String? status,  List<ShipmentDto>? shipments)  $default,) {final _that = this;
 switch (_that) {
 case _OrderUpdateDto():
-return $default(_that.paymentStatus,_that.status);case _:
+return $default(_that.paymentStatus,_that.status,_that.shipments);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.paymentStatus,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? paymentStatus,  String? status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? paymentStatus,  String? status,  List<ShipmentDto>? shipments)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderUpdateDto() when $default != null:
-return $default(_that.paymentStatus,_that.status);case _:
+return $default(_that.paymentStatus,_that.status,_that.shipments);case _:
   return null;
 
 }
@@ -214,13 +215,22 @@ return $default(_that.paymentStatus,_that.status);case _:
 
 /// @nodoc
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable(includeIfNull: false, explicitToJson: true)
 class _OrderUpdateDto implements OrderUpdateDto {
-  const _OrderUpdateDto({this.paymentStatus, this.status});
+  const _OrderUpdateDto({this.paymentStatus, this.status,  List<ShipmentDto>? shipments}): _shipments = shipments;
   factory _OrderUpdateDto.fromJson(Map<String, dynamic> json) => _$OrderUpdateDtoFromJson(json);
 
 @override final  String? paymentStatus;
 @override final  String? status;
+ final  List<ShipmentDto>? _shipments;
+@override List<ShipmentDto>? get shipments {
+  final value = _shipments;
+  if (value == null) return null;
+  if (_shipments is EqualUnmodifiableListView) return _shipments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 /// Create a copy of OrderUpdateDto
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderUpdateDto&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderUpdateDto&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.shipments, _shipments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,paymentStatus,status);
+    return Object.hash(runtimeType,paymentStatus,status,const DeepCollectionEquality().hash(_shipments));
 }
 
 @override
 String toString() {
-    return 'OrderUpdateDto(paymentStatus: $paymentStatus, status: $status)';
+    return 'OrderUpdateDto(paymentStatus: $paymentStatus, status: $status, shipments: $shipments)';
 }
 
 
@@ -257,7 +267,7 @@ abstract mixin class _$OrderUpdateDtoCopyWith<$Res> implements $OrderUpdateDtoCo
   factory _$OrderUpdateDtoCopyWith(_OrderUpdateDto value, $Res Function(_OrderUpdateDto) _then) = __$OrderUpdateDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String? paymentStatus, String? status
+ String? paymentStatus, String? status, List<ShipmentDto>? shipments
 });
 
 
@@ -274,11 +284,12 @@ class __$OrderUpdateDtoCopyWithImpl<$Res>
 
 /// Create a copy of OrderUpdateDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? paymentStatus = freezed,Object? status = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? paymentStatus = freezed,Object? status = freezed,Object? shipments = freezed,}) {
   return _then(_OrderUpdateDto(
 paymentStatus: freezed == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,shipments: freezed == shipments ? _self._shipments : shipments // ignore: cast_nullable_to_non_nullable
+as List<ShipmentDto>?,
   ));
 }
 

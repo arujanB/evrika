@@ -15,6 +15,7 @@ _OrderDto _$OrderDtoFromJson(Map<String, dynamic> json) => _OrderDto(
   paymentStatus: json['paymentStatus'] as String,
   deliveryType: json['deliveryType'] as String,
   storeId: (json['storeId'] as num?)?.toInt(),
+  storeAddress: json['storeAddress'] as String?,
   address: json['address'] as String?,
   total: (json['total'] as num).toInt(),
   shipments:
@@ -33,6 +34,7 @@ Map<String, dynamic> _$OrderDtoToJson(_OrderDto instance) => <String, dynamic>{
   'paymentStatus': instance.paymentStatus,
   'deliveryType': instance.deliveryType,
   'storeId': ?instance.storeId,
+  'storeAddress': ?instance.storeAddress,
   'address': ?instance.address,
   'total': instance.total,
   'shipments': instance.shipments.map((e) => e.toJson()).toList(),
@@ -85,10 +87,12 @@ _ShipmentHistoryDto _$ShipmentHistoryDtoFromJson(Map<String, dynamic> json) =>
     _ShipmentHistoryDto(
       status: json['status'] as String,
       at: DateTime.parse(json['at'] as String),
+      data: json['data'] as Map<String, dynamic>? ?? const <String, dynamic>{},
     );
 
 Map<String, dynamic> _$ShipmentHistoryDtoToJson(_ShipmentHistoryDto instance) =>
     <String, dynamic>{
       'status': instance.status,
       'at': instance.at.toIso8601String(),
+      'data': instance.data,
     };

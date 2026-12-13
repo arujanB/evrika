@@ -41,7 +41,7 @@ class OrderRepositoryImpl implements OrderRepository {
   /// Тело `POST /orders`. Открыто для тестов.
   ///
   /// - позиции группируются по `dcId` в отправления (порядок — как в корзине),
-  ///   у каждого статус `created` и одна запись истории;
+  ///   у каждого статус `accepted` и одна запись истории с датой заказа;
   /// - карта и QR: заказ ждёт оплаты; при получении — сразу в обработку.
   static OrderDto buildOrderDto(OrderDraft draft, DateTime now) {
     final DateTime at = now.toUtc();
@@ -50,7 +50,15 @@ class OrderRepositoryImpl implements OrderRepository {
     for (final CartItem item in draft.items) {
       byDc.putIfAbsent(item.dcId, () => []).add(item);
     }
-    final String created = OrderCodes.shipmentStatus(ShipmentStatus.created);
+    final String accepted = OrderCodes.shipmentStatus(ShipmentStatus.accepted);
+    final ShipmentHistoryDto acceptedEntry = ShipmentHistoryDto(
+      status: accepted,
+      at: at,
+      data: ShipmentDetailsCodec.toData(
+        // Номер не сохраняется (см. `ShipmentDetailsCodec.toData`).
+        ShipmentStatusDetails.accepted(orderNumber: '', orderedAt: at),
+      ),
+    );
     final bool payNow = draft.paymentMethod != PaymentMethod.cash;
     return OrderDto(
       userId: draft.userId,
@@ -62,6 +70,9 @@ class OrderRepositoryImpl implements OrderRepository {
       paymentStatus: OrderCodes.paymentStatus(PaymentStatus.pending),
       deliveryType: OrderCodes.deliveryType(draft.deliveryType),
       storeId: draft.deliveryType == DeliveryType.pickup ? draft.storeId : null,
+      storeAddress: draft.deliveryType == DeliveryType.pickup
+          ? draft.storeAddress
+          : null,
       address: draft.deliveryType == DeliveryType.delivery
           ? draft.address
           : null,
@@ -72,7 +83,7 @@ class OrderRepositoryImpl implements OrderRepository {
           ShipmentDto(
             id: '${index + 1}',
             dcId: group.key,
-            status: created,
+            status: accepted,
             items: [
               for (final CartItem i in group.value)
                 OrderItemDto(
@@ -83,7 +94,7 @@ class OrderRepositoryImpl implements OrderRepository {
                   imageUrl: i.imageUrl,
                 ),
             ],
-            history: [ShipmentHistoryDto(status: created, at: at)],
+            history: [acceptedEntry],
           ),
       ],
     );

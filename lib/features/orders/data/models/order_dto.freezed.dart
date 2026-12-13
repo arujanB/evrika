@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDto {
 
- String? get id; int get userId; DateTime get createdAt; String get status; String get paymentMethod; String get paymentStatus; String get deliveryType; int? get storeId; String? get address; int get total; List<ShipmentDto> get shipments;
+ String? get id; int get userId; DateTime get createdAt; String get status; String get paymentMethod; String get paymentStatus; String get deliveryType; int? get storeId; String? get storeAddress; String? get address; int get total; List<ShipmentDto> get shipments;
 /// Create a copy of OrderDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $OrderDtoCopyWith<OrderDto> get copyWith => _$OrderDtoCopyWithImpl<OrderDto>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as OrderDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.paymentMethod, _this.paymentMethod) || other.paymentMethod == _this.paymentMethod)&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.deliveryType, _this.deliveryType) || other.deliveryType == _this.deliveryType)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.total, _this.total) || other.total == _this.total)&&const DeepCollectionEquality().equals(other.shipments, _this.shipments));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.paymentMethod, _this.paymentMethod) || other.paymentMethod == _this.paymentMethod)&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.deliveryType, _this.deliveryType) || other.deliveryType == _this.deliveryType)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.storeAddress, _this.storeAddress) || other.storeAddress == _this.storeAddress)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.total, _this.total) || other.total == _this.total)&&const DeepCollectionEquality().equals(other.shipments, _this.shipments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderDto;
-  return Object.hash(runtimeType,_this.id,_this.userId,_this.createdAt,_this.status,_this.paymentMethod,_this.paymentStatus,_this.deliveryType,_this.storeId,_this.address,_this.total,const DeepCollectionEquality().hash(_this.shipments));
+  return Object.hash(runtimeType,_this.id,_this.userId,_this.createdAt,_this.status,_this.paymentMethod,_this.paymentStatus,_this.deliveryType,_this.storeId,_this.storeAddress,_this.address,_this.total,const DeepCollectionEquality().hash(_this.shipments));
 }
 
 @override
 String toString() {
   final _this = this as OrderDto;
-  return 'OrderDto(id: ${_this.id}, userId: ${_this.userId}, createdAt: ${_this.createdAt}, status: ${_this.status}, paymentMethod: ${_this.paymentMethod}, paymentStatus: ${_this.paymentStatus}, deliveryType: ${_this.deliveryType}, storeId: ${_this.storeId}, address: ${_this.address}, total: ${_this.total}, shipments: ${_this.shipments})';
+  return 'OrderDto(id: ${_this.id}, userId: ${_this.userId}, createdAt: ${_this.createdAt}, status: ${_this.status}, paymentMethod: ${_this.paymentMethod}, paymentStatus: ${_this.paymentStatus}, deliveryType: ${_this.deliveryType}, storeId: ${_this.storeId}, storeAddress: ${_this.storeAddress}, address: ${_this.address}, total: ${_this.total}, shipments: ${_this.shipments})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $OrderDtoCopyWith<$Res>  {
   factory $OrderDtoCopyWith(OrderDto value, $Res Function(OrderDto) _then) = _$OrderDtoCopyWithImpl;
 @useResult
 $Res call({
- String? id, int userId, DateTime createdAt, String status, String paymentMethod, String paymentStatus, String deliveryType, int? storeId, String? address, int total, List<ShipmentDto> shipments
+ String? id, int userId, DateTime createdAt, String status, String paymentMethod, String paymentStatus, String deliveryType, int? storeId, String? storeAddress, String? address, int total, List<ShipmentDto> shipments
 });
 
 
@@ -71,7 +71,7 @@ class _$OrderDtoCopyWithImpl<$Res>
 
 /// Create a copy of OrderDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? userId = null,Object? createdAt = null,Object? status = null,Object? paymentMethod = null,Object? paymentStatus = null,Object? deliveryType = null,Object? storeId = freezed,Object? address = freezed,Object? total = null,Object? shipments = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? userId = null,Object? createdAt = null,Object? status = null,Object? paymentMethod = null,Object? paymentStatus = null,Object? deliveryType = null,Object? storeId = freezed,Object? storeAddress = freezed,Object? address = freezed,Object? total = null,Object? shipments = null,}) {
   return _then(OrderDto(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -81,7 +81,8 @@ as String,paymentMethod: null == paymentMethod ? _self.paymentMethod : paymentMe
 as String,paymentStatus: null == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as String,deliveryType: null == deliveryType ? _self.deliveryType : deliveryType // ignore: cast_nullable_to_non_nullable
 as String,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
-as int?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as int?,storeAddress: freezed == storeAddress ? _self.storeAddress : storeAddress // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,shipments: null == shipments ? _self.shipments : shipments // ignore: cast_nullable_to_non_nullable
 as List<ShipmentDto>,
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? address,  int total,  List<ShipmentDto> shipments)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? storeAddress,  String? address,  int total,  List<ShipmentDto> shipments)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDto() when $default != null:
-return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.address,_that.total,_that.shipments);case _:
+return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.total,_that.shipments);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.payment
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? address,  int total,  List<ShipmentDto> shipments)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? storeAddress,  String? address,  int total,  List<ShipmentDto> shipments)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDto():
-return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.address,_that.total,_that.shipments);case _:
+return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.total,_that.shipments);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +211,10 @@ return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.payment
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? address,  int total,  List<ShipmentDto> shipments)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  int userId,  DateTime createdAt,  String status,  String paymentMethod,  String paymentStatus,  String deliveryType,  int? storeId,  String? storeAddress,  String? address,  int total,  List<ShipmentDto> shipments)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDto() when $default != null:
-return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.address,_that.total,_that.shipments);case _:
+return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.paymentMethod,_that.paymentStatus,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.total,_that.shipments);case _:
   return null;
 
 }
@@ -225,7 +226,7 @@ return $default(_that.id,_that.userId,_that.createdAt,_that.status,_that.payment
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
 class _OrderDto implements OrderDto {
-  const _OrderDto({this.id, required this.userId, required this.createdAt, required this.status, required this.paymentMethod, required this.paymentStatus, required this.deliveryType, this.storeId, this.address, required this.total,  List<ShipmentDto> shipments = const <ShipmentDto>[]}): _shipments = shipments;
+  const _OrderDto({this.id, required this.userId, required this.createdAt, required this.status, required this.paymentMethod, required this.paymentStatus, required this.deliveryType, this.storeId, this.storeAddress, this.address, required this.total,  List<ShipmentDto> shipments = const <ShipmentDto>[]}): _shipments = shipments;
   factory _OrderDto.fromJson(Map<String, dynamic> json) => _$OrderDtoFromJson(json);
 
 @override final  String? id;
@@ -236,6 +237,7 @@ class _OrderDto implements OrderDto {
 @override final  String paymentStatus;
 @override final  String deliveryType;
 @override final  int? storeId;
+@override final  String? storeAddress;
 @override final  String? address;
 @override final  int total;
  final  List<ShipmentDto> _shipments;
@@ -259,18 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDto&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentMethod, paymentMethod) || other.paymentMethod == paymentMethod)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.deliveryType, deliveryType) || other.deliveryType == deliveryType)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.address, address) || other.address == address)&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.shipments, _shipments));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDto&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentMethod, paymentMethod) || other.paymentMethod == paymentMethod)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.deliveryType, deliveryType) || other.deliveryType == deliveryType)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.storeAddress, storeAddress) || other.storeAddress == storeAddress)&&(identical(other.address, address) || other.address == address)&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.shipments, _shipments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,userId,createdAt,status,paymentMethod,paymentStatus,deliveryType,storeId,address,total,const DeepCollectionEquality().hash(_shipments));
+    return Object.hash(runtimeType,id,userId,createdAt,status,paymentMethod,paymentStatus,deliveryType,storeId,storeAddress,address,total,const DeepCollectionEquality().hash(_shipments));
 }
 
 @override
 String toString() {
-    return 'OrderDto(id: $id, userId: $userId, createdAt: $createdAt, status: $status, paymentMethod: $paymentMethod, paymentStatus: $paymentStatus, deliveryType: $deliveryType, storeId: $storeId, address: $address, total: $total, shipments: $shipments)';
+    return 'OrderDto(id: $id, userId: $userId, createdAt: $createdAt, status: $status, paymentMethod: $paymentMethod, paymentStatus: $paymentStatus, deliveryType: $deliveryType, storeId: $storeId, storeAddress: $storeAddress, address: $address, total: $total, shipments: $shipments)';
 }
 
 
@@ -281,7 +283,7 @@ abstract mixin class _$OrderDtoCopyWith<$Res> implements $OrderDtoCopyWith<$Res>
   factory _$OrderDtoCopyWith(_OrderDto value, $Res Function(_OrderDto) _then) = __$OrderDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, int userId, DateTime createdAt, String status, String paymentMethod, String paymentStatus, String deliveryType, int? storeId, String? address, int total, List<ShipmentDto> shipments
+ String? id, int userId, DateTime createdAt, String status, String paymentMethod, String paymentStatus, String deliveryType, int? storeId, String? storeAddress, String? address, int total, List<ShipmentDto> shipments
 });
 
 
@@ -298,7 +300,7 @@ class __$OrderDtoCopyWithImpl<$Res>
 
 /// Create a copy of OrderDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? userId = null,Object? createdAt = null,Object? status = null,Object? paymentMethod = null,Object? paymentStatus = null,Object? deliveryType = null,Object? storeId = freezed,Object? address = freezed,Object? total = null,Object? shipments = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? userId = null,Object? createdAt = null,Object? status = null,Object? paymentMethod = null,Object? paymentStatus = null,Object? deliveryType = null,Object? storeId = freezed,Object? storeAddress = freezed,Object? address = freezed,Object? total = null,Object? shipments = null,}) {
   return _then(_OrderDto(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -308,7 +310,8 @@ as String,paymentMethod: null == paymentMethod ? _self.paymentMethod : paymentMe
 as String,paymentStatus: null == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as String,deliveryType: null == deliveryType ? _self.deliveryType : deliveryType // ignore: cast_nullable_to_non_nullable
 as String,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
-as int?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as int?,storeAddress: freezed == storeAddress ? _self.storeAddress : storeAddress // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,shipments: null == shipments ? _self._shipments : shipments // ignore: cast_nullable_to_non_nullable
 as List<ShipmentDto>,
@@ -898,7 +901,7 @@ as String?,
 /// @nodoc
 mixin _$ShipmentHistoryDto {
 
- String get status; DateTime get at;
+ String get status; DateTime get at; Map<String, dynamic> get data;
 /// Create a copy of ShipmentHistoryDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -912,20 +915,20 @@ $ShipmentHistoryDtoCopyWith<ShipmentHistoryDto> get copyWith => _$ShipmentHistor
 @override
 bool operator ==(Object other) {
   final _this = this as ShipmentHistoryDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShipmentHistoryDto&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.at, _this.at) || other.at == _this.at));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShipmentHistoryDto&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.at, _this.at) || other.at == _this.at)&&const DeepCollectionEquality().equals(other.data, _this.data));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ShipmentHistoryDto;
-  return Object.hash(runtimeType,_this.status,_this.at);
+  return Object.hash(runtimeType,_this.status,_this.at,const DeepCollectionEquality().hash(_this.data));
 }
 
 @override
 String toString() {
   final _this = this as ShipmentHistoryDto;
-  return 'ShipmentHistoryDto(status: ${_this.status}, at: ${_this.at})';
+  return 'ShipmentHistoryDto(status: ${_this.status}, at: ${_this.at}, data: ${_this.data})';
 }
 
 
@@ -936,7 +939,7 @@ abstract mixin class $ShipmentHistoryDtoCopyWith<$Res>  {
   factory $ShipmentHistoryDtoCopyWith(ShipmentHistoryDto value, $Res Function(ShipmentHistoryDto) _then) = _$ShipmentHistoryDtoCopyWithImpl;
 @useResult
 $Res call({
- String status, DateTime at
+ String status, DateTime at, Map<String, dynamic> data
 });
 
 
@@ -953,11 +956,12 @@ class _$ShipmentHistoryDtoCopyWithImpl<$Res>
 
 /// Create a copy of ShipmentHistoryDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? at = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? at = null,Object? data = null,}) {
   return _then(ShipmentHistoryDto(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>,
   ));
 }
 
@@ -1042,10 +1046,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status,  DateTime at)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status,  DateTime at,  Map<String, dynamic> data)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ShipmentHistoryDto() when $default != null:
-return $default(_that.status,_that.at);case _:
+return $default(_that.status,_that.at,_that.data);case _:
   return orElse();
 
 }
@@ -1063,10 +1067,10 @@ return $default(_that.status,_that.at);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status,  DateTime at)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status,  DateTime at,  Map<String, dynamic> data)  $default,) {final _that = this;
 switch (_that) {
 case _ShipmentHistoryDto():
-return $default(_that.status,_that.at);case _:
+return $default(_that.status,_that.at,_that.data);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1083,10 +1087,10 @@ return $default(_that.status,_that.at);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status,  DateTime at)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status,  DateTime at,  Map<String, dynamic> data)?  $default,) {final _that = this;
 switch (_that) {
 case _ShipmentHistoryDto() when $default != null:
-return $default(_that.status,_that.at);case _:
+return $default(_that.status,_that.at,_that.data);case _:
   return null;
 
 }
@@ -1098,11 +1102,18 @@ return $default(_that.status,_that.at);case _:
 @JsonSerializable()
 
 class _ShipmentHistoryDto implements ShipmentHistoryDto {
-  const _ShipmentHistoryDto({required this.status, required this.at});
+  const _ShipmentHistoryDto({required this.status, required this.at,  Map<String, dynamic> data = const <String, dynamic>{}}): _data = data;
   factory _ShipmentHistoryDto.fromJson(Map<String, dynamic> json) => _$ShipmentHistoryDtoFromJson(json);
 
 @override final  String status;
 @override final  DateTime at;
+ final  Map<String, dynamic> _data;
+@override@JsonKey() Map<String, dynamic> get data {
+  if (_data is EqualUnmodifiableMapView) return _data;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_data);
+}
+
 
 /// Create a copy of ShipmentHistoryDto
 /// with the given fields replaced by the non-null parameter values.
@@ -1117,18 +1128,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShipmentHistoryDto&&(identical(other.status, status) || other.status == status)&&(identical(other.at, at) || other.at == at));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShipmentHistoryDto&&(identical(other.status, status) || other.status == status)&&(identical(other.at, at) || other.at == at)&&const DeepCollectionEquality().equals(other.data, _data));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,at);
+    return Object.hash(runtimeType,status,at,const DeepCollectionEquality().hash(_data));
 }
 
 @override
 String toString() {
-    return 'ShipmentHistoryDto(status: $status, at: $at)';
+    return 'ShipmentHistoryDto(status: $status, at: $at, data: $data)';
 }
 
 
@@ -1139,7 +1150,7 @@ abstract mixin class _$ShipmentHistoryDtoCopyWith<$Res> implements $ShipmentHist
   factory _$ShipmentHistoryDtoCopyWith(_ShipmentHistoryDto value, $Res Function(_ShipmentHistoryDto) _then) = __$ShipmentHistoryDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String status, DateTime at
+ String status, DateTime at, Map<String, dynamic> data
 });
 
 
@@ -1156,11 +1167,12 @@ class __$ShipmentHistoryDtoCopyWithImpl<$Res>
 
 /// Create a copy of ShipmentHistoryDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? at = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? at = null,Object? data = null,}) {
   return _then(_ShipmentHistoryDto(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,data: null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>,
   ));
 }
 

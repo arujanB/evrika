@@ -8,6 +8,7 @@ import '../../../../core/network/watch_network_status.dart';
 import '../../../cart/domain/entities/cart_item.dart';
 import '../../../orders/domain/entities/order_draft.dart';
 import '../../../orders/domain/entities/order_enums.dart';
+import '../../domain/entities/store.dart';
 import '../../domain/usecases/get_checkout_options.dart';
 import '../../domain/usecases/place_order.dart';
 import '../../domain/validation/order_draft_validator.dart';
@@ -58,6 +59,14 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     }
   }
 
+  /// «Город, адрес» магазина [storeId] — снимок для заказа.
+  String? _storeAddress(int? storeId) {
+    for (final Store s in state.options?.stores ?? const <Store>[]) {
+      if (s.id == storeId) return '${s.city}, ${s.address}';
+    }
+    return null;
+  }
+
   void selectDeliveryType(DeliveryType type) =>
       emit(state.copyWith(deliveryType: type, draftError: null));
 
@@ -79,6 +88,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       userId: userId,
       deliveryType: state.deliveryType,
       storeId: state.storeId,
+      storeAddress: _storeAddress(state.storeId),
       address: address,
       paymentMethod: state.paymentMethod,
       items: items,

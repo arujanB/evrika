@@ -54,6 +54,7 @@ const _draft = OrderDraft(
   userId: 1,
   deliveryType: DeliveryType.pickup,
   storeId: 3,
+  storeAddress: 'Астана, пр. Туран, 37',
   paymentMethod: PaymentMethod.qr,
   items: [_tv, _phone, _laptop],
 );
@@ -79,21 +80,27 @@ void main() {
   });
 
   group('buildOrderDto (имитация сервера)', () {
-    test('отправления по dcId в порядке корзины, статус created + история', () {
-      final dto = OrderRepositoryImpl.buildOrderDto(_draft, _now);
+    test(
+      'отправления по dcId в порядке корзины, статус accepted + история',
+      () {
+        final dto = OrderRepositoryImpl.buildOrderDto(_draft, _now);
 
-      expect(dto.shipments.map((s) => (s.id, s.dcId)), [
-        ('1', 'dc-astana'),
-        ('2', 'dc-almaty'),
-      ]);
-      expect(dto.shipments[0].items.map((i) => i.productId), [10001, 80]);
-      expect(dto.shipments[1].items.single.qty, 2);
-      for (final s in dto.shipments) {
-        expect(s.status, 'created');
-        expect(s.history.single.status, 'created');
-        expect(s.history.single.at, _now);
-      }
-    });
+        expect(dto.shipments.map((s) => (s.id, s.dcId)), [
+          ('1', 'dc-astana'),
+          ('2', 'dc-almaty'),
+        ]);
+        expect(dto.shipments[0].items.map((i) => i.productId), [10001, 80]);
+        expect(dto.shipments[1].items.single.qty, 2);
+        for (final s in dto.shipments) {
+          expect(s.status, 'accepted');
+          expect(s.history.single.status, 'accepted');
+          expect(s.history.single.at, _now);
+          expect(s.history.single.data, {
+            'orderedAt': '2026-12-12T10:00:00.000Z',
+          });
+        }
+      },
+    );
 
     test('сумма — по текущим ценам × количество', () {
       final dto = OrderRepositoryImpl.buildOrderDto(_draft, _now);
@@ -122,6 +129,7 @@ void main() {
         _now,
       ).toJson();
       expect(pickup['storeId'], 3);
+      expect(pickup['storeAddress'], 'Астана, пр. Туран, 37');
       expect(pickup.containsKey('address'), isFalse);
 
       final delivery = OrderRepositoryImpl.buildOrderDto(
@@ -130,6 +138,7 @@ void main() {
       ).toJson();
       expect(delivery['address'], 'Абая 1');
       expect(delivery.containsKey('storeId'), isFalse);
+      expect(delivery.containsKey('storeAddress'), isFalse);
       expect(delivery['deliveryType'], 'delivery');
     });
 
@@ -171,9 +180,15 @@ void main() {
       expect(order.paymentMethod, PaymentMethod.qr);
       expect(order.shipments, hasLength(2));
       expect(order.shipments.first.items.first.quantity, 1);
+      final entry = order.shipments.first.history.single;
+      expect(entry.status, ShipmentStatus.accepted);
+      // Номер заказа подставляется из id, который назначил mockapi.
       expect(
-        order.shipments.first.history.single.status,
-        ShipmentStatus.created,
+        entry.details,
+        ShipmentStatusDetails.accepted(
+          orderNumber: '12',
+          orderedAt: _now.toLocal(),
+        ),
       );
     });
 
@@ -283,10 +298,11 @@ void main() {
       expect(order.paymentMethod, PaymentMethod.card);
       expect(order.paymentStatus, PaymentStatus.pending);
       expect(order.deliveryType, DeliveryType.pickup);
-      expect(order.shipments.single.status, ShipmentStatus.inTransit);
+      // Старые статусы (`in_transit`) и незнакомые → accepted.
+      expect(order.shipments.single.status, ShipmentStatus.accepted);
       expect(
         order.shipments.single.history.single.status,
-        ShipmentStatus.created,
+        ShipmentStatus.accepted,
       );
     });
 

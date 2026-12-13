@@ -160,6 +160,7 @@ void main() {
         verify(() => orders.createOrder(captureAny())).captured.single
             as OrderDraft;
     expect(draft.storeId, 3);
+    expect(draft.storeAddress, 'Астана, пр. Туран, 37');
     expect(draft.paymentMethod, PaymentMethod.qr);
     expect(draft.userId, 1);
   });

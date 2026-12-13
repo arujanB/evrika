@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDraft {
 
- int get userId; DeliveryType get deliveryType; int? get storeId; String? get address; PaymentMethod get paymentMethod; List<CartItem> get items;
+ int get userId; DeliveryType get deliveryType; int? get storeId;/// «Город, адрес» выбранного магазина: снимок для экрана заказа.
+ String? get storeAddress; String? get address; PaymentMethod get paymentMethod; List<CartItem> get items;
 /// Create a copy of OrderDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +28,20 @@ $OrderDraftCopyWith<OrderDraft> get copyWith => _$OrderDraftCopyWithImpl<OrderDr
 @override
 bool operator ==(Object other) {
   final _this = this as OrderDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDraft&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.deliveryType, _this.deliveryType) || other.deliveryType == _this.deliveryType)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.paymentMethod, _this.paymentMethod) || other.paymentMethod == _this.paymentMethod)&&const DeepCollectionEquality().equals(other.items, _this.items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDraft&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.deliveryType, _this.deliveryType) || other.deliveryType == _this.deliveryType)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.storeAddress, _this.storeAddress) || other.storeAddress == _this.storeAddress)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.paymentMethod, _this.paymentMethod) || other.paymentMethod == _this.paymentMethod)&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OrderDraft;
-  return Object.hash(runtimeType,_this.userId,_this.deliveryType,_this.storeId,_this.address,_this.paymentMethod,const DeepCollectionEquality().hash(_this.items));
+  return Object.hash(runtimeType,_this.userId,_this.deliveryType,_this.storeId,_this.storeAddress,_this.address,_this.paymentMethod,const DeepCollectionEquality().hash(_this.items));
 }
 
 @override
 String toString() {
   final _this = this as OrderDraft;
-  return 'OrderDraft(userId: ${_this.userId}, deliveryType: ${_this.deliveryType}, storeId: ${_this.storeId}, address: ${_this.address}, paymentMethod: ${_this.paymentMethod}, items: ${_this.items})';
+  return 'OrderDraft(userId: ${_this.userId}, deliveryType: ${_this.deliveryType}, storeId: ${_this.storeId}, storeAddress: ${_this.storeAddress}, address: ${_this.address}, paymentMethod: ${_this.paymentMethod}, items: ${_this.items})';
 }
 
 
@@ -51,7 +52,7 @@ abstract mixin class $OrderDraftCopyWith<$Res>  {
   factory $OrderDraftCopyWith(OrderDraft value, $Res Function(OrderDraft) _then) = _$OrderDraftCopyWithImpl;
 @useResult
 $Res call({
- int userId, DeliveryType deliveryType, int? storeId, String? address, PaymentMethod paymentMethod, List<CartItem> items
+ int userId, DeliveryType deliveryType, int? storeId, String? storeAddress, String? address, PaymentMethod paymentMethod, List<CartItem> items
 });
 
 
@@ -68,12 +69,13 @@ class _$OrderDraftCopyWithImpl<$Res>
 
 /// Create a copy of OrderDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? deliveryType = null,Object? storeId = freezed,Object? address = freezed,Object? paymentMethod = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? deliveryType = null,Object? storeId = freezed,Object? storeAddress = freezed,Object? address = freezed,Object? paymentMethod = null,Object? items = null,}) {
   return _then(OrderDraft(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,deliveryType: null == deliveryType ? _self.deliveryType : deliveryType // ignore: cast_nullable_to_non_nullable
 as DeliveryType,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
-as int?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as int?,storeAddress: freezed == storeAddress ? _self.storeAddress : storeAddress // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,paymentMethod: null == paymentMethod ? _self.paymentMethod : paymentMethod // ignore: cast_nullable_to_non_nullable
 as PaymentMethod,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItem>,
@@ -161,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? storeAddress,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDraft() when $default != null:
-return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_that.paymentMethod,_that.items);case _:
+return $default(_that.userId,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.paymentMethod,_that.items);case _:
   return orElse();
 
 }
@@ -182,10 +184,10 @@ return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? storeAddress,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDraft():
-return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_that.paymentMethod,_that.items);case _:
+return $default(_that.userId,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.paymentMethod,_that.items);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +204,10 @@ return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int userId,  DeliveryType deliveryType,  int? storeId,  String? storeAddress,  String? address,  PaymentMethod paymentMethod,  List<CartItem> items)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDraft() when $default != null:
-return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_that.paymentMethod,_that.items);case _:
+return $default(_that.userId,_that.deliveryType,_that.storeId,_that.storeAddress,_that.address,_that.paymentMethod,_that.items);case _:
   return null;
 
 }
@@ -217,12 +219,14 @@ return $default(_that.userId,_that.deliveryType,_that.storeId,_that.address,_tha
 
 
 class _OrderDraft implements OrderDraft {
-  const _OrderDraft({required this.userId, required this.deliveryType, this.storeId, this.address, required this.paymentMethod, required  List<CartItem> items}): _items = items;
+  const _OrderDraft({required this.userId, required this.deliveryType, this.storeId, this.storeAddress, this.address, required this.paymentMethod, required  List<CartItem> items}): _items = items;
   
 
 @override final  int userId;
 @override final  DeliveryType deliveryType;
 @override final  int? storeId;
+/// «Город, адрес» выбранного магазина: снимок для экрана заказа.
+@override final  String? storeAddress;
 @override final  String? address;
 @override final  PaymentMethod paymentMethod;
  final  List<CartItem> _items;
@@ -243,18 +247,18 @@ _$OrderDraftCopyWith<_OrderDraft> get copyWith => __$OrderDraftCopyWithImpl<_Ord
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDraft&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.deliveryType, deliveryType) || other.deliveryType == deliveryType)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.address, address) || other.address == address)&&(identical(other.paymentMethod, paymentMethod) || other.paymentMethod == paymentMethod)&&const DeepCollectionEquality().equals(other.items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDraft&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.deliveryType, deliveryType) || other.deliveryType == deliveryType)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.storeAddress, storeAddress) || other.storeAddress == storeAddress)&&(identical(other.address, address) || other.address == address)&&(identical(other.paymentMethod, paymentMethod) || other.paymentMethod == paymentMethod)&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,userId,deliveryType,storeId,address,paymentMethod,const DeepCollectionEquality().hash(_items));
+    return Object.hash(runtimeType,userId,deliveryType,storeId,storeAddress,address,paymentMethod,const DeepCollectionEquality().hash(_items));
 }
 
 @override
 String toString() {
-    return 'OrderDraft(userId: $userId, deliveryType: $deliveryType, storeId: $storeId, address: $address, paymentMethod: $paymentMethod, items: $items)';
+    return 'OrderDraft(userId: $userId, deliveryType: $deliveryType, storeId: $storeId, storeAddress: $storeAddress, address: $address, paymentMethod: $paymentMethod, items: $items)';
 }
 
 
@@ -265,7 +269,7 @@ abstract mixin class _$OrderDraftCopyWith<$Res> implements $OrderDraftCopyWith<$
   factory _$OrderDraftCopyWith(_OrderDraft value, $Res Function(_OrderDraft) _then) = __$OrderDraftCopyWithImpl;
 @override @useResult
 $Res call({
- int userId, DeliveryType deliveryType, int? storeId, String? address, PaymentMethod paymentMethod, List<CartItem> items
+ int userId, DeliveryType deliveryType, int? storeId, String? storeAddress, String? address, PaymentMethod paymentMethod, List<CartItem> items
 });
 
 
@@ -282,12 +286,13 @@ class __$OrderDraftCopyWithImpl<$Res>
 
 /// Create a copy of OrderDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? deliveryType = null,Object? storeId = freezed,Object? address = freezed,Object? paymentMethod = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? deliveryType = null,Object? storeId = freezed,Object? storeAddress = freezed,Object? address = freezed,Object? paymentMethod = null,Object? items = null,}) {
   return _then(_OrderDraft(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,deliveryType: null == deliveryType ? _self.deliveryType : deliveryType // ignore: cast_nullable_to_non_nullable
 as DeliveryType,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
-as int?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as int?,storeAddress: freezed == storeAddress ? _self.storeAddress : storeAddress // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,paymentMethod: null == paymentMethod ? _self.paymentMethod : paymentMethod // ignore: cast_nullable_to_non_nullable
 as PaymentMethod,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItem>,

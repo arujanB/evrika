@@ -33,13 +33,24 @@ abstract final class OrderCodes {
   };
 
   static String shipmentStatus(ShipmentStatus value) => switch (value) {
-    ShipmentStatus.created => 'created',
-    ShipmentStatus.assembling => 'assembling',
-    ShipmentStatus.inTransit => 'in_transit',
-    ShipmentStatus.readyForPickup => 'ready_for_pickup',
+    ShipmentStatus.accepted => 'accepted',
+    ShipmentStatus.processed => 'processed',
+    ShipmentStatus.assembled => 'assembled',
+    ShipmentStatus.handedToCourier => 'handed_to_courier',
+    ShipmentStatus.atSortingCenter => 'at_sorting_center',
+    ShipmentStatus.outForDelivery => 'out_for_delivery',
+    ShipmentStatus.awaitingCustomer => 'awaiting_customer',
     ShipmentStatus.delivered => 'delivered',
-    ShipmentStatus.cancelled => 'cancelled',
   };
+
+  /// Строка статуса отправления → enum. Незнакомая (в том числе старые
+  /// `created`, `in_transit`) → [ShipmentStatus.accepted].
+  static ShipmentStatus parseShipmentStatus(String raw) => parse(
+    ShipmentStatus.values,
+    shipmentStatus,
+    raw,
+    ShipmentStatus.accepted,
+  );
 
   /// Обратный поиск: строка → значение из [values], или [fallback].
   static T parse<T>(
@@ -57,46 +68,59 @@ abstract final class OrderCodes {
 
 extension OrderDtoMapper on OrderDto {
   /// [id] у ответа mockapi есть всегда; пустая строка — на всякий случай.
-  Order toEntity() => Order(
-    id: id ?? '',
-    userId: userId,
-    createdAt: createdAt.toLocal(),
-    status: OrderCodes.parse(
-      OrderStatus.values,
-      OrderCodes.orderStatus,
-      status,
-      OrderStatus.processing,
-    ),
-    paymentMethod: OrderCodes.parse(
-      PaymentMethod.values,
-      OrderCodes.paymentMethod,
-      paymentMethod,
-      PaymentMethod.card,
-    ),
-    paymentStatus: OrderCodes.parse(
-      PaymentStatus.values,
-      OrderCodes.paymentStatus,
-      paymentStatus,
-      PaymentStatus.pending,
-    ),
-    deliveryType: OrderCodes.parse(
-      DeliveryType.values,
-      OrderCodes.deliveryType,
-      deliveryType,
-      DeliveryType.pickup,
-    ),
-    storeId: storeId,
-    address: address,
-    total: total,
-    shipments: [for (final ShipmentDto s in shipments) s.toEntity()],
-  );
+  Order toEntity() {
+    final String orderId = id ?? '';
+    final DateTime created = createdAt.toLocal();
+    return Order(
+      id: orderId,
+      userId: userId,
+      createdAt: created,
+      status: OrderCodes.parse(
+        OrderStatus.values,
+        OrderCodes.orderStatus,
+        status,
+        OrderStatus.processing,
+      ),
+      paymentMethod: OrderCodes.parse(
+        PaymentMethod.values,
+        OrderCodes.paymentMethod,
+        paymentMethod,
+        PaymentMethod.card,
+      ),
+      paymentStatus: OrderCodes.parse(
+        PaymentStatus.values,
+        OrderCodes.paymentStatus,
+        paymentStatus,
+        PaymentStatus.pending,
+      ),
+      deliveryType: OrderCodes.parse(
+        DeliveryType.values,
+        OrderCodes.deliveryType,
+        deliveryType,
+        DeliveryType.pickup,
+      ),
+      storeId: storeId,
+      storeAddress: storeAddress,
+      address: address,
+      total: total,
+      shipments: [
+        for (final ShipmentDto s in shipments)
+          s.toEntity(orderNumber: orderId, orderedAt: created),
+      ],
+    );
+  }
 }
 
 extension ShipmentDtoMapper on ShipmentDto {
-  Shipment toEntity() => Shipment(
+  /// [orderNumber] и [orderedAt] нужны записи «Принят»: номер заказа
+  /// назначает mockapi уже после `POST`, поэтому в `data` его нет.
+  Shipment toEntity({
+    required String orderNumber,
+    required DateTime orderedAt,
+  }) => Shipment(
     id: id,
     dcId: dcId,
-    status: _shipmentStatus(status),
+    status: OrderCodes.parseShipmentStatus(status),
     items: [
       for (final OrderItemDto i in items)
         OrderItem(
@@ -110,18 +134,117 @@ extension ShipmentDtoMapper on ShipmentDto {
     history: [
       for (final ShipmentHistoryDto h in history)
         ShipmentHistoryEntry(
-          status: _shipmentStatus(h.status),
           at: h.at.toLocal(),
+          details: ShipmentDetailsCodec.fromData(
+            OrderCodes.parseShipmentStatus(h.status),
+            h.data,
+            at: h.at.toLocal(),
+            orderNumber: orderNumber,
+            orderedAt: orderedAt,
+          ),
         ),
     ],
   );
+}
 
-  static ShipmentStatus _shipmentStatus(String value) => OrderCodes.parse(
-    ShipmentStatus.values,
-    OrderCodes.shipmentStatus,
-    value,
-    ShipmentStatus.created,
-  );
+/// Данные статуса ↔ `history[].data` (README, «Статусы отправления»).
+///
+/// Сервер — мок, поэтому читаем осторожно: нет поля или оно не того
+/// типа — берём безопасное значение (пустую строку или время записи).
+abstract final class ShipmentDetailsCodec {
+  static const String orderedAtKey = 'orderedAt';
+  static const String courierServiceKey = 'courierService';
+  static const String centerNameKey = 'centerName';
+  static const String cityKey = 'city';
+  static const String expectedDateKey = 'expectedDate';
+  static const String pickupCodeKey = 'pickupCode';
+  static const String pickupAddressKey = 'pickupAddress';
+  static const String windowFromKey = 'windowFrom';
+  static const String windowToKey = 'windowTo';
+  static const String deliveredAtKey = 'deliveredAt';
+
+  /// Запись в JSON. Номер заказа не пишем: он и так в `id` заказа.
+  static Map<String, dynamic> toData(ShipmentStatusDetails details) =>
+      switch (details) {
+        AcceptedDetails(:final orderedAt) => {orderedAtKey: _iso(orderedAt)},
+        ProcessedDetails() => {},
+        AssembledDetails() => {},
+        HandedToCourierDetails(:final courierService) => {
+          courierServiceKey: courierService,
+        },
+        AtSortingCenterDetails(:final centerName, :final city) => {
+          centerNameKey: centerName,
+          cityKey: city,
+        },
+        OutForDeliveryDetails(:final expectedDate) => {
+          expectedDateKey: _iso(expectedDate),
+        },
+        AwaitingCustomerDetails(
+          :final pickupCode,
+          :final pickupAddress,
+          :final windowFrom,
+          :final windowTo,
+        ) =>
+          {
+            pickupCodeKey: pickupCode,
+            pickupAddressKey: ?pickupAddress,
+            windowFromKey: ?_isoOrNull(windowFrom),
+            windowToKey: ?_isoOrNull(windowTo),
+          },
+        DeliveredDetails(:final deliveredAt) => {
+          deliveredAtKey: _iso(deliveredAt),
+        },
+      };
+
+  /// [at] — время записи: им заменяем отсутствующие даты.
+  static ShipmentStatusDetails fromData(
+    ShipmentStatus status,
+    Map<String, dynamic> data, {
+    required DateTime at,
+    required String orderNumber,
+    required DateTime orderedAt,
+  }) => switch (status) {
+    ShipmentStatus.accepted => ShipmentStatusDetails.accepted(
+      orderNumber: orderNumber,
+      orderedAt: _date(data, orderedAtKey) ?? orderedAt,
+    ),
+    ShipmentStatus.processed => const ShipmentStatusDetails.processed(),
+    ShipmentStatus.assembled => const ShipmentStatusDetails.assembled(),
+    ShipmentStatus.handedToCourier => ShipmentStatusDetails.handedToCourier(
+      courierService: _string(data, courierServiceKey) ?? '',
+    ),
+    ShipmentStatus.atSortingCenter => ShipmentStatusDetails.atSortingCenter(
+      centerName: _string(data, centerNameKey) ?? '',
+      city: _string(data, cityKey) ?? '',
+    ),
+    ShipmentStatus.outForDelivery => ShipmentStatusDetails.outForDelivery(
+      expectedDate: _date(data, expectedDateKey) ?? at,
+    ),
+    ShipmentStatus.awaitingCustomer => ShipmentStatusDetails.awaitingCustomer(
+      pickupCode: _string(data, pickupCodeKey) ?? '',
+      pickupAddress: _string(data, pickupAddressKey),
+      windowFrom: _date(data, windowFromKey),
+      windowTo: _date(data, windowToKey),
+    ),
+    ShipmentStatus.delivered => ShipmentStatusDetails.delivered(
+      deliveredAt: _date(data, deliveredAtKey) ?? at,
+    ),
+  };
+
+  static String _iso(DateTime value) => value.toUtc().toIso8601String();
+
+  static String? _isoOrNull(DateTime? value) =>
+      value == null ? null : _iso(value);
+
+  static String? _string(Map<String, dynamic> data, String key) {
+    final Object? value = data[key];
+    return value is String ? value : null;
+  }
+
+  static DateTime? _date(Map<String, dynamic> data, String key) {
+    final Object? value = data[key];
+    return value is String ? DateTime.tryParse(value)?.toLocal() : null;
+  }
 }
 
 /// Тело PUT для смены статуса оплаты. Оплачен — заказ уходит

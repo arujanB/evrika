@@ -24,6 +24,7 @@ abstract class OrderDto with _$OrderDto {
     required String paymentStatus,
     required String deliveryType,
     int? storeId,
+    String? storeAddress,
     String? address,
     required int total,
     @Default(<ShipmentDto>[]) List<ShipmentDto> shipments,
@@ -62,11 +63,14 @@ abstract class OrderItemDto with _$OrderItemDto {
       _$OrderItemDtoFromJson(json);
 }
 
+/// Запись истории. [data] — данные статуса, формат зависит от [status]
+/// (README, «Статусы отправления»).
 @freezed
 abstract class ShipmentHistoryDto with _$ShipmentHistoryDto {
   const factory ShipmentHistoryDto({
     required String status,
     required DateTime at,
+    @Default(<String, dynamic>{}) Map<String, dynamic> data,
   }) = _ShipmentHistoryDto;
 
   factory ShipmentHistoryDto.fromJson(Map<String, dynamic> json) =>

@@ -13,6 +13,9 @@ abstract class OrderDraft with _$OrderDraft {
     required int userId,
     required DeliveryType deliveryType,
     int? storeId,
+
+    /// «Город, адрес» выбранного магазина: снимок для экрана заказа.
+    String? storeAddress,
     String? address,
     required PaymentMethod paymentMethod,
     required List<CartItem> items,
