@@ -12,6 +12,5 @@ class FetchProduct {
 
   final ProductRepository _repository;
 
-  Future<Result<Cached<Product>>> call(int id) =>
-      _repository.fetchProduct(id);
+  Future<Result<Cached<Product>>> call(int id) => _repository.fetchProduct(id);
 }

@@ -33,8 +33,7 @@ class ConnectivityNetworkInfo implements NetworkInfo {
   /// Нет ни одного подключения — точно офлайн, запрос не делаем.
   /// Подключение есть — подтверждаем через [InternetProbe].
   Future<bool> _confirm(List<ConnectivityResult> results) async {
-    final bool connected =
-        results.any((r) => r != ConnectivityResult.none);
+    final bool connected = results.any((r) => r != ConnectivityResult.none);
     if (!connected) {
       return false;
     }

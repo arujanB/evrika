@@ -12,9 +12,11 @@ enum RegisterField { firstName, lastName, identifier, password, passwordRepeat }
 @freezed
 abstract class RegisterState with _$RegisterState {
   const factory RegisterState({
-    @Default(<RegisterField, FieldError>{}) Map<RegisterField, FieldError> errors,
+    @Default(<RegisterField, FieldError>{})
+    Map<RegisterField, FieldError> errors,
     @Default(false) bool isSubmitting,
     Failure? failure,
+
     /// Не `null` — регистрация и вход удались.
     User? user,
   }) = _RegisterState;

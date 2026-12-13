@@ -20,8 +20,9 @@ class LoginCubit extends Cubit<LoginState> {
   }) async {
     if (state.isSubmitting) return;
 
-    final IdentifierParseResult parsed =
-        CredentialsValidator.parseIdentifier(identifier);
+    final IdentifierParseResult parsed = CredentialsValidator.parseIdentifier(
+      identifier,
+    );
     // При входе длину пароля не проверяем: решает сервер.
     final passwordError = CredentialsValidator.validateRequired(password);
     final LoginIdentifier? id = parsed.identifier;

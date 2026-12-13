@@ -55,7 +55,8 @@ class AuthInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final RequestOptions request = err.requestOptions;
-    final bool shouldRefresh = err.response?.statusCode == 401 &&
+    final bool shouldRefresh =
+        err.response?.statusCode == 401 &&
         request.path != loginPath &&
         request.path != refreshPath &&
         request.extra[_retriedKey] != true;
@@ -102,11 +103,11 @@ class AuthInterceptor extends QueuedInterceptor {
   /// Новая пара токенов или `null`, если сервер отказал или ответ странный.
   Future<AuthTokens?> _refresh(String refreshToken) async {
     try {
-      final Response<Map<String, dynamic>> response =
-          await _refreshDio.post<Map<String, dynamic>>(
-        refreshPath,
-        data: {'refreshToken': refreshToken, 'expiresInMins': 60},
-      );
+      final Response<Map<String, dynamic>> response = await _refreshDio
+          .post<Map<String, dynamic>>(
+            refreshPath,
+            data: {'refreshToken': refreshToken, 'expiresInMins': 60},
+          );
       final Map<String, dynamic>? body = response.data;
       final Object? access = body?['accessToken'];
       final Object? refresh = body?['refreshToken'];

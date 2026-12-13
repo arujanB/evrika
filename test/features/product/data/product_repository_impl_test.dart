@@ -34,15 +34,22 @@ const _phones = ProductListSource.dummyJson(
 );
 const _tv = ProductListSource.evrika(categoryId: 'tv');
 
-DummyJsonProductDto _dummy(int id) =>
-    DummyJsonProductDto(id: id, title: 'P$id', category: 'smartphones', price: 1);
+DummyJsonProductDto _dummy(int id) => DummyJsonProductDto(
+  id: id,
+  title: 'P$id',
+  category: 'smartphones',
+  price: 1,
+);
 
-ContentRecordDto _evrika(int id, {String key = 'tv', String type = 'product'}) =>
-    ContentRecordDto(
-      type: type,
-      key: key,
-      data: {'productId': id, 'title': 'E$id', 'price': 1000, 'dcId': 'dc-astana'},
-    );
+ContentRecordDto _evrika(
+  int id, {
+  String key = 'tv',
+  String type = 'product',
+}) => ContentRecordDto(
+  type: type,
+  key: key,
+  data: {'productId': id, 'title': 'E$id', 'price': 1000, 'dcId': 'dc-astana'},
+);
 
 void main() {
   late _MockDummyJson dummyJson;
@@ -68,12 +75,10 @@ void main() {
       stored['item:${inv.positionalArguments[0]}'] =
           inv.positionalArguments[1] as String;
     });
-    when(() => local.readList(any())).thenAnswer(
-      (inv) => stored['list:${inv.positionalArguments[0]}'],
-    );
-    when(() => local.readItem(any())).thenAnswer(
-      (inv) => stored['item:${inv.positionalArguments[0]}'],
-    );
+    when(() => local.readList(any()))
+        .thenAnswer((inv) => stored['list:${inv.positionalArguments[0]}']);
+    when(() => local.readItem(any()))
+        .thenAnswer((inv) => stored['item:${inv.positionalArguments[0]}']);
     when(local.readAllLists).thenAnswer(
       (_) => stored.entries
           .where((e) => e.key.startsWith('list:'))
@@ -95,9 +100,8 @@ void main() {
 
       final result = await repository.fetchProductsPage(_phones, page: 1);
 
-      final ProductsPage page = (result as Success<Cached<ProductsPage>>)
-          .value
-          .data;
+      final ProductsPage page =
+          (result as Success<Cached<ProductsPage>>).value.data;
       expect(page.items, hasLength(20));
       expect(page.items.first.id, 21);
       expect(page.hasMore, isTrue);
@@ -119,13 +123,10 @@ void main() {
     });
 
     test('в кэш пишется только первая страница', () async {
-      when(() => dummyJson.getCategoryProducts(any(), any(), any()))
-          .thenAnswer(
-            (_) async => DummyJsonProductsResponseDto(
-              products: [_dummy(1)],
-              total: 50,
-            ),
-          );
+      when(() => dummyJson.getCategoryProducts(any(), any(), any())).thenAnswer(
+        (_) async =>
+            DummyJsonProductsResponseDto(products: [_dummy(1)], total: 50),
+      );
 
       await repository.fetchProductsPage(_phones, page: 1);
       verifyNever(() => local.writeList(any(), any()));
@@ -148,31 +149,39 @@ void main() {
   });
 
   group('fetchProductsPage: mockapi', () {
-    test('page с 1, точный фильтр type/key, hasMore по сырому ответу', () async {
-      when(
-        () => content.getContent(type: 'product', key: 'tv', page: 1, limit: 20),
-      ).thenAnswer(
-        (_) async => [
-          _evrika(10001),
-          // Подстрока «tv» — чужая категория.
-          _evrika(10099, key: 'tv-stands'),
-          for (var i = 10002; i < 10020; i++) _evrika(i),
-        ],
-      );
+    test(
+      'page с 1, точный фильтр type/key, hasMore по сырому ответу',
+      () async {
+        when(
+          () => content.getContent(
+            type: 'product',
+            key: 'tv',
+            page: 1,
+            limit: 20,
+          ),
+        ).thenAnswer(
+          (_) async => [
+            _evrika(10001),
+            // Подстрока «tv» — чужая категория.
+            _evrika(10099, key: 'tv-stands'),
+            for (var i = 10002; i < 10020; i++) _evrika(i),
+          ],
+        );
 
-      final result = await repository.fetchProductsPage(_tv, page: 0);
+        final result = await repository.fetchProductsPage(_tv, page: 0);
 
-      final ProductsPage page = (result as Success<Cached<ProductsPage>>)
-          .value
-          .data;
-      expect(page.items, hasLength(19));
-      expect(page.items.any((p) => p.id == 10099), isFalse);
-      expect(page.hasMore, isTrue);
-    });
+        final ProductsPage page =
+            (result as Success<Cached<ProductsPage>>).value.data;
+        expect(page.items, hasLength(19));
+        expect(page.items.any((p) => p.id == 10099), isFalse);
+        expect(page.hasMore, isTrue);
+      },
+    );
 
     test('неполная страница → hasMore = false', () async {
       when(
-        () => content.getContent(type: 'product', key: 'tv', page: 2, limit: 20),
+        () =>
+            content.getContent(type: 'product', key: 'tv', page: 2, limit: 20),
       ).thenAnswer((_) async => [_evrika(10021)]);
 
       final result = await repository.fetchProductsPage(_tv, page: 1);
@@ -192,16 +201,16 @@ void main() {
 
       final result = await repository.fetchProductsPage(_tv, page: 3);
 
-      final ProductsPage page = (result as Success<Cached<ProductsPage>>)
-          .value
-          .data;
+      final ProductsPage page =
+          (result as Success<Cached<ProductsPage>>).value.data;
       expect(page.items, isEmpty);
       expect(page.hasMore, isFalse);
     });
 
     test('ответ не того формата → ServerFailure', () async {
       when(
-        () => content.getContent(type: 'product', key: 'tv', page: 1, limit: 20),
+        () =>
+            content.getContent(type: 'product', key: 'tv', page: 1, limit: 20),
       ).thenAnswer(
         (_) async => [
           const ContentRecordDto(type: 'product', key: 'tv', data: {'x': 1}),
@@ -227,9 +236,9 @@ void main() {
     });
 
     test('id ≥ 10000 → mockapi, поиск productId на клиенте', () async {
-      when(() => content.getContent(type: 'product')).thenAnswer(
-        (_) async => [_evrika(10001), _evrika(10002, key: 'audio')],
-      );
+      when(
+        () => content.getContent(type: 'product'),
+      ).thenAnswer((_) async => [_evrika(10001), _evrika(10002, key: 'audio')]);
 
       final result = await repository.fetchProduct(10002);
 
@@ -238,9 +247,8 @@ void main() {
     });
 
     test('нет у mockapi → ServerFailure 404', () async {
-      when(
-        () => content.getContent(type: 'product'),
-      ).thenAnswer((_) async => [_evrika(10001)]);
+      when(() => content.getContent(type: 'product'))
+          .thenAnswer((_) async => [_evrika(10001)]);
 
       final result = await repository.fetchProduct(10005);
 
@@ -251,9 +259,8 @@ void main() {
     });
 
     test('404 от DummyJSON → ServerFailure 404', () async {
-      when(() => dummyJson.getProduct(999)).thenThrow(
-        dioError(DioExceptionType.badResponse, status: 404),
-      );
+      when(() => dummyJson.getProduct(999))
+          .thenThrow(dioError(DioExceptionType.badResponse, status: 404));
 
       final result = await repository.fetchProduct(999);
 
@@ -271,7 +278,8 @@ void main() {
 
     test('не открывали, но есть в кэше списка → из списка', () async {
       when(
-        () => content.getContent(type: 'product', key: 'tv', page: 1, limit: 20),
+        () =>
+            content.getContent(type: 'product', key: 'tv', page: 1, limit: 20),
       ).thenAnswer((_) async => [_evrika(10001)]);
       await repository.fetchProductsPage(_tv, page: 0);
 

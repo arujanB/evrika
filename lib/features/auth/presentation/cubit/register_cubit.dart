@@ -24,17 +24,21 @@ class RegisterCubit extends Cubit<RegisterState> {
   }) async {
     if (state.isSubmitting) return;
 
-    final IdentifierParseResult parsed =
-        CredentialsValidator.parseIdentifier(identifier);
+    final IdentifierParseResult parsed = CredentialsValidator.parseIdentifier(
+      identifier,
+    );
     final errors = <RegisterField, FieldError>{
-      RegisterField.firstName: ?CredentialsValidator.validateRequired(firstName),
+      RegisterField.firstName: ?CredentialsValidator.validateRequired(
+        firstName,
+      ),
       RegisterField.lastName: ?CredentialsValidator.validateRequired(lastName),
       RegisterField.identifier: ?parsed.error,
       RegisterField.password: ?CredentialsValidator.validatePassword(password),
-      RegisterField.passwordRepeat: ?CredentialsValidator.validatePasswordRepeat(
-        password,
-        passwordRepeat,
-      ),
+      RegisterField.passwordRepeat:
+          ?CredentialsValidator.validatePasswordRepeat(
+            password,
+            passwordRepeat,
+          ),
     };
     final LoginIdentifier? id = parsed.identifier;
     if (id == null || errors.isNotEmpty) {

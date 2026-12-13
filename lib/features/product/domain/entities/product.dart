@@ -21,12 +21,15 @@ abstract class Product with _$Product {
     @Default('') String description,
     String? brand,
     required int price,
+
     /// Цена до скидки. `null` — скидки нет.
     int? oldPrice,
     required int stock,
     @Default(<String>[]) List<String> images,
+
     /// Фото для списка. `null` — фото нет, UI покажет заглушку.
     String? thumbnailUrl,
+
     /// Распределительный центр, с которого товар отгружается.
     required String dcId,
     @Default(<ProductSpec>[]) List<ProductSpec> specs,

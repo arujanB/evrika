@@ -58,7 +58,8 @@ void main() {
 
   group('restoreSession', () {
     test('кэш → сразу вошли, затем профиль обновляется с сервера', () async {
-      when(() => getCachedUser()).thenAnswer((_) async => const Success(_cached));
+      when(() => getCachedUser())
+          .thenAnswer((_) async => const Success(_cached));
       when(() => refreshCurrentUser()).thenAnswer((_) async => Success(_fresh));
 
       final states = <AuthState>[];
@@ -85,18 +86,23 @@ void main() {
     });
 
     test('был кэш, но сессия истекла → выход и sessionExpired', () async {
-      when(() => getCachedUser()).thenAnswer((_) async => const Success(_cached));
+      when(() => getCachedUser())
+          .thenAnswer((_) async => const Success(_cached));
       when(() => refreshCurrentUser())
           .thenAnswer((_) async => const Err(UnauthorizedFailure()));
 
       await cubit.restoreSession();
 
-      expect(cubit.state, const AuthState.unauthenticated(sessionExpired: true));
+      expect(
+        cubit.state,
+        const AuthState.unauthenticated(sessionExpired: true),
+      );
       verify(() => logout()).called(1);
     });
 
     test('офлайн с кэшем → остаёмся во входе', () async {
-      when(() => getCachedUser()).thenAnswer((_) async => const Success(_cached));
+      when(() => getCachedUser())
+          .thenAnswer((_) async => const Success(_cached));
       when(() => refreshCurrentUser())
           .thenAnswer((_) async => const Err(NetworkFailure()));
 
@@ -118,7 +124,8 @@ void main() {
 
     test('вышли, пока ждали /auth/me → ответ игнорируется', () async {
       final response = Completer<Result<User>>();
-      when(() => getCachedUser()).thenAnswer((_) async => const Success(_cached));
+      when(() => getCachedUser())
+          .thenAnswer((_) async => const Success(_cached));
       when(() => refreshCurrentUser()).thenAnswer((_) => response.future);
 
       final restoring = cubit.restoreSession();

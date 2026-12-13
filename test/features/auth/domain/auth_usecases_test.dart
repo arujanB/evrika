@@ -82,7 +82,8 @@ void main() {
   });
 
   test('Logout вызывает logout репозитория', () async {
-    when(() => repository.logout()).thenAnswer((_) async => const Success(null));
+    when(() => repository.logout())
+        .thenAnswer((_) async => const Success(null));
 
     await Logout(repository)();
 

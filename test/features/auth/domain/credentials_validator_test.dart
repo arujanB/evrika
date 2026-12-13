@@ -68,7 +68,10 @@ void main() {
   group('password', () {
     test('пусто, коротко, нормально', () {
       expect(CredentialsValidator.validatePassword(''), FieldError.empty);
-      expect(CredentialsValidator.validatePassword('12345'), FieldError.tooShort);
+      expect(
+        CredentialsValidator.validatePassword('12345'),
+        FieldError.tooShort,
+      );
       expect(CredentialsValidator.validatePassword('123456'), isNull);
     });
 

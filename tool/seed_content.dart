@@ -22,10 +22,12 @@ Future<void> main(List<String> args) async {
     final List<Map<String, dynamic>> seed = await _readSeed();
     final List<Map<String, dynamic>> existing = await _getAll(client);
 
-    final List<Map<String, dynamic>> existingStatic =
-        existing.where((r) => r['type'] != _notificationType).toList();
-    final bool hasNotifications =
-        existing.any((r) => r['type'] == _notificationType);
+    final List<Map<String, dynamic>> existingStatic = existing
+        .where((r) => r['type'] != _notificationType)
+        .toList();
+    final bool hasNotifications = existing.any(
+      (r) => r['type'] == _notificationType,
+    );
 
     if (existingStatic.isNotEmpty) {
       if (!reset) {
@@ -73,8 +75,9 @@ Future<List<Map<String, dynamic>>> _readSeed() async {
 }
 
 Future<List<Map<String, dynamic>>> _getAll(HttpClient client) async {
-  final HttpClientRequest request =
-      await client.getUrl(Uri.parse('$_baseUrl/content'));
+  final HttpClientRequest request = await client.getUrl(
+    Uri.parse('$_baseUrl/content'),
+  );
   final HttpClientResponse response = await request.close();
   final String body = await response.transform(utf8.decoder).join();
   if (response.statusCode != 200) {
@@ -84,8 +87,9 @@ Future<List<Map<String, dynamic>>> _getAll(HttpClient client) async {
 }
 
 Future<void> _delete(HttpClient client, String id) async {
-  final HttpClientRequest request =
-      await client.deleteUrl(Uri.parse('$_baseUrl/content/$id'));
+  final HttpClientRequest request = await client.deleteUrl(
+    Uri.parse('$_baseUrl/content/$id'),
+  );
   final HttpClientResponse response = await request.close();
   await response.drain<void>();
   if (response.statusCode != 200) {
@@ -94,8 +98,9 @@ Future<void> _delete(HttpClient client, String id) async {
 }
 
 Future<int> _post(HttpClient client, Map<String, dynamic> record) async {
-  final HttpClientRequest request =
-      await client.postUrl(Uri.parse('$_baseUrl/content'));
+  final HttpClientRequest request = await client.postUrl(
+    Uri.parse('$_baseUrl/content'),
+  );
   request.headers.contentType = ContentType.json;
   request.add(utf8.encode(jsonEncode(record)));
   final HttpClientResponse response = await request.close();

@@ -16,8 +16,12 @@ void main() {
     saved = {};
     when(() => secure.read(key: any(named: 'key')))
         .thenAnswer((inv) async => saved[inv.namedArguments[#key]]);
-    when(() => secure.write(key: any(named: 'key'), value: any(named: 'value')))
-        .thenAnswer((inv) async {
+    when(
+      () => secure.write(
+        key: any(named: 'key'),
+        value: any(named: 'value'),
+      ),
+    ).thenAnswer((inv) async {
       saved[inv.namedArguments[#key] as String] =
           inv.namedArguments[#value] as String;
     });

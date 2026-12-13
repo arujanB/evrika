@@ -47,23 +47,25 @@ void main() {
     });
   });
 
-  test('onStatusChange: переводит события в true/false и убирает повторы',
-      () async {
-    final StreamController<List<ConnectivityResult>> events =
-        StreamController<List<ConnectivityResult>>();
-    when(() => connectivity.onConnectivityChanged)
-        .thenAnswer((_) => events.stream);
-    when(() => probe.hasInternet()).thenAnswer((_) async => true);
+  test(
+    'onStatusChange: переводит события в true/false и убирает повторы',
+    () async {
+      final StreamController<List<ConnectivityResult>> events =
+          StreamController<List<ConnectivityResult>>();
+      when(() => connectivity.onConnectivityChanged)
+          .thenAnswer((_) => events.stream);
+      when(() => probe.hasInternet()).thenAnswer((_) async => true);
 
-    final Future<List<bool>> statuses = info.onStatusChange.toList();
-    events
-      ..add([ConnectivityResult.none])
-      ..add([ConnectivityResult.none]) // повтор — отфильтруется
-      ..add([ConnectivityResult.mobile])
-      ..add([ConnectivityResult.wifi, ConnectivityResult.mobile]) // повтор
-      ..add([ConnectivityResult.none]);
-    await events.close();
+      final Future<List<bool>> statuses = info.onStatusChange.toList();
+      events
+        ..add([ConnectivityResult.none])
+        ..add([ConnectivityResult.none]) // повтор — отфильтруется
+        ..add([ConnectivityResult.mobile])
+        ..add([ConnectivityResult.wifi, ConnectivityResult.mobile]) // повтор
+        ..add([ConnectivityResult.none]);
+      await events.close();
 
-    expect(await statuses, [false, true, false]);
-  });
+      expect(await statuses, [false, true, false]);
+    },
+  );
 }

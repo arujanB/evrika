@@ -36,12 +36,11 @@ class ProductRepositoryImpl implements ProductRepository {
   // ---------- Списки ----------
 
   @override
-  Future<Result<Cached<List<Product>>?>> getCachedProducts(
-    String categoryId,
-  ) => _readCache(() {
-    final String? raw = _local.readList(categoryId);
-    return raw == null ? null : _decodeList(raw);
-  });
+  Future<Result<Cached<List<Product>>?>> getCachedProducts(String categoryId) =>
+      _readCache(() {
+        final String? raw = _local.readList(categoryId);
+        return raw == null ? null : _decodeList(raw);
+      });
 
   @override
   Future<Result<Cached<ProductsPage>>> fetchProductsPage(

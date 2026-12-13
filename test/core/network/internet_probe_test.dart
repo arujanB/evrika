@@ -13,11 +13,10 @@ class _OfflineAdapter implements HttpClientAdapter {
     RequestOptions options,
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
-  ) =>
-      throw DioException.connectionError(
-        requestOptions: options,
-        reason: 'offline',
-      );
+  ) => throw DioException.connectionError(
+    requestOptions: options,
+    reason: 'offline',
+  );
 
   @override
   void close({bool force = false}) {}
@@ -29,16 +28,18 @@ void main() {
         ..httpClientAdapter = adapter;
 
   test('200 → интернет есть', () async {
-    final FakeHttpAdapter adapter =
-        FakeHttpAdapter((_) => (status: 200, body: {'status': 'ok'}));
+    final FakeHttpAdapter adapter = FakeHttpAdapter(
+      (_) => (status: 200, body: {'status': 'ok'}),
+    );
 
     expect(await HttpInternetProbe(dioWith(adapter)).hasInternet(), isTrue);
     expect(adapter.requests.single.path, HttpInternetProbe.path);
   });
 
   test('ответ с ошибкой (500) → интернет всё равно есть', () async {
-    final FakeHttpAdapter adapter =
-        FakeHttpAdapter((_) => (status: 500, body: null));
+    final FakeHttpAdapter adapter = FakeHttpAdapter(
+      (_) => (status: 500, body: null),
+    );
 
     expect(await HttpInternetProbe(dioWith(adapter)).hasInternet(), isTrue);
   });

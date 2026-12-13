@@ -31,9 +31,8 @@ void main() {
 
   test('GetCachedProducts → кэш категории', () async {
     final cached = Cached([_product], _time);
-    when(
-      () => repository.getCachedProducts('tv'),
-    ).thenAnswer((_) async => Success(cached));
+    when(() => repository.getCachedProducts('tv'))
+        .thenAnswer((_) async => Success(cached));
 
     final result = await GetCachedProducts(repository)('tv');
 
@@ -45,9 +44,8 @@ void main() {
       const ProductsPage(items: [_product], hasMore: true),
       _time,
     );
-    when(
-      () => repository.fetchProductsPage(_source, page: 2),
-    ).thenAnswer((_) async => Success(page));
+    when(() => repository.fetchProductsPage(_source, page: 2))
+        .thenAnswer((_) async => Success(page));
 
     final result = await FetchProductsPage(repository)(_source, page: 2);
 
@@ -55,9 +53,8 @@ void main() {
   });
 
   test('GetCachedProduct → кэш товара', () async {
-    when(
-      () => repository.getCachedProduct(1),
-    ).thenAnswer((_) async => const Success(null));
+    when(() => repository.getCachedProduct(1))
+        .thenAnswer((_) async => const Success(null));
 
     final result = await GetCachedProduct(repository)(1);
 
@@ -65,9 +62,8 @@ void main() {
   });
 
   test('FetchProduct пробрасывает ошибку', () async {
-    when(
-      () => repository.fetchProduct(1),
-    ).thenAnswer((_) async => const Err(NetworkFailure()));
+    when(() => repository.fetchProduct(1))
+        .thenAnswer((_) async => const Err(NetworkFailure()));
 
     final result = await FetchProduct(repository)(1);
 

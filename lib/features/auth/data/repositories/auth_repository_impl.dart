@@ -24,7 +24,12 @@ import '../models/users_filter_response_dto.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl(this._remote, this._local, this._tokens, this._events);
+  const AuthRepositoryImpl(
+    this._remote,
+    this._local,
+    this._tokens,
+    this._events,
+  );
 
   final AuthRemoteDataSource _remote;
   final AuthLocalDataSource _local;

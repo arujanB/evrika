@@ -9,8 +9,14 @@ import '../../helpers/fake_http_adapter.dart';
 
 class _MockTokenStorage extends Mock implements TokenStorage {}
 
-const AuthTokens _old = (accessToken: 'old-access', refreshToken: 'old-refresh');
-const AuthTokens _new = (accessToken: 'new-access', refreshToken: 'new-refresh');
+const AuthTokens _old = (
+  accessToken: 'old-access',
+  refreshToken: 'old-refresh',
+);
+const AuthTokens _new = (
+  accessToken: 'new-access',
+  refreshToken: 'new-refresh',
+);
 
 void main() {
   late _MockTokenStorage storage;
@@ -109,30 +115,39 @@ void main() {
     final List<RequestOptions> sent =
         (refreshDio.httpClientAdapter as FakeHttpAdapter).requests;
     expect(sent.map((o) => o.path), ['/auth/refresh', '/auth/me']);
-    expect(sent.first.data, {'refreshToken': 'old-refresh', 'expiresInMins': 60});
+    expect(sent.first.data, {
+      'refreshToken': 'old-refresh',
+      'expiresInMins': 60,
+    });
     expect(sent.last.headers['Authorization'], 'Bearer new-access');
   });
 
-  test('refresh не удался → стирает токены, сообщает об истечении, отдаёт 401',
-      () async {
-    validToken = 'something-else';
-    refreshSucceeds = false;
-    when(() => storage.read()).thenAnswer((_) async => _old);
-    bool expired = false;
-    events.expired.listen((_) => expired = true);
+  test(
+    'refresh не удался → стирает токены, сообщает об истечении, отдаёт 401',
+    () async {
+      validToken = 'something-else';
+      refreshSucceeds = false;
+      when(() => storage.read()).thenAnswer((_) async => _old);
+      bool expired = false;
+      events.expired.listen((_) => expired = true);
 
-    await expectLater(
-      api.get<Object?>('/auth/me'),
-      throwsA(
-        isA<DioException>().having((e) => e.response?.statusCode, 'status', 401),
-      ),
-    );
-    await Future<void>.delayed(Duration.zero); // доставка события из стрима
+      await expectLater(
+        api.get<Object?>('/auth/me'),
+        throwsA(
+          isA<DioException>().having(
+            (e) => e.response?.statusCode,
+            'status',
+            401,
+          ),
+        ),
+      );
+      await Future<void>.delayed(Duration.zero); // доставка события из стрима
 
-    verify(() => storage.clear()).called(1);
-    verifyNever(() => storage.save(any()));
-    expect(expired, isTrue);
-  });
+      verify(() => storage.clear()).called(1);
+      verifyNever(() => storage.save(any()));
+      expect(expired, isTrue);
+    },
+  );
 
   test('401 на /auth/login не запускает refresh', () async {
     when(() => storage.read()).thenAnswer((_) async => null);
@@ -160,8 +175,7 @@ void main() {
 
     expect(responses.map((r) => r.statusCode), [200, 200]);
     final Iterable<String> refreshCalls =
-        (refreshDio.httpClientAdapter as FakeHttpAdapter)
-            .requests
+        (refreshDio.httpClientAdapter as FakeHttpAdapter).requests
             .map((o) => o.path)
             .where((p) => p == AuthInterceptor.refreshPath);
     expect(refreshCalls, hasLength(1));

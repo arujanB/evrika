@@ -8,9 +8,7 @@ import 'helpers/test_auth.dart';
 
 void main() {
   testWidgets('на ru видны 5 вкладок, стартуем с главной', (tester) async {
-    await tester.pumpWidget(
-      await buildTestApp(),
-    );
+    await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
     final bar = find.byType(NavigationBar);
@@ -30,9 +28,7 @@ void main() {
   });
 
   testWidgets('сохранённый kk применяется на старте', (tester) async {
-    await tester.pumpWidget(
-      await buildTestApp(language: AppLanguage.kk),
-    );
+    await tester.pumpWidget(await buildTestApp(language: AppLanguage.kk));
     await tester.pumpAndSettle();
 
     expect(find.text('Басты бет'), findsWidgets);
@@ -41,9 +37,7 @@ void main() {
   });
 
   testWidgets('тап по «Каталог» открывает каталог', (tester) async {
-    await tester.pumpWidget(
-      await buildTestApp(),
-    );
+    await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
     await tester.tap(

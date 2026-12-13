@@ -9,7 +9,7 @@ import 'package:dio/dio.dart';
 /// `accessToken`, `refreshToken`.
 class LoggingInterceptor extends Interceptor {
   LoggingInterceptor({void Function(String message)? logger})
-      : _log = logger ?? _defaultLog;
+    : _log = logger ?? _defaultLog;
 
   final void Function(String message) _log;
 
@@ -29,9 +29,11 @@ class LoggingInterceptor extends Interceptor {
     if (headers.containsKey('Authorization')) {
       headers['Authorization'] = _mask;
     }
-    _log('→ ${options.method} ${options.uri}'
-        '${headers.isEmpty ? '' : '\n  headers: $headers'}'
-        '${options.data == null ? '' : '\n  body: ${maskSecrets(options.data)}'}');
+    _log(
+      '→ ${options.method} ${options.uri}'
+      '${headers.isEmpty ? '' : '\n  headers: $headers'}'
+      '${options.data == null ? '' : '\n  body: ${maskSecrets(options.data)}'}',
+    );
     handler.next(options);
   }
 
@@ -40,15 +42,19 @@ class LoggingInterceptor extends Interceptor {
     Response<Object?> response,
     ResponseInterceptorHandler handler,
   ) {
-    _log('← ${response.statusCode} ${response.requestOptions.method} '
-        '${response.requestOptions.uri}\n  body: ${maskSecrets(response.data)}');
+    _log(
+      '← ${response.statusCode} ${response.requestOptions.method} '
+      '${response.requestOptions.uri}\n  body: ${maskSecrets(response.data)}',
+    );
     handler.next(response);
   }
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    _log('✕ ${err.requestOptions.method} ${err.requestOptions.uri}: '
-        '${err.type.name} ${err.response?.statusCode ?? ''} ${err.message ?? ''}');
+    _log(
+      '✕ ${err.requestOptions.method} ${err.requestOptions.uri}: '
+      '${err.type.name} ${err.response?.statusCode ?? ''} ${err.message ?? ''}',
+    );
     handler.next(err);
   }
 

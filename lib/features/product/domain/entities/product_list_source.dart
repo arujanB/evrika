@@ -9,7 +9,6 @@ part 'product_list_source.freezed.dart';
 /// (ключ кэша первой страницы) freezed делает доступным у любого варианта.
 @freezed
 sealed class ProductListSource with _$ProductListSource {
-
   /// DummyJSON: `/products/category/{slug}?limit&skip`.
   const factory ProductListSource.dummyJson({
     required String categoryId,

@@ -21,8 +21,7 @@ abstract class StorageModule {
 
   @preResolve
   @Named(HiveBoxes.catalog)
-  Future<Box<String>> get catalogBox =>
-      Hive.openBox<String>(HiveBoxes.catalog);
+  Future<Box<String>> get catalogBox => Hive.openBox<String>(HiveBoxes.catalog);
 
   @preResolve
   @Named(HiveBoxes.products)

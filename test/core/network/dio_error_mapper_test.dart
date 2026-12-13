@@ -7,12 +7,12 @@ void main() {
   final RequestOptions options = RequestOptions(path: '/products');
 
   DioException error(DioExceptionType type, {int? status}) => DioException(
-        requestOptions: options,
-        type: type,
-        response: status == null
-            ? null
-            : Response<Object?>(requestOptions: options, statusCode: status),
-      );
+    requestOptions: options,
+    type: type,
+    response: status == null
+        ? null
+        : Response<Object?>(requestOptions: options, statusCode: status),
+  );
 
   group('mapDioException', () {
     for (final DioExceptionType type in [
@@ -28,23 +28,26 @@ void main() {
     }
 
     test('401 → UnauthorizedFailure', () {
-      final Failure failure =
-          mapDioException(error(DioExceptionType.badResponse, status: 401));
+      final Failure failure = mapDioException(
+        error(DioExceptionType.badResponse, status: 401),
+      );
 
       expect(failure, isA<UnauthorizedFailure>());
     });
 
     test('404 → ServerFailure с кодом', () {
-      final Failure failure =
-          mapDioException(error(DioExceptionType.badResponse, status: 404));
+      final Failure failure = mapDioException(
+        error(DioExceptionType.badResponse, status: 404),
+      );
 
       expect(failure, isA<ServerFailure>());
       expect((failure as ServerFailure).statusCode, 404);
     });
 
     test('500 → ServerFailure с кодом', () {
-      final Failure failure =
-          mapDioException(error(DioExceptionType.badResponse, status: 500));
+      final Failure failure = mapDioException(
+        error(DioExceptionType.badResponse, status: 500),
+      );
 
       expect((failure as ServerFailure).statusCode, 500);
     });

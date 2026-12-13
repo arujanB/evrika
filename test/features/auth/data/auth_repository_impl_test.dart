@@ -159,9 +159,8 @@ void main() {
     test('400 на /auth/login → InvalidCredentialsFailure', () async {
       when(() => remote.filterUsers(any(), any(), any()))
           .thenAnswer((_) async => _found);
-      when(() => remote.login(any())).thenThrow(
-        _dioError(DioExceptionType.badResponse, status: 400),
-      );
+      when(() => remote.login(any()))
+          .thenThrow(_dioError(DioExceptionType.badResponse, status: 400));
 
       final result = await repository.login(
         const LoginIdentifier.email(_email),
@@ -305,9 +304,8 @@ void main() {
 
     test('401 → UnauthorizedFailure', () async {
       when(() => tokens.read()).thenAnswer((_) async => _tokens);
-      when(() => remote.me()).thenThrow(
-        _dioError(DioExceptionType.badResponse, status: 401),
-      );
+      when(() => remote.me())
+          .thenThrow(_dioError(DioExceptionType.badResponse, status: 401));
 
       final result = await repository.fetchCurrentUser();
 

@@ -79,9 +79,8 @@ class _RegisterPageState extends State<RegisterPage> {
         if (user == null) return;
         // ScaffoldMessenger общий для приложения: SnackBar останется
         // видимым и после перехода на другой экран.
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.authRegisterDemoNotice)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.authRegisterDemoNotice)));
         context.read<AuthCubit>().signedIn(user);
       },
       child: Scaffold(

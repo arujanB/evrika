@@ -13,8 +13,10 @@ abstract class LoginState with _$LoginState {
     FieldError? identifierError,
     FieldError? passwordError,
     @Default(false) bool isSubmitting,
+
     /// Ошибка сервера или сети после отправки.
     Failure? failure,
+
     /// Не `null` — вход удался, экран сообщает об этом `AuthCubit`.
     User? user,
   }) = _LoginState;

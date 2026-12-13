@@ -37,9 +37,7 @@ extension DummyJsonProductDtoMapper on DummyJsonProductDto {
     final int? old = discount > 0 && discount < 100
         ? ProductMapping.usdToTenge(price / (1 - discount / 100))
         : null;
-    final List<String> photos = images.isNotEmpty
-        ? images
-        : [?thumbnail];
+    final List<String> photos = images.isNotEmpty ? images : [?thumbnail];
     return Product(
       id: id,
       title: title,
@@ -63,13 +61,16 @@ extension DummyJsonProductDtoMapper on DummyJsonProductDto {
         ProductSpec(key: 'brand', value: b),
       if (sku case final String s when s.isNotEmpty)
         ProductSpec(key: 'sku', value: s),
-      if (w != null) ProductSpec(key: 'weight', value: ProductMapping.formatNumber(w)),
+      if (w != null)
+        ProductSpec(key: 'weight', value: ProductMapping.formatNumber(w)),
       if (d != null)
         ProductSpec(
           key: 'dimensions',
-          value: [d.width, d.height, d.depth]
-              .map(ProductMapping.formatNumber)
-              .join(' × '),
+          value: [
+            d.width,
+            d.height,
+            d.depth,
+          ].map(ProductMapping.formatNumber).join(' × '),
         ),
       if (warrantyInformation case final String wi when wi.isNotEmpty)
         ProductSpec(key: 'warranty', value: wi),

@@ -5,9 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/test_auth.dart';
 
 Future<void> _openSettings(WidgetTester tester) async {
-  await tester.pumpWidget(
-    await buildTestApp(),
-  );
+  await tester.pumpWidget(await buildTestApp());
   await tester.pumpAndSettle();
   await tester.tap(find.text('Профиль'));
   await tester.pumpAndSettle();

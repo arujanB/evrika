@@ -12,10 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_auth.dart';
 
-Finder _tab(String label) => find.descendant(
-  of: find.byType(NavigationBar),
-  matching: find.text(label),
-);
+Finder _tab(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
 Future<void> _signIn(WidgetTester tester) async {
   await tester.enterText(
@@ -102,9 +100,7 @@ void main() {
     expect(find.byType(OrdersPage), findsOneWidget);
   });
 
-  testWidgets('Профиль: «Выйти» → подтверждение → снова гость', (
-    tester,
-  ) async {
+  testWidgets('Профиль: «Выйти» → подтверждение → снова гость', (tester) async {
     await tester.pumpWidget(await buildTestApp(user: testUser));
     await tester.pumpAndSettle();
     await tester.tap(_tab('Профиль'));

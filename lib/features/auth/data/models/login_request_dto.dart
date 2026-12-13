@@ -9,6 +9,7 @@ abstract class LoginRequestDto with _$LoginRequestDto {
   const factory LoginRequestDto({
     required String username,
     required String password,
+
     /// Как у refresh в `AuthInterceptor`: токен живёт час.
     @Default(60) int expiresInMins,
   }) = _LoginRequestDto;

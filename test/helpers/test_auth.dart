@@ -71,9 +71,7 @@ Future<AuthCubit> buildTestAuthCubit({
   if (getIt.isRegistered<RegisterCubit>()) getIt.unregister<RegisterCubit>();
   getIt
     ..registerFactory<LoginCubit>(() => LoginCubit(Login(repository)))
-    ..registerFactory<RegisterCubit>(
-      () => RegisterCubit(Register(repository)),
-    );
+    ..registerFactory<RegisterCubit>(() => RegisterCubit(Register(repository)));
 
   final cubit = AuthCubit(
     GetCachedUser(repository),
