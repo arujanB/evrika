@@ -134,20 +134,25 @@ ID товаров DummyJSON лежат в диапазоне 1–194, свои �
 | POST | `/orders` | создать заказ |
 | GET | `/orders?userId={id}&sortBy=createdAt&order=desc` | мои заказы |
 | GET | `/orders/{id}` | детали, отслеживание, опрос статуса оплаты |
-| PUT | `/orders/{id}` | смена `paymentStatus` / статусов |
+| PUT | `/orders/{id}` | смена `paymentStatus` / статусов, движение отправлений (`shipments` целиком) |
 
 ```json
 {
   "id": "1", "userId": 1, "createdAt": "2026-12-12T10:00:00Z",
   "status": "awaiting_payment",
   "paymentMethod": "qr", "paymentStatus": "pending",
-  "deliveryType": "pickup", "storeId": 1, "address": null,
+  "deliveryType": "pickup", "storeId": 1, "storeAddress": "Алматы, пр. Абая, 44", "address": null,
   "total": 699980,
   "shipments": [
     {
-      "id": "1", "dcId": "dc-astana", "status": "created",
+      "id": "1", "dcId": "dc-astana", "status": "handed_to_courier",
       "items": [{ "productId": 10001, "title": "LG OLED55C4", "price": 649990, "qty": 1, "imageUrl": "https://…" }],
-      "history": [{ "status": "created", "at": "2026-12-12T10:00:00Z" }]
+      "history": [
+        { "status": "accepted", "at": "2026-12-12T10:00:00Z", "data": { "orderedAt": "2026-12-12T10:00:00Z" } },
+        { "status": "processed", "at": "2026-12-12T10:01:00Z", "data": {} },
+        { "status": "assembled", "at": "2026-12-12T10:01:30Z", "data": {} },
+        { "status": "handed_to_courier", "at": "2026-12-12T10:02:00Z", "data": { "courierService": "Dala Courier" } }
+      ]
     }
   ]
 }
@@ -156,14 +161,15 @@ ID товаров DummyJSON лежат в диапазоне 1–194, свои �
 - `paymentMethod`: `card | qr | cash`
 - `paymentStatus`: `pending | paid | failed | expired`
 - `status`: `awaiting_payment | processing | completed | cancelled`
-- `shipment.status`: `created | assembling | in_transit | ready_for_pickup | delivered | cancelled`
+- `shipment.status` (ровно 8, по порядку): `accepted | processed | assembled | handed_to_courier | at_sorting_center | out_for_delivery | awaiting_customer | delivered`
+- `storeAddress` — снимок «город, адрес» магазина самовывоза на момент заказа (нужен статусу «Ожидает покупателя»).
 
 **Разбиение на отправления:** data-слой заказа (`OrderRepositoryImpl`) группирует позиции корзины по `dcId` товара. Отдельного бэкенда нет, поэтому это имитация сервера. Он же:
 - назначает `id` отправления порядковым номером (`"1"`, `"2"`): `id` заказа до `POST` неизвестен. На экране номер отправления — `<orderId>-<id>`, например `12-1`;
-- ставит отправлению `status: created` и одну запись `history`;
+- ставит отправлению `status: accepted` и одну запись `history` с `data.orderedAt`;
 - считает `total` по текущим ценам корзины;
 - ставит начальные статусы: карта и QR → `awaiting_payment` + `pending`, при получении → `processing` + `pending`.
-- Строки статусов переводятся в enum маппером; незнакомая строка от сервера не роняет приложение, а даёт значение по умолчанию.
+- Строки статусов переводятся в enum маппером; незнакомая строка от сервера не роняет приложение, а даёт значение по умолчанию (для отправления — `accepted`, так открываются и заказы со старыми статусами `created`, `in_transit`).
 
 #### Особенности mockapi (проверены вручную)
 
@@ -247,6 +253,49 @@ ID товаров DummyJSON лежат в диапазоне 1–194, свои �
   curl -X PUT https://6b1d774b7373e3cd83ed2804.mockapi.io/orders/<id> \
     -H 'Content-Type: application/json' -d '{"paymentStatus":"paid"}'
   ```
+
+### Заказы
+
+- **Вкладка «Заказы»:** `GET /orders?userId={id}&sortBy=createdAt&order=desc`, точное совпадение `userId` перепроверяется, 404 → «У вас пока нет заказов». Карточка: номер, дата, сумма, статус оплаты, «Вручено N из M отправлений». Заказ вручён, когда вручены **все** отправления. Pull-to-refresh.
+- **Экран заказа** `/orders/:orderId` (внутри вкладки): сводка, способ оплаты и получения, отправления «12-1» с РЦ, составом и **вертикальной лентой статусов** (`orders/presentation/widgets/shipment_timeline.dart`, свой виджет): пройденные — зелёный кружок с галочкой, текущий — кольцо основного цвета и жирное название, будущие — серый пустой кружок без даты. На текущем «Ожидает покупателя» крупно код получения. Pull-to-refresh.
+- **Неоплаченный заказ** (`awaiting_payment`): кнопка «Оплатить заказ» открывает существующую оплату тем же способом: `/checkout/card/:id?repay=1` или `/checkout/qr/:id?repay=1`. С `repay` корзина **не очищается** (в ней уже могут быть другие товары), после оплаты — снова экран заказа.
+- **Сами обновляются**, когда появилась сеть и когда заказы изменились в приложении (создан заказ, сменилась оплата): `OrdersChanges` → `WatchOrdersChanges`.
+
+#### Статусы отправления и `history[].data`
+
+| # | `status` | На экране | `data` |
+|---|---|---|---|
+| 1 | `accepted` | Принят: номер и дата заказа | `{ "orderedAt" }` — номер не хранится: `id` заказа назначает mockapi уже после `POST`, маппер берёт его из `id` |
+| 2 | `processed` | Обработан: подтверждён магазином | `{}` |
+| 3 | `assembled` | Собран на складе | `{}` |
+| 4 | `handed_to_courier` | Передан курьеру | `{ "courierService" }` |
+| 5 | `at_sorting_center` | Передан в сортировочный центр | `{ "centerName", "city" }` |
+| 6 | `out_for_delivery` | Едет к покупателю | `{ "expectedDate" }` |
+| 7 | `awaiting_customer` | Ожидает покупателя: код крупно | `{ "pickupCode", "pickupAddress" }` (самовывоз) или `{ "pickupCode", "windowFrom", "windowTo" }` (доставка) |
+| 8 | `delivered` | Вручён | `{ "deliveredAt" }` |
+
+В domain данные статуса — `sealed`-класс `ShipmentStatusDetails` с вариантом на каждый статус, поэтому экран обязан обработать все 8. Поля без значения или не того типа не роняют приложение: строки → `""`, даты → время записи.
+
+#### Имитация логистики
+
+Бэкенда нет, поэтому отправления двигает data-слой (`orders/data/logistics/logistics_simulator.dart`) при каждом обновлении списка или заказа (`fetchOrders` / `fetchOrder`):
+
+1. Двигаются только отправления **оплаченного** заказа (`paymentStatus: paid`) или заказа с оплатой **при получении** (иначе он не поехал бы никогда). Отменённые и завершённые не трогаются.
+2. Отправление переходит на **один** следующий статус, если с последней записи `history` прошло **≥ 20 секунд**. Отправления двигаются независимо.
+3. Новая запись `history` получает демо-данные (`demo_logistics.dart`): курьерская служба из вымышленного списка (`Evrika Express`, `Dala Courier`, `Steppe Logistics`); СЦ по РЦ отправления (`dc-almaty` → «СЦ Алматы-Север», Алматы и т. д.); ожидаемая дата — завтра; код получения из 6 цифр; адрес пункта — `storeAddress` заказа, при доставке — окно «через час, на 2 часа». Выбор детерминированный (свой хеш от номера заказа и отправления), поэтому у отправления всегда один и тот же код и курьер.
+4. Все отправления вручены → `status: completed`; при оплате при получении заодно `paymentStatus: paid`.
+5. Результат сохраняется через `PUT /orders/{id}` с `status`, `paymentStatus` и `shipments` целиком. PUT не удался — показываем заказ как был, следующее обновление повторит.
+
+Проверить: оплатить заказ и тянуть экран заказа вниз раз в 20 секунд — лента дойдёт до «Вручён» за 7 шагов (~2,5 минуты).
+
+#### Кэш заказов (offline-first)
+
+| Коробка hive | Ключ | Что лежит |
+|---|---|---|
+| `orders` | `list:{userId}` | список заказов пользователя |
+| `orders` | `item:{orderId}` | открытый заказ |
+
+Формат — `CacheCodec` (`savedAt` + JSON заказов как в mockapi). Экран сначала показывает кэш, потом сеть обновляет экран и кэш. Без сети — кэш + `OfflineBanner` «Нет сети. Обновлено …»; заказ, который ещё не открывали, без сети откроется, если он есть в закэшированном списке. Сеть появилась — данные обновятся сами. Логистика без сети не двигается.
 
 ### Заполнение `content`
 
