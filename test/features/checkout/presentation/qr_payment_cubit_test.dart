@@ -9,6 +9,7 @@ import 'package:evrika_shop/features/checkout/domain/usecases/restart_qr_payment
 import 'package:evrika_shop/features/checkout/domain/usecases/simulate_qr_bank_payment.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_cubit.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/qr_payment_state.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_payment_succeeded.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
 import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart';
@@ -20,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helpers/test_cart.dart';
+import '../../../helpers/test_notifications.dart';
 import '../../../ui_kit/test_app.dart';
 
 import 'package:mocktail/mocktail.dart';
@@ -55,6 +57,7 @@ void main() {
 
   late _Server server;
   late _MockPayments payments;
+  late MockNotificationRepository notifications;
 
   QrPaymentCubit build({
     Duration poll = const Duration(seconds: 3),
@@ -62,6 +65,7 @@ void main() {
     Duration autoPay = const Duration(seconds: 60),
   }) {
     server = _Server();
+    notifications = notificationsSink();
     final orders = _MockOrders();
     when(() => orders.getOrder('12')).thenAnswer((_) async {
       server.gets++;
@@ -94,6 +98,7 @@ void main() {
       SimulateQrBankPayment(payments),
       ExpireQrPayment(orders),
       RestartQrPayment(orders),
+      NotifyPaymentSucceeded(notifications),
     );
   }
 
@@ -120,6 +125,9 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
 
     expect(cubit.state.stage, QrPaymentStage.paid);
+    // Таймеры остановлены: дальше ни опросов, ни второго уведомления.
+    await tester.pump(const Duration(seconds: 30));
+    verify(() => notifications.create(any())).called(1);
     await cubit.close();
   });
 
@@ -143,6 +151,7 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     expect(cubit.state.stage, QrPaymentStage.expired);
     expect(server.status, PaymentStatus.expired);
+    verifyNever(() => notifications.create(any()));
 
     await cubit.retry();
     expect(server.status, PaymentStatus.pending);
@@ -173,6 +182,8 @@ void main() {
     await cubit.start('12');
 
     expect(cubit.state.stage, QrPaymentStage.paid);
+    // Оплатили раньше — уведомление уже было тогда.
+    verifyNever(() => notifications.create(any()));
     await cubit.close();
   });
 
@@ -191,6 +202,7 @@ void main() {
       SimulateQrBankPayment(payments),
       ExpireQrPayment(orders),
       RestartQrPayment(orders),
+      NotifyPaymentSucceeded(notifications),
     );
 
     await offline.start('12');

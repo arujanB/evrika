@@ -4,6 +4,7 @@ import 'package:evrika_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:evrika_shop/features/checkout/domain/repositories/payment_repository.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/pay_by_card.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/card_payment_cubit.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_payment_succeeded.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
 import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart';
 import 'package:evrika_shop/features/orders/presentation/widgets/shipment_timeline.dart';
@@ -13,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../helpers/test_auth.dart';
+import '../../../helpers/test_notifications.dart';
 import '../../../helpers/test_orders.dart';
 
 class _MockPayments extends Mock implements PaymentRepository {}
@@ -76,6 +78,7 @@ void main() {
       () => CardPaymentCubit(
         GetOrder(orders),
         PayByCard(payments),
+        NotifyPaymentSucceeded(notificationsSink()),
         const Clock(),
       ),
     );

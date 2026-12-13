@@ -6,11 +6,13 @@ import 'package:evrika_shop/features/checkout/domain/repositories/checkout_repos
 import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_order_created.dart';
 import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'test_catalog.dart';
+import 'test_notifications.dart';
 
 class MockCheckoutRepository extends Mock implements CheckoutRepository {}
 
@@ -63,6 +65,7 @@ void registerTestCheckout() {
     () => CheckoutCubit(
       GetCheckoutOptions(checkout),
       PlaceOrder(orders),
+      NotifyOrderCreated(notificationsSink()),
       testWatchNetworkStatus(),
     ),
   );

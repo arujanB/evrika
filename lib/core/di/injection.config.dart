@@ -141,6 +141,10 @@ import 'package:evrika_shop/features/notifications/domain/usecases/fetch_notific
     as _i146;
 import 'package:evrika_shop/features/notifications/domain/usecases/mark_notification_read.dart'
     as _i944;
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_order_created.dart'
+    as _i783;
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_payment_succeeded.dart'
+    as _i326;
 import 'package:evrika_shop/features/notifications/domain/usecases/watch_notifications_changes.dart'
     as _i232;
 import 'package:evrika_shop/features/notifications/presentation/cubit/notifications_cubit.dart'
@@ -481,6 +485,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i944.MarkNotificationRead>(
       () => _i944.MarkNotificationRead(gh<_i780.NotificationRepository>()),
     );
+    gh.factory<_i783.NotifyOrderCreated>(
+      () => _i783.NotifyOrderCreated(gh<_i780.NotificationRepository>()),
+    );
+    gh.factory<_i326.NotifyPaymentSucceeded>(
+      () => _i326.NotifyPaymentSucceeded(gh<_i780.NotificationRepository>()),
+    );
     gh.factory<_i232.WatchNotificationsChanges>(
       () => _i232.WatchNotificationsChanges(gh<_i780.NotificationRepository>()),
     );
@@ -600,6 +610,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i132.SimulateQrBankPayment>(
       () => _i132.SimulateQrBankPayment(gh<_i894.PaymentRepository>()),
     );
+    gh.factory<_i273.CheckoutCubit>(
+      () => _i273.CheckoutCubit(
+        gh<_i1047.GetCheckoutOptions>(),
+        gh<_i171.PlaceOrder>(),
+        gh<_i783.NotifyOrderCreated>(),
+        gh<_i821.WatchNetworkStatus>(),
+      ),
+    );
     gh.factory<_i137.OrderDetailsCubit>(
       () => _i137.OrderDetailsCubit(
         gh<_i541.GetCachedOrder>(),
@@ -608,35 +626,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i804.WatchOrdersChanges>(),
       ),
     );
-    gh.factory<_i574.QrPaymentCubit>(
-      () => _i574.QrPaymentCubit(
-        gh<_i784.GetOrder>(),
-        gh<_i24.GetCheckoutConfig>(),
-        gh<_i132.SimulateQrBankPayment>(),
-        gh<_i12.ExpireQrPayment>(),
-        gh<_i154.RestartQrPayment>(),
-      ),
-    );
-    gh.factory<_i940.CardPaymentCubit>(
-      () => _i940.CardPaymentCubit(
-        gh<_i784.GetOrder>(),
-        gh<_i976.PayByCard>(),
-        gh<_i512.Clock>(),
-      ),
-    );
     gh.singleton<_i582.AuthCubit>(
       () => _i582.AuthCubit(
         gh<_i389.GetCachedUser>(),
         gh<_i85.RefreshCurrentUser>(),
         gh<_i925.Logout>(),
         gh<_i62.WatchSessionExpired>(),
-      ),
-    );
-    gh.factory<_i273.CheckoutCubit>(
-      () => _i273.CheckoutCubit(
-        gh<_i1047.GetCheckoutOptions>(),
-        gh<_i171.PlaceOrder>(),
-        gh<_i821.WatchNetworkStatus>(),
       ),
     );
     gh.factory<_i160.OrdersCubit>(
@@ -651,7 +646,25 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i59.RegisterCubit>(
       () => _i59.RegisterCubit(gh<_i814.Register>()),
     );
+    gh.factory<_i574.QrPaymentCubit>(
+      () => _i574.QrPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i24.GetCheckoutConfig>(),
+        gh<_i132.SimulateQrBankPayment>(),
+        gh<_i12.ExpireQrPayment>(),
+        gh<_i154.RestartQrPayment>(),
+        gh<_i326.NotifyPaymentSucceeded>(),
+      ),
+    );
     gh.singleton<_i267.AppRouter>(() => _i267.AppRouter(gh<_i582.AuthCubit>()));
+    gh.factory<_i940.CardPaymentCubit>(
+      () => _i940.CardPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i976.PayByCard>(),
+        gh<_i326.NotifyPaymentSucceeded>(),
+        gh<_i512.Clock>(),
+      ),
+    );
     return this;
   }
 }

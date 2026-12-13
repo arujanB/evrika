@@ -7,7 +7,11 @@ import 'package:evrika_shop/features/notifications/domain/repositories/notificat
 import 'package:evrika_shop/features/notifications/domain/usecases/create_notification.dart';
 import 'package:evrika_shop/features/notifications/domain/usecases/fetch_notifications.dart';
 import 'package:evrika_shop/features/notifications/domain/usecases/mark_notification_read.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_order_created.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_payment_succeeded.dart';
 import 'package:evrika_shop/features/notifications/domain/usecases/watch_notifications_changes.dart';
+import 'package:evrika_shop/features/orders/domain/entities/order.dart';
+import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -82,5 +86,51 @@ void main() {
     when(repository.watchChanges).thenAnswer((_) => stream);
 
     expect(WatchNotificationsChanges(repository)(), same(stream));
+  });
+
+  group('уведомления о заказе: владельцу заказа, с его номером', () {
+    final order = Order(
+      id: '12',
+      userId: 7,
+      createdAt: DateTime(2026, 12, 12),
+      status: OrderStatus.awaitingPayment,
+      paymentMethod: PaymentMethod.card,
+      paymentStatus: PaymentStatus.pending,
+      deliveryType: DeliveryType.pickup,
+      total: 100,
+    );
+
+    setUp(() {
+      when(() => repository.create(any()))
+          .thenAnswer((_) async => Success(_unread));
+    });
+
+    test('NotifyOrderCreated → order_created', () async {
+      await NotifyOrderCreated(repository)(order);
+
+      verify(
+        () => repository.create(
+          const NotificationDraft(
+            userId: 7,
+            kind: NotificationKind.orderCreated,
+            orderId: '12',
+          ),
+        ),
+      ).called(1);
+    });
+
+    test('NotifyPaymentSucceeded → payment_succeeded', () async {
+      await NotifyPaymentSucceeded(repository)(order);
+
+      verify(
+        () => repository.create(
+          const NotificationDraft(
+            userId: 7,
+            kind: NotificationKind.paymentSucceeded,
+            orderId: '12',
+          ),
+        ),
+      ).called(1);
+    });
   });
 }

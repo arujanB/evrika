@@ -7,6 +7,9 @@ import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_optio
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart';
 import 'package:evrika_shop/features/checkout/domain/validation/order_draft_validator.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/notification_draft.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/notification_kind.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_order_created.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_draft.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
@@ -15,6 +18,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../helpers/test_catalog.dart';
 import '../../../helpers/test_checkout.dart';
+import '../../../helpers/test_notifications.dart';
 
 const _item = CartItem(
   productId: 1,
@@ -39,6 +43,7 @@ final _order = Order(
 
 void main() {
   late MockOrderRepository orders;
+  late MockNotificationRepository notifications;
 
   setUpAll(() {
     registerFallbackValue(
@@ -53,6 +58,7 @@ void main() {
 
   setUp(() {
     orders = MockOrderRepository();
+    notifications = notificationsSink();
     when(() => orders.createOrder(any()))
         .thenAnswer((_) async => Success(_order));
   });
@@ -67,6 +73,7 @@ void main() {
         mockCheckoutRepository(online: online, cashOnDelivery: cash),
       ),
       PlaceOrder(orders),
+      NotifyOrderCreated(notifications),
       testWatchNetworkStatus(network),
     );
     addTearDown(cubit.close);
@@ -100,6 +107,7 @@ void main() {
     final cubit = CheckoutCubit(
       GetCheckoutOptions(repository),
       PlaceOrder(orders),
+      NotifyOrderCreated(notifications),
       testWatchNetworkStatus(network.stream),
     );
     addTearDown(cubit.close);
@@ -165,6 +173,39 @@ void main() {
     expect(draft.userId, 1);
   });
 
+  test('успех → одно уведомление order_created владельцу заказа', () async {
+    final cubit = build();
+    await cubit.load();
+    cubit.selectStore(1);
+
+    await place(cubit);
+    await pumpEventQueue();
+
+    verify(
+      () => notifications.create(
+        const NotificationDraft(
+          userId: 1,
+          kind: NotificationKind.orderCreated,
+          orderId: '12',
+        ),
+      ),
+    ).called(1);
+  });
+
+  test('уведомление не создалось → заказ всё равно оформлен', () async {
+    when(() => notifications.create(any()))
+        .thenAnswer((_) async => const Err(NetworkFailure()));
+    final cubit = build();
+    await cubit.load();
+    cubit.selectStore(1);
+
+    await place(cubit);
+    await pumpEventQueue();
+
+    expect(cubit.state.placedOrder, _order);
+    expect(cubit.state.submitFailure, isNull);
+  });
+
   test('двойное нажатие → один заказ', () async {
     final completer = Completer<Result<Order>>();
     when(() => orders.createOrder(any())).thenAnswer((_) => completer.future);
@@ -194,6 +235,7 @@ void main() {
     expect(cubit.state.submitFailure, isA<NetworkFailure>());
     expect(cubit.state.isSubmitting, isFalse);
     expect(cubit.state.placedOrder, isNull);
+    verifyNever(() => notifications.create(any()));
   });
 
   test('наличные выключены в конфиге → нельзя оформить', () async {

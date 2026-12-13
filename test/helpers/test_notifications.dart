@@ -2,6 +2,7 @@ import 'package:evrika_shop/core/error/failure.dart';
 import 'package:evrika_shop/core/error/result.dart';
 import 'package:evrika_shop/core/network/watch_network_status.dart';
 import 'package:evrika_shop/features/notifications/domain/entities/app_notification.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/notification_draft.dart';
 import 'package:evrika_shop/features/notifications/domain/entities/notification_kind.dart';
 import 'package:evrika_shop/features/notifications/domain/repositories/notification_repository.dart';
 import 'package:evrika_shop/features/notifications/domain/usecases/fetch_notifications.dart';
@@ -64,3 +65,15 @@ AppNotification testNotification({
   link: link,
   orderId: orderId,
 );
+
+/// Репозиторий уведомлений, который просто принимает POST — для cubit-ов,
+/// создающих уведомления. Проверить вызов: `verify(() => sink.create(...))`.
+MockNotificationRepository notificationsSink() {
+  registerFallbackValue(
+    const NotificationDraft(userId: 0, kind: NotificationKind.promo),
+  );
+  final repository = MockNotificationRepository();
+  when(() => repository.create(any()))
+      .thenAnswer((_) async => Success(testNotification()));
+  return repository;
+}

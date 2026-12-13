@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart' hide Order;
 
 import '../../../../core/error/result.dart';
+import '../../../notifications/domain/usecases/notify_payment_succeeded.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../../../orders/domain/entities/order_enums.dart';
 import '../../../orders/domain/usecases/get_order.dart';
@@ -28,6 +29,7 @@ class QrPaymentCubit extends Cubit<QrPaymentState> {
     this._simulateBank,
     this._expire,
     this._restart,
+    this._notifyPaid,
   ) : super(const QrPaymentState());
 
   final GetOrder _getOrder;
@@ -35,6 +37,7 @@ class QrPaymentCubit extends Cubit<QrPaymentState> {
   final SimulateQrBankPayment _simulateBank;
   final ExpireQrPayment _expire;
   final RestartQrPayment _restart;
+  final NotifyPaymentSucceeded _notifyPaid;
 
   Timer? _countdown;
   Timer? _poll;
@@ -145,6 +148,10 @@ class QrPaymentCubit extends Cubit<QrPaymentState> {
   void _onPaid() {
     if (isClosed || state.stage == QrPaymentStage.paid) return;
     _cancelTimers();
+    // Один раз: повторный вызов отсекает проверка stage выше. Заказ,
+    // оплаченный до открытия экрана, сюда не попадает (см. start).
+    final Order? order = state.order;
+    if (order != null) unawaited(_notifyPaid(order));
     emit(state.copyWith(stage: QrPaymentStage.paid));
   }
 

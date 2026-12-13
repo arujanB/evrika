@@ -4,6 +4,7 @@ import 'package:evrika_shop/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_order_created.dart';
 import 'package:evrika_shop/features/checkout/presentation/pages/checkout_page.dart';
 import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +15,7 @@ import '../../../helpers/test_auth.dart';
 import '../../../helpers/test_cart.dart';
 import '../../../helpers/test_catalog.dart';
 import '../../../helpers/test_checkout.dart';
+import '../../../helpers/test_notifications.dart';
 import '../../../ui_kit/test_app.dart';
 
 const _item = CartItem(
@@ -40,6 +42,7 @@ Future<void> _pump(
       mockCheckoutRepository(online: online, cashOnDelivery: cash),
     ),
     PlaceOrder(MockOrderRepository()),
+    NotifyOrderCreated(notificationsSink()),
     testWatchNetworkStatus(),
   );
   addTearDown(auth.close);

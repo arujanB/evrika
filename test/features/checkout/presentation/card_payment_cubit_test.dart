@@ -7,12 +7,17 @@ import 'package:evrika_shop/features/checkout/domain/repositories/payment_reposi
 import 'package:evrika_shop/features/checkout/domain/usecases/pay_by_card.dart';
 import 'package:evrika_shop/features/checkout/domain/validation/card_validator.dart';
 import 'package:evrika_shop/features/checkout/presentation/cubit/card_payment_cubit.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/notification_draft.dart';
+import 'package:evrika_shop/features/notifications/domain/entities/notification_kind.dart';
+import 'package:evrika_shop/features/notifications/domain/usecases/notify_payment_succeeded.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order_enums.dart';
 import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart';
 import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../../helpers/test_notifications.dart';
 
 class _MockOrders extends Mock implements OrderRepository {}
 
@@ -35,6 +40,7 @@ final _order = Order(
 void main() {
   late _MockOrders orders;
   late _MockPayments payments;
+  late MockNotificationRepository notifications;
   late CardPaymentCubit cubit;
 
   setUp(() async {
@@ -45,7 +51,13 @@ void main() {
     when(() => orders.getOrder('12')).thenAnswer((_) async => Success(_order));
     when(() => payments.payByCard(any(), any()))
         .thenAnswer((_) async => const Success(PaymentStatus.paid));
-    cubit = CardPaymentCubit(GetOrder(orders), PayByCard(payments), clock);
+    notifications = notificationsSink();
+    cubit = CardPaymentCubit(
+      GetOrder(orders),
+      PayByCard(payments),
+      NotifyPaymentSucceeded(notifications),
+      clock,
+    );
     addTearDown(cubit.close);
     await cubit.load('12');
   });
@@ -135,5 +147,45 @@ void main() {
     expect(cubit.state.payFailure, isA<NetworkFailure>());
     expect(cubit.state.paid, isFalse);
     expect(cubit.state.isPaying, isFalse);
+  });
+
+  group('уведомление payment_succeeded', () {
+    test('оплачено → ровно одно, даже после повторного нажатия', () async {
+      await pay();
+      await pay();
+      await pumpEventQueue();
+
+      verify(
+        () => notifications.create(
+          const NotificationDraft(
+            userId: 1,
+            kind: NotificationKind.paymentSucceeded,
+            orderId: '12',
+          ),
+        ),
+      ).called(1);
+    });
+
+    test('отказ банка → нет', () async {
+      when(() => payments.payByCard(any(), any()))
+          .thenAnswer((_) async => const Success(PaymentStatus.failed));
+
+      await pay(number: '4000 0000 0000 0002');
+      await pumpEventQueue();
+
+      verifyNever(() => notifications.create(any()));
+    });
+
+    test('открыли экран уже оплаченного заказа → нет', () async {
+      when(() => orders.getOrder('12')).thenAnswer(
+        (_) async =>
+            Success(_order.copyWith(paymentStatus: PaymentStatus.paid)),
+      );
+
+      await cubit.load('12');
+      await pumpEventQueue();
+
+      verifyNever(() => notifications.create(any()));
+    });
   });
 }

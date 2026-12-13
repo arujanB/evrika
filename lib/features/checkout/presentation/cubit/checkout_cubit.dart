@@ -6,6 +6,7 @@ import 'package:injectable/injectable.dart' hide Order;
 import '../../../../core/error/result.dart';
 import '../../../../core/network/watch_network_status.dart';
 import '../../../cart/domain/entities/cart_item.dart';
+import '../../../notifications/domain/usecases/notify_order_created.dart';
 import '../../../orders/domain/entities/order_draft.dart';
 import '../../../orders/domain/entities/order_enums.dart';
 import '../../domain/entities/store.dart';
@@ -20,6 +21,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   CheckoutCubit(
     this._getOptions,
     this._placeOrder,
+    this._notifyOrderCreated,
     WatchNetworkStatus watchNetwork,
   ) : super(const CheckoutState()) {
     // Сеть появилась, а данных нет — загружаем сами, без «Повторить».
@@ -30,6 +32,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
   final GetCheckoutOptions _getOptions;
   final PlaceOrder _placeOrder;
+  final NotifyOrderCreated _notifyOrderCreated;
   late final StreamSubscription<bool> _networkSubscription;
 
   Future<void> load() async {
@@ -108,6 +111,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     if (isClosed) return;
     switch (result) {
       case Success(:final value):
+        // Не ждём: уведомление не должно задерживать переход к оплате.
+        unawaited(_notifyOrderCreated(value));
         emit(state.copyWith(isSubmitting: false, placedOrder: value));
       case Err(:final failure):
         emit(state.copyWith(isSubmitting: false, submitFailure: failure));

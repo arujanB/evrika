@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/utils/clock.dart';
+import '../../../notifications/domain/usecases/notify_payment_succeeded.dart';
 import '../../../orders/domain/entities/order_enums.dart';
 import '../../../orders/domain/usecases/get_order.dart';
 import '../../domain/usecases/pay_by_card.dart';
@@ -12,11 +15,16 @@ import 'card_payment_state.dart';
 /// Оплата заказа картой.
 @injectable
 class CardPaymentCubit extends Cubit<CardPaymentState> {
-  CardPaymentCubit(this._getOrder, this._payByCard, this._clock)
-    : super(const CardPaymentState());
+  CardPaymentCubit(
+    this._getOrder,
+    this._payByCard,
+    this._notifyPaid,
+    this._clock,
+  ) : super(const CardPaymentState());
 
   final GetOrder _getOrder;
   final PayByCard _payByCard;
+  final NotifyPaymentSucceeded _notifyPaid;
   final Clock _clock;
 
   Future<void> load(String orderId) async {
@@ -66,6 +74,9 @@ class CardPaymentCubit extends Cubit<CardPaymentState> {
     if (isClosed) return;
     switch (result) {
       case Success(value: PaymentStatus.paid):
+        // Только здесь, а не в load: вернулись на экран уже оплаченного
+        // заказа — второго уведомления не будет.
+        unawaited(_notifyPaid(order));
         emit(state.copyWith(isPaying: false, paid: true));
       case Success():
         emit(state.copyWith(isPaying: false, declined: true));
