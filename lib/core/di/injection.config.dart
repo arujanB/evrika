@@ -129,6 +129,20 @@ import 'package:evrika_shop/features/home/domain/usecases/get_cached_popular_pro
     as _i465;
 import 'package:evrika_shop/features/home/presentation/cubit/home_cubit.dart'
     as _i531;
+import 'package:evrika_shop/features/notifications/data/notifications_changes.dart'
+    as _i226;
+import 'package:evrika_shop/features/notifications/data/repositories/notification_repository_impl.dart'
+    as _i734;
+import 'package:evrika_shop/features/notifications/domain/repositories/notification_repository.dart'
+    as _i780;
+import 'package:evrika_shop/features/notifications/domain/usecases/create_notification.dart'
+    as _i482;
+import 'package:evrika_shop/features/notifications/domain/usecases/fetch_notifications.dart'
+    as _i146;
+import 'package:evrika_shop/features/notifications/domain/usecases/mark_notification_read.dart'
+    as _i944;
+import 'package:evrika_shop/features/notifications/domain/usecases/watch_notifications_changes.dart'
+    as _i232;
 import 'package:evrika_shop/features/orders/data/datasources/orders_local_data_source.dart'
     as _i193;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
@@ -211,6 +225,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.secureStorage,
     );
     gh.lazySingleton<_i512.Clock>(() => const _i512.Clock());
+    gh.lazySingleton<_i226.NotificationsChanges>(
+      () => _i226.NotificationsChanges(),
+      dispose: (i) => i.dispose(),
+    );
     gh.lazySingleton<_i935.LogisticsSimulator>(
       () => const _i935.LogisticsSimulator(),
     );
@@ -323,6 +341,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1057.CategoryRepositoryImpl(
         gh<_i81.ContentRemoteDataSource>(),
         gh<_i876.CatalogLocalDataSource>(),
+        gh<_i512.Clock>(),
+      ),
+    );
+    gh.lazySingleton<_i780.NotificationRepository>(
+      () => _i734.NotificationRepositoryImpl(
+        gh<_i81.ContentRemoteDataSource>(),
+        gh<_i226.NotificationsChanges>(),
         gh<_i512.Clock>(),
       ),
     );
@@ -444,6 +469,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i341.GetCachedProducts>(
       () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
+    );
+    gh.factory<_i482.CreateNotification>(
+      () => _i482.CreateNotification(gh<_i780.NotificationRepository>()),
+    );
+    gh.factory<_i146.FetchNotifications>(
+      () => _i146.FetchNotifications(gh<_i780.NotificationRepository>()),
+    );
+    gh.factory<_i944.MarkNotificationRead>(
+      () => _i944.MarkNotificationRead(gh<_i780.NotificationRepository>()),
+    );
+    gh.factory<_i232.WatchNotificationsChanges>(
+      () => _i232.WatchNotificationsChanges(gh<_i780.NotificationRepository>()),
     );
     gh.lazySingleton<_i894.PaymentRepository>(
       () => _i753.PaymentRepositoryImpl(
