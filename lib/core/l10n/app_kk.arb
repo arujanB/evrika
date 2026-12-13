@@ -46,5 +46,9 @@
   "profileSignIn": "Кіру немесе тіркелу",
   "profileGuestHint": "Тапсырыс беру және оны бақылау үшін",
   "profileLogout": "Шығу",
-  "profileLogoutConfirm": "Аккаунттан шығасыз ба?"
+  "profileLogoutConfirm": "Аккаунттан шығасыз ба?",
+  "priceTenge": "{price} ₸",
+  "discountBadge": "−{percent}%",
+  "offlineBanner": "Желі жоқ. Сақталған деректер көрсетілген",
+  "offlineBannerUpdated": "Желі жоқ. Жаңартылды: {time}"
 }

@@ -379,6 +379,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Выйти из аккаунта?'**
   String get profileLogoutConfirm;
+
+  /// Цена в тенге, с разделителями разрядов по локали
+  ///
+  /// In ru, this message translates to:
+  /// **'{price} ₸'**
+  String priceTenge(int price);
+
+  /// Бейдж скидки на фото товара
+  ///
+  /// In ru, this message translates to:
+  /// **'−{percent}%'**
+  String discountBadge(int percent);
+
+  /// Баннер офлайна, когда время обновления неизвестно
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет сети. Показаны сохранённые данные'**
+  String get offlineBanner;
+
+  /// Баннер офлайна со временем последнего обновления данных
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет сети. Обновлено {time}'**
+  String offlineBannerUpdated(DateTime time);
 }
 
 class _AppLocalizationsDelegate

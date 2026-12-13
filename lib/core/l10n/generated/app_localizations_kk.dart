@@ -157,4 +157,32 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get profileLogoutConfirm => 'Аккаунттан шығасыз ба?';
+
+  @override
+  String priceTenge(int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$priceString ₸';
+  }
+
+  @override
+  String discountBadge(int percent) {
+    return '−$percent%';
+  }
+
+  @override
+  String get offlineBanner => 'Желі жоқ. Сақталған деректер көрсетілген';
+
+  @override
+  String offlineBannerUpdated(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Желі жоқ. Жаңартылды: $timeString';
+  }
 }

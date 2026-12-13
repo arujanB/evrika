@@ -20,6 +20,7 @@ import 'package:evrika_shop/core/network/interceptors/auth_interceptor.dart'
 import 'package:evrika_shop/core/network/internet_probe.dart' as _i56;
 import 'package:evrika_shop/core/network/network_info.dart' as _i763;
 import 'package:evrika_shop/core/network/network_module.dart' as _i649;
+import 'package:evrika_shop/core/network/watch_network_status.dart' as _i821;
 import 'package:evrika_shop/core/router/app_router.dart' as _i267;
 import 'package:evrika_shop/core/storage/storage_module.dart' as _i94;
 import 'package:evrika_shop/core/storage/token_storage.dart' as _i165;
@@ -170,6 +171,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'dummyJsonRefresh'),
         gh<_i706.AuthSessionEvents>(),
       ),
+    );
+    gh.factory<_i821.WatchNetworkStatus>(
+      () => _i821.WatchNetworkStatus(gh<_i763.NetworkInfo>()),
     );
     gh.lazySingleton<_i876.CatalogLocalDataSource>(
       () => _i876.CatalogLocalDataSource(

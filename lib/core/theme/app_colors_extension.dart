@@ -12,6 +12,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.success,
     required this.warning,
     required this.discount,
+    required this.onDiscount,
     required this.rating,
     required this.offlineBanner,
     required this.onOfflineBanner,
@@ -20,6 +21,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color success;
   final Color warning;
   final Color discount;
+
+  /// Текст на фоне [discount] (бейдж «−20%»).
+  final Color onDiscount;
   final Color rating;
   final Color offlineBanner;
   final Color onOfflineBanner;
@@ -28,6 +32,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     success: AppPalette.successLight,
     warning: AppPalette.warningLight,
     discount: AppPalette.discountLight,
+    onDiscount: AppPalette.onDiscountLight,
     rating: AppPalette.ratingLight,
     offlineBanner: AppPalette.offlineBannerLight,
     onOfflineBanner: AppPalette.onOfflineBannerLight,
@@ -37,6 +42,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     success: AppPalette.successDark,
     warning: AppPalette.warningDark,
     discount: AppPalette.discountDark,
+    onDiscount: AppPalette.onDiscountDark,
     rating: AppPalette.ratingDark,
     offlineBanner: AppPalette.offlineBannerDark,
     onOfflineBanner: AppPalette.onOfflineBannerDark,
@@ -47,6 +53,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? success,
     Color? warning,
     Color? discount,
+    Color? onDiscount,
     Color? rating,
     Color? offlineBanner,
     Color? onOfflineBanner,
@@ -55,6 +62,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       success: success ?? this.success,
       warning: warning ?? this.warning,
       discount: discount ?? this.discount,
+      onDiscount: onDiscount ?? this.onDiscount,
       rating: rating ?? this.rating,
       offlineBanner: offlineBanner ?? this.offlineBanner,
       onOfflineBanner: onOfflineBanner ?? this.onOfflineBanner,
@@ -69,6 +77,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       success: Color.lerp(success, other.success, t) ?? success,
       warning: Color.lerp(warning, other.warning, t) ?? warning,
       discount: Color.lerp(discount, other.discount, t) ?? discount,
+      onDiscount: Color.lerp(onDiscount, other.onDiscount, t) ?? onDiscount,
       rating: Color.lerp(rating, other.rating, t) ?? rating,
       offlineBanner:
           Color.lerp(offlineBanner, other.offlineBanner, t) ?? offlineBanner,

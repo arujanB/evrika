@@ -200,5 +200,39 @@
   "profileLogoutConfirm": "Выйти из аккаунта?",
   "@profileLogoutConfirm": {
     "description": "Заголовок диалога подтверждения выхода"
+  },
+  "priceTenge": "{price} ₸",
+  "@priceTenge": {
+    "description": "Цена в тенге, с разделителями разрядов по локали",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discountBadge": "−{percent}%",
+  "@discountBadge": {
+    "description": "Бейдж скидки на фото товара",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBanner": "Нет сети. Показаны сохранённые данные",
+  "@offlineBanner": {
+    "description": "Баннер офлайна, когда время обновления неизвестно"
+  },
+  "offlineBannerUpdated": "Нет сети. Обновлено {time}",
+  "@offlineBannerUpdated": {
+    "description": "Баннер офлайна со временем последнего обновления данных",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "d MMM, HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
   }
 }

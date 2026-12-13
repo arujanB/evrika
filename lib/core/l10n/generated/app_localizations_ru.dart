@@ -156,4 +156,32 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileLogoutConfirm => 'Выйти из аккаунта?';
+
+  @override
+  String priceTenge(int price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$priceString ₸';
+  }
+
+  @override
+  String discountBadge(int percent) {
+    return '−$percent%';
+  }
+
+  @override
+  String get offlineBanner => 'Нет сети. Показаны сохранённые данные';
+
+  @override
+  String offlineBannerUpdated(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'd MMM, HH:mm',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Нет сети. Обновлено $timeString';
+  }
 }
