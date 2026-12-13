@@ -117,5 +117,21 @@
   "checkoutSubmitError": "Тапсырысты рәсімдеу мүмкін болмады. Қайталап көріңіз",
   "orderSuccessTitle": "Тапсырыс рәсімделді",
   "orderSuccessNumber": "Тапсырыс нөмірі: {id}",
-  "orderSuccessToOrders": "Тапсырыстарға"
+  "orderSuccessToOrders": "Тапсырыстарға",
+  "cardTitle": "Картамен төлеу",
+  "cardNumber": "Карта нөмірі",
+  "cardExpiry": "Жарамдылық мерзімі",
+  "cardExpiryHint": "АА/ЖЖ",
+  "cardCvv": "CVV",
+  "cardPayAmount": "{amount} төлеу",
+  "cardTestHint": "Демо: Лун алгоритмі бойынша дұрыс кез келген карта тапсырысты төлейді. {number} картасы — банктің бас тартуы",
+  "cardErrorRequired": "Өрісті толтырыңыз",
+  "cardErrorNumber": "Карта нөмірі қате",
+  "cardErrorExpiryFormat": "Мерзімді АА/ЖЖ форматында енгізіңіз",
+  "cardErrorExpired": "Картаның мерзімі өтіп кеткен",
+  "cardErrorCvv": "CVV — картаның артындағы 3 цифр",
+  "paymentDeclined": "Банк төлемнен бас тартты. Басқа картаны қолданып көріңіз",
+  "paymentOffline": "Желі жоқ. Төлем өтпеді, қайталап көріңіз",
+  "paymentError": "Төлемді өткізу мүмкін болмады. Қайталап көріңіз",
+  "cardNumberHint": "0000 0000 0000 0000"
 }

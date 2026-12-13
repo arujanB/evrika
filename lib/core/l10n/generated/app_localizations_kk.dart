@@ -409,4 +409,57 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get orderSuccessToOrders => 'Тапсырыстарға';
+
+  @override
+  String get cardTitle => 'Картамен төлеу';
+
+  @override
+  String get cardNumber => 'Карта нөмірі';
+
+  @override
+  String get cardExpiry => 'Жарамдылық мерзімі';
+
+  @override
+  String get cardExpiryHint => 'АА/ЖЖ';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String cardPayAmount(String amount) {
+    return '$amount төлеу';
+  }
+
+  @override
+  String cardTestHint(String number) {
+    return 'Демо: Лун алгоритмі бойынша дұрыс кез келген карта тапсырысты төлейді. $number картасы — банктің бас тартуы';
+  }
+
+  @override
+  String get cardErrorRequired => 'Өрісті толтырыңыз';
+
+  @override
+  String get cardErrorNumber => 'Карта нөмірі қате';
+
+  @override
+  String get cardErrorExpiryFormat => 'Мерзімді АА/ЖЖ форматында енгізіңіз';
+
+  @override
+  String get cardErrorExpired => 'Картаның мерзімі өтіп кеткен';
+
+  @override
+  String get cardErrorCvv => 'CVV — картаның артындағы 3 цифр';
+
+  @override
+  String get paymentDeclined =>
+      'Банк төлемнен бас тартты. Басқа картаны қолданып көріңіз';
+
+  @override
+  String get paymentOffline => 'Желі жоқ. Төлем өтпеді, қайталап көріңіз';
+
+  @override
+  String get paymentError => 'Төлемді өткізу мүмкін болмады. Қайталап көріңіз';
+
+  @override
+  String get cardNumberHint => '0000 0000 0000 0000';
 }

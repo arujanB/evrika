@@ -16,7 +16,6 @@ import '../../domain/repositories/order_repository.dart';
 import '../datasources/orders_remote_data_source.dart';
 import '../mappers/order_mapper.dart';
 import '../models/order_dto.dart';
-import '../models/order_update_dto.dart';
 
 /// Заказы в mockapi. Своего бэкенда нет, поэтому то, что делал бы сервер
 /// (начальные статусы, разбиение на отправления, сумма), делаем здесь.
@@ -37,19 +36,7 @@ class OrderRepositoryImpl implements OrderRepository {
 
   @override
   Future<Result<Order>> updatePaymentStatus(String id, PaymentStatus status) =>
-      _call(
-        () => _remote.updateOrder(
-          id,
-          OrderUpdateDto(
-            paymentStatus: OrderCodes.paymentStatus[status],
-            // Оплачен — в обработку; иначе заказ всё ещё ждёт оплаты.
-            status:
-                OrderCodes.orderStatus[status == PaymentStatus.paid
-                    ? OrderStatus.processing
-                    : OrderStatus.awaitingPayment],
-          ),
-        ),
-      );
+      _call(() => _remote.updateOrder(id, paymentStatusUpdate(status)));
 
   /// Тело `POST /orders`. Открыто для тестов.
   ///

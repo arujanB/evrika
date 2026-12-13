@@ -15,7 +15,9 @@ import '../../features/catalog/presentation/cubit/categories_cubit.dart';
 import '../../features/catalog/presentation/cubit/category_products_cubit.dart';
 import '../../features/catalog/presentation/pages/catalog_page.dart';
 import '../../features/catalog/presentation/pages/category_products_page.dart';
+import '../../features/checkout/presentation/cubit/card_payment_cubit.dart';
 import '../../features/checkout/presentation/cubit/checkout_cubit.dart';
+import '../../features/checkout/presentation/pages/card_payment_page.dart';
 import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/checkout/presentation/pages/order_success_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
@@ -90,11 +92,17 @@ class AppRouter {
           child: const CheckoutPage(),
         ),
       ),
-      // Экраны оплаты — заглушки до следующих коммитов.
       GoRoute(
         path: AppRoutes.checkoutCardPath,
-        builder: (context, state) => const _PaymentStub(),
+        builder: (context, state) {
+          final String id = _orderId(state);
+          return BlocProvider(
+            create: (_) => getIt<CardPaymentCubit>()..load(id),
+            child: CardPaymentPage(orderId: id),
+          );
+        },
       ),
+      // Экран QR — заглушка до следующего коммита.
       GoRoute(
         path: AppRoutes.checkoutQrPath,
         builder: (context, state) => const _PaymentStub(),

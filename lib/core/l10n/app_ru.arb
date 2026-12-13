@@ -549,5 +549,79 @@
   "orderSuccessToOrders": "К заказам",
   "@orderSuccessToOrders": {
     "description": "Кнопка на экране «Заказ оформлен»"
+  },
+  "cardTitle": "Оплата картой",
+  "@cardTitle": {
+    "description": "Заголовок экрана оплаты картой"
+  },
+  "cardNumber": "Номер карты",
+  "@cardNumber": {
+    "description": "Поле номера карты"
+  },
+  "cardExpiry": "Срок действия",
+  "@cardExpiry": {
+    "description": "Поле срока действия карты"
+  },
+  "cardExpiryHint": "ММ/ГГ",
+  "@cardExpiryHint": {
+    "description": "Подсказка формата срока действия: месяц/год"
+  },
+  "cardCvv": "CVV",
+  "@cardCvv": {
+    "description": "Поле кода на обороте карты"
+  },
+  "cardPayAmount": "Оплатить {amount}",
+  "@cardPayAmount": {
+    "description": "Кнопка оплаты с суммой («Оплатить 699 980 ₸»)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardTestHint": "Демо: любая карта, верная по алгоритму Луна, оплачивает заказ. Карта {number} — отказ банка",
+  "@cardTestHint": {
+    "description": "Подсказка о тестовых картах на экране оплаты",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cardErrorRequired": "Заполните поле",
+  "@cardErrorRequired": {
+    "description": "Ошибка: пустое поле карты"
+  },
+  "cardErrorNumber": "Неверный номер карты",
+  "@cardErrorNumber": {
+    "description": "Ошибка: не 16 цифр или не проходит проверку Луна"
+  },
+  "cardErrorExpiryFormat": "Введите срок в формате ММ/ГГ",
+  "@cardErrorExpiryFormat": {
+    "description": "Ошибка: неверный формат или месяц"
+  },
+  "cardErrorExpired": "Срок действия карты истёк",
+  "@cardErrorExpired": {
+    "description": "Ошибка: срок карты в прошлом"
+  },
+  "cardErrorCvv": "CVV — 3 цифры на обороте карты",
+  "@cardErrorCvv": {
+    "description": "Ошибка: неверный CVV"
+  },
+  "paymentDeclined": "Банк отклонил оплату. Попробуйте другую карту",
+  "@paymentDeclined": {
+    "description": "Отказ банка при оплате"
+  },
+  "paymentOffline": "Нет сети. Оплата не прошла, попробуйте ещё раз",
+  "@paymentOffline": {
+    "description": "Ошибка сети при оплате"
+  },
+  "paymentError": "Не удалось провести оплату. Попробуйте ещё раз",
+  "@paymentError": {
+    "description": "Ошибка сервера при оплате"
+  },
+  "cardNumberHint": "0000 0000 0000 0000",
+  "@cardNumberHint": {
+    "description": "Подсказка формата в поле номера карты"
   }
 }

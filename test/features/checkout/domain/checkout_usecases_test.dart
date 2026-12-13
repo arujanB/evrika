@@ -8,7 +8,9 @@ import 'package:evrika_shop/features/checkout/domain/entities/checkout_config.da
 import 'package:evrika_shop/features/checkout/domain/entities/checkout_options.dart';
 import 'package:evrika_shop/features/checkout/domain/entities/store.dart';
 import 'package:evrika_shop/features/checkout/domain/repositories/checkout_repository.dart';
+import 'package:evrika_shop/features/checkout/domain/repositories/payment_repository.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart';
+import 'package:evrika_shop/features/checkout/domain/usecases/pay_by_card.dart';
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart';
 import 'package:evrika_shop/features/checkout/domain/validation/order_draft_validator.dart';
 import 'package:evrika_shop/features/orders/domain/entities/order.dart';
@@ -23,6 +25,8 @@ class _MockCheckoutRepository extends Mock implements CheckoutRepository {}
 class _MockOrderRepository extends Mock implements OrderRepository {}
 
 class _MockCartRepository extends Mock implements CartRepository {}
+
+class _MockPaymentRepository extends Mock implements PaymentRepository {}
 
 const _item = CartItem(
   productId: 1,
@@ -168,5 +172,15 @@ void main() {
       expect(check(cash), OrderDraftError.cashUnavailable);
       expect(check(cash, cash: true), isNull);
     });
+  });
+
+  test('PayByCard отправляет номер без пробелов маски', () async {
+    final repository = _MockPaymentRepository();
+    when(() => repository.payByCard('12', '4000000000000002'))
+        .thenAnswer((_) async => const Success(PaymentStatus.failed));
+
+    final result = await PayByCard(repository)('12', '4000 0000 0000 0002');
+
+    expect((result as Success<PaymentStatus>).value, PaymentStatus.failed);
   });
 }

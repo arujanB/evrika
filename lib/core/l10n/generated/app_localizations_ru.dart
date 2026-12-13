@@ -409,4 +409,56 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get orderSuccessToOrders => 'К заказам';
+
+  @override
+  String get cardTitle => 'Оплата картой';
+
+  @override
+  String get cardNumber => 'Номер карты';
+
+  @override
+  String get cardExpiry => 'Срок действия';
+
+  @override
+  String get cardExpiryHint => 'ММ/ГГ';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String cardPayAmount(String amount) {
+    return 'Оплатить $amount';
+  }
+
+  @override
+  String cardTestHint(String number) {
+    return 'Демо: любая карта, верная по алгоритму Луна, оплачивает заказ. Карта $number — отказ банка';
+  }
+
+  @override
+  String get cardErrorRequired => 'Заполните поле';
+
+  @override
+  String get cardErrorNumber => 'Неверный номер карты';
+
+  @override
+  String get cardErrorExpiryFormat => 'Введите срок в формате ММ/ГГ';
+
+  @override
+  String get cardErrorExpired => 'Срок действия карты истёк';
+
+  @override
+  String get cardErrorCvv => 'CVV — 3 цифры на обороте карты';
+
+  @override
+  String get paymentDeclined => 'Банк отклонил оплату. Попробуйте другую карту';
+
+  @override
+  String get paymentOffline => 'Нет сети. Оплата не прошла, попробуйте ещё раз';
+
+  @override
+  String get paymentError => 'Не удалось провести оплату. Попробуйте ещё раз';
+
+  @override
+  String get cardNumberHint => '0000 0000 0000 0000';
 }

@@ -805,6 +805,102 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'К заказам'**
   String get orderSuccessToOrders;
+
+  /// Заголовок экрана оплаты картой
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата картой'**
+  String get cardTitle;
+
+  /// Поле номера карты
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер карты'**
+  String get cardNumber;
+
+  /// Поле срока действия карты
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок действия'**
+  String get cardExpiry;
+
+  /// Подсказка формата срока действия: месяц/год
+  ///
+  /// In ru, this message translates to:
+  /// **'ММ/ГГ'**
+  String get cardExpiryHint;
+
+  /// Поле кода на обороте карты
+  ///
+  /// In ru, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// Кнопка оплаты с суммой («Оплатить 699 980 ₸»)
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплатить {amount}'**
+  String cardPayAmount(String amount);
+
+  /// Подсказка о тестовых картах на экране оплаты
+  ///
+  /// In ru, this message translates to:
+  /// **'Демо: любая карта, верная по алгоритму Луна, оплачивает заказ. Карта {number} — отказ банка'**
+  String cardTestHint(String number);
+
+  /// Ошибка: пустое поле карты
+  ///
+  /// In ru, this message translates to:
+  /// **'Заполните поле'**
+  String get cardErrorRequired;
+
+  /// Ошибка: не 16 цифр или не проходит проверку Луна
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный номер карты'**
+  String get cardErrorNumber;
+
+  /// Ошибка: неверный формат или месяц
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите срок в формате ММ/ГГ'**
+  String get cardErrorExpiryFormat;
+
+  /// Ошибка: срок карты в прошлом
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок действия карты истёк'**
+  String get cardErrorExpired;
+
+  /// Ошибка: неверный CVV
+  ///
+  /// In ru, this message translates to:
+  /// **'CVV — 3 цифры на обороте карты'**
+  String get cardErrorCvv;
+
+  /// Отказ банка при оплате
+  ///
+  /// In ru, this message translates to:
+  /// **'Банк отклонил оплату. Попробуйте другую карту'**
+  String get paymentDeclined;
+
+  /// Ошибка сети при оплате
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет сети. Оплата не прошла, попробуйте ещё раз'**
+  String get paymentOffline;
+
+  /// Ошибка сервера при оплате
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось провести оплату. Попробуйте ещё раз'**
+  String get paymentError;
+
+  /// Подсказка формата в поле номера карты
+  ///
+  /// In ru, this message translates to:
+  /// **'0000 0000 0000 0000'**
+  String get cardNumberHint;
 }
 
 class _AppLocalizationsDelegate

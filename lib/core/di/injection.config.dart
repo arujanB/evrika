@@ -83,14 +83,24 @@ import 'package:evrika_shop/features/catalog/presentation/cubit/categories_cubit
     as _i197;
 import 'package:evrika_shop/features/catalog/presentation/cubit/category_products_cubit.dart'
     as _i353;
+import 'package:evrika_shop/features/checkout/data/datasources/fake_acquirer_data_source.dart'
+    as _i529;
 import 'package:evrika_shop/features/checkout/data/repositories/checkout_repository_impl.dart'
     as _i806;
+import 'package:evrika_shop/features/checkout/data/repositories/payment_repository_impl.dart'
+    as _i753;
 import 'package:evrika_shop/features/checkout/domain/repositories/checkout_repository.dart'
     as _i101;
+import 'package:evrika_shop/features/checkout/domain/repositories/payment_repository.dart'
+    as _i894;
 import 'package:evrika_shop/features/checkout/domain/usecases/get_checkout_options.dart'
     as _i1047;
+import 'package:evrika_shop/features/checkout/domain/usecases/pay_by_card.dart'
+    as _i976;
 import 'package:evrika_shop/features/checkout/domain/usecases/place_order.dart'
     as _i171;
+import 'package:evrika_shop/features/checkout/presentation/cubit/card_payment_cubit.dart'
+    as _i940;
 import 'package:evrika_shop/features/checkout/presentation/cubit/checkout_cubit.dart'
     as _i273;
 import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
@@ -239,12 +249,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1055.Box<String>>(instanceName: 'catalog'),
       ),
     );
+    gh.lazySingleton<_i529.FakeAcquirerDataSource>(
+      () => _i529.FakeAcquirerDataSource(gh<_i671.OrdersRemoteDataSource>()),
+    );
     gh.lazySingleton<_i980.CategoryRepository>(
       () => _i1057.CategoryRepositoryImpl(
         gh<_i81.ContentRemoteDataSource>(),
         gh<_i876.CatalogLocalDataSource>(),
         gh<_i512.Clock>(),
       ),
+    );
+    gh.lazySingleton<_i894.PaymentRepository>(
+      () => _i753.PaymentRepositoryImpl(gh<_i529.FakeAcquirerDataSource>()),
     );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dummyJsonDio(gh<_i286.AuthInterceptor>()),
@@ -331,6 +347,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i341.GetCachedProducts>(
       () => _i341.GetCachedProducts(gh<_i366.ProductRepository>()),
     );
+    gh.factory<_i976.PayByCard>(
+      () => _i976.PayByCard(gh<_i894.PaymentRepository>()),
+    );
     gh.lazySingleton<_i335.AuthRepository>(
       () => _i397.AuthRepositoryImpl(
         gh<_i58.AuthRemoteDataSource>(),
@@ -354,6 +373,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i728.SaveThemeMode>(
       () => _i728.SaveThemeMode(gh<_i548.SettingsRepository>()),
+    );
+    gh.factory<_i940.CardPaymentCubit>(
+      () => _i940.CardPaymentCubit(
+        gh<_i784.GetOrder>(),
+        gh<_i976.PayByCard>(),
+        gh<_i512.Clock>(),
+      ),
     );
     gh.lazySingleton<_i151.CartCubit>(
       () => _i151.CartCubit(

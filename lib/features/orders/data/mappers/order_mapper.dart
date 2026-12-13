@@ -1,6 +1,7 @@
 import '../../domain/entities/order.dart';
 import '../../domain/entities/order_enums.dart';
 import '../models/order_dto.dart';
+import '../models/order_update_dto.dart';
 
 /// Строки JSON ↔ enum. Незнакомое значение (сервер добавил новый статус)
 /// не роняет приложение: берём безопасное значение по умолчанию.
@@ -111,3 +112,14 @@ extension ShipmentDtoMapper on ShipmentDto {
     ShipmentStatus.created,
   );
 }
+
+/// Тело PUT для смены статуса оплаты. Оплачен — заказ уходит
+/// в обработку; иначе он всё ещё ждёт оплаты. Общее для репозитория
+/// заказов и имитации банка, чтобы правило было в одном месте.
+OrderUpdateDto paymentStatusUpdate(PaymentStatus status) => OrderUpdateDto(
+  paymentStatus: OrderCodes.paymentStatus[status],
+  status:
+      OrderCodes.orderStatus[status == PaymentStatus.paid
+          ? OrderStatus.processing
+          : OrderStatus.awaitingPayment],
+);
