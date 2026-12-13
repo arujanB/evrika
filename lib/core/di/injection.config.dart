@@ -81,6 +81,14 @@ import 'package:evrika_shop/features/catalog/presentation/cubit/categories_cubit
     as _i197;
 import 'package:evrika_shop/features/catalog/presentation/cubit/category_products_cubit.dart'
     as _i353;
+import 'package:evrika_shop/features/orders/data/datasources/orders_remote_data_source.dart'
+    as _i671;
+import 'package:evrika_shop/features/orders/data/repositories/order_repository_impl.dart'
+    as _i618;
+import 'package:evrika_shop/features/orders/domain/repositories/order_repository.dart'
+    as _i798;
+import 'package:evrika_shop/features/orders/domain/usecases/get_order.dart'
+    as _i784;
 import 'package:evrika_shop/features/product/data/datasources/dummy_json_products_data_source.dart'
     as _i523;
 import 'package:evrika_shop/features/product/data/datasources/products_local_data_source.dart'
@@ -170,6 +178,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i81.ContentRemoteDataSource>(
       () =>
           _i81.ContentRemoteDataSource(gh<_i361.Dio>(instanceName: 'mockApi')),
+    );
+    gh.lazySingleton<_i671.OrdersRemoteDataSource>(
+      () =>
+          _i671.OrdersRemoteDataSource(gh<_i361.Dio>(instanceName: 'mockApi')),
     );
     await gh.factoryAsync<_i1055.Box<String>>(
       () => storageModule.cartBox,
@@ -273,6 +285,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i994.ProductsLocalDataSource>(),
         gh<_i512.Clock>(),
       ),
+    );
+    gh.lazySingleton<_i798.OrderRepository>(
+      () => _i618.OrderRepositoryImpl(
+        gh<_i671.OrdersRemoteDataSource>(),
+        gh<_i512.Clock>(),
+      ),
+    );
+    gh.factory<_i784.GetOrder>(
+      () => _i784.GetOrder(gh<_i798.OrderRepository>()),
     );
     gh.factory<_i330.FetchProduct>(
       () => _i330.FetchProduct(gh<_i366.ProductRepository>()),
