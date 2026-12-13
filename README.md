@@ -1,29 +1,156 @@
 # evrika_shop
 
-Flutter-приложение магазина техники: каталог, корзина, оплата, отслеживание заказа, offline-first.
+Flutter-приложение магазина техники: каталог, корзина, оплата картой / QR / при получении, отслеживание заказа, offline-first.
+
+## Сдача
+
+| Что | Ссылка |
+|---|---|
+| Release APK | _TODO: ссылка на APK_ |
+| Видео-демо | _TODO: ссылка на видео_ |
+| AI-log (работа с агентом) | [`docs/ai-log.md`](docs/ai-log.md) |
+| Правила для агента | [`CLAUDE.md`](CLAUDE.md) |
 
 ## Запуск
 
-Flutter зафиксирован через FVM (`.fvmrc`, 3.50.0).
+**Flutter 3.50.0** (Dart из его комплекта), зафиксирован через [FVM](https://fvm.app) в файле `.fvmrc` (лежит в git). Все команды — только через `fvm`.
 
 ```bash
+# 1. Установить нужную версию Flutter (один раз)
+fvm install            # прочитает 3.50.0 из .fvmrc
+
+# 2. Зависимости
 fvm flutter pub get
-fvm flutter gen-l10n
+
+# 3. Кодогенерация: freezed, json_serializable, retrofit, injectable, адаптеры hive_ce
 fvm dart run build_runner build --delete-conflicting-outputs
+
+# 4. Локализация (ARB → AppLocalizations)
+fvm flutter gen-l10n
+
+# 5. Заполнить mockapi справочными данными (категории, товары, баннеры, магазины, конфиг).
+#    Нужно один раз на чистый проект mockapi; если данные уже есть — скрипт ничего не тронет.
+fvm dart run tool/seed_content.dart          # --reset — перезалить (подробнее в «Заполнение content»)
+
+# 6. Запуск
 fvm flutter run
+
+# Проверки и сборка
+fvm flutter analyze                          # 0 issues
+fvm flutter test
+fvm flutter build apk --release              # → build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Зависимости
+## Тестовые данные
 
-Основной стек описан в `CLAUDE.md`. Пакеты сверх него:
+| Что | Значение |
+|---|---|
+| Вход (email) | `emily.johnson@x.dummyjson.com` / `emilyspass` |
+| Вход (телефон) | `+81 965-431-3024` / `emilyspass` |
+| Карта — успешная оплата | `4242 4242 4242 4242`, любой будущий срок (`12/30`), любой CVV (`123`) |
+| Карта — банк отклоняет | `4000 0000 0000 0002`, любой будущий срок, любой CVV |
+| QR-оплата | ничего вводить не нужно: «банк» сам подтвердит оплату через `qrAutoPayDelaySec` (см. «Оплата») |
+
+Регистрация — имитация DummyJSON: после неё приложение входит под тем же демо-аккаунтом (см. «Авторизация»).
+
+## Архитектура
+
+Clean Architecture с разбивкой по фичам. Зависимости направлены только внутрь: `presentation → domain ← data`.
+
+```
+lib/
+├── main.dart                 точка входа: DI, hive, запуск App
+├── app/                      MaterialApp.router, тема, локаль
+├── core/                     общая инфраструктура, без бизнес-логики фич
+│   ├── di/                   get_it + injectable
+│   ├── network/              Dio, интерсепторы (токен, лог), проверка сети
+│   ├── storage/              hive_ce, flutter_secure_storage
+│   ├── router/               go_router: StatefulShellRoute + auth redirect
+│   ├── theme/                ThemeData + ThemeExtension (светлая/тёмная)
+│   ├── l10n/                 app_ru.arb, app_kk.arb → generated/
+│   ├── error/                Failure, исключения, Result
+│   └── utils/                цены/даты, маска карты, алгоритм Луна
+├── ui_kit/                   общие виджеты: ProductCard, PrimaryButton, QuantityStepper,
+│                             Loading/Error/Empty/OfflineBanner, CountBadge, PageIndicator
+└── features/                 auth, home, catalog, product, cart,
+    └── <feature>/            checkout, orders, notifications, settings
+        ├── presentation/     Cubit + State (freezed), pages, widgets
+        │        │  вызывает только use cases
+        │        ▼
+        ├── domain/           чистый Dart: entities (freezed, без JSON),
+        │        ▲            абстрактные репозитории, use cases
+        │        │  реализует интерфейсы domain
+        └── data/             DTO (freezed + json), mappers DTO → entity,
+                              datasources: remote (retrofit) / local (hive),
+                              репозитории: кэш → сеть → кэш (offline-first)
+```
+
+Поток данных на примере списка товаров категории:
+
+```
+CategoryProductsPage ──► CategoryProductsCubit ──► GetCachedProducts / FetchProductsPage (use cases)
+                                                              │
+                                                  ProductRepository (интерфейс, domain)
+                                                              │
+                                                  ProductRepositoryImpl (data)
+                                                   ├─ ProductsLocalDataSource      (hive: сразу отдать кэш)
+                                                   └─ DummyJsonProductsDataSource  (retrofit: обновить кэш и UI)
+                                                              │
+                                                  DTO ──mapper──► entity ──► Result (entity или Failure)
+```
+
+Правила слоёв:
+- `domain` не импортирует Flutter, dio и hive.
+- Маппинг DTO → entity — только в `data`; в UI попадают только entities.
+- Репозиторий не бросает исключения наружу: возвращает `Result` (успех или `Failure`).
+- Cubit вызывает только use cases; виджеты не содержат бизнес-логики.
+
+## Почему Bloc (Cubit), а не Riverpod
+
+- **Явная граница слоёв.** Cubit — обычный класс, который получает use cases через конструктор (из `get_it`). В Riverpod провайдеры сами становятся и DI, и состоянием, и границы между data/domain/presentation легко размываются.
+- **Одно место для логики экрана.** Состояние описано freezed-классом, а переходы — методами Cubit (`load`, `refresh`, `pay`…). Их видно целиком, без цепочек зависимых провайдеров.
+- **Простые тесты.** Cubit создаётся в тесте как обычный объект с моками use cases (`mocktail`) и проверяется по последовательности состояний, без `ProviderContainer` и переопределений.
+- **Cubit, а не Bloc с событиями.** Экранам магазина не нужны трансформации потока событий (`debounce`, `switchMap`), а вызов метода читается проще, чем отдельный класс на каждое событие.
+- **Зрелость и предсказуемость.** `flutter_bloc` стабилен, не требует кодогенерации для самого состояния и хорошо известен ревьюерам; Riverpod за последние версии заметно менял API (generator, Notifier).
+
+## Пакеты
+
+Все зависимости из `pubspec.yaml`, по одной строке обоснования.
 
 | Пакет | Зачем |
 |---|---|
+| `flutter_localizations` (SDK) | Делегаты локализации Material/Widgets для ru и kk. |
+| `material_ui` | Во Flutter 3.50 `package:flutter/material.dart` устарел; Material-виджеты берём из отдельного пакета. |
+| `cupertino_ui` | В Flutter 3.50 `GlobalCupertinoLocalizations` переехал из `flutter_localizations` сюда. |
+| `cupertino_icons` | Шрифт иконок iOS-стиля (стандартная зависимость шаблона Flutter). |
+| `flutter_bloc` | Управление состоянием через Cubit (обоснование выше). |
+| `go_router` | Декларативный роутинг: `StatefulShellRoute` для вкладок, `redirect` для защищённых маршрутов, deep links. |
+| `dio` | HTTP-клиент с интерсепторами (токен + refresh, логирование) и таймаутами. |
+| `retrofit` | Типобезопасные API-клиенты поверх dio по аннотациям, без ручного разбора URL. |
+| `connectivity_plus` **7.0.0** (зафиксирована) | Стрим событий подключения от ОС для offline-first; наличие интернета перепроверяется `GET dummyjson.com/test`. С 7.1.0 требует SDK iOS 26 (Xcode 26+) и не собирается в Xcode 16.x — не поднимать без перехода на Xcode 26. |
+| `freezed_annotation` | Аннотации для неизменяемых моделей, State и sealed-классов с `copyWith`/`==`. |
+| `json_annotation` | Аннотации для генерации `fromJson`/`toJson` у DTO. |
+| `hive_ce` | Быстрый локальный кэш (key-value) для offline-first и офлайн-корзины; поддерживаемый форк Hive. |
 | `hive_ce_flutter` | `Hive.initFlutter()`: инициализирует hive_ce в папке приложения на устройстве. |
+| `flutter_secure_storage` | Токены доступа в Keychain / Keystore, а не в открытом кэше. |
+| `get_it` | Service locator — контейнер зависимостей. |
+| `injectable` | Регистрация зависимостей в `get_it` аннотациями и кодогенерацией, без ручной простыни. |
+| `cached_network_image` | Загрузка картинок с дисковым кэшем — картинки видны и офлайн. |
+| `qr_flutter` | Отрисовка QR-кода для оплаты по QR. |
+| `intl` | Форматирование цен (₸) и дат по локали; основа `flutter gen-l10n`. |
+| `flutter_test` (dev, SDK) | Unit- и widget-тесты. |
+| `flutter_lints` (dev) | Официальный набор правил линтера; цель — `flutter analyze` без замечаний. |
+| `build_runner` (dev) | Запускает все генераторы кода. |
+| `freezed` (dev) | Генератор кода для `freezed_annotation`. |
+| `json_serializable` (dev) | Генератор `fromJson`/`toJson` для DTO. |
+| `retrofit_generator` (dev) | Генератор реализаций retrofit-клиентов. |
+| `injectable_generator` (dev) | Генератор конфигурации DI для `injectable`. |
 | `hive_ce_generator` (dev) | Генерирует адаптеры hive_ce, чтобы не писать сериализацию для кэша руками. |
 | `mocktail` (dev) | Моки зависимостей в unit-тестах без кодогенерации (в отличие от mockito). |
-| `connectivity_plus` **7.0.0** (зафиксирована) | Стрим событий подключения от ОС для offline-first, без постоянных запросов; наличие интернета перепроверяется запросом `GET dummyjson.com/test`. Начиная с 7.1.0 плагин использует `NWPath.isUltraConstrained` (SDK iOS 26, Xcode 26+) и не собирается в Xcode 16.x; не поднимать без перехода на Xcode 26. |
-| `cupertino_ui` | В Flutter 3.50 `GlobalCupertinoLocalizations` переехал из `flutter_localizations` сюда. |
+
+## Тесты
+
+`test/` повторяет структуру `lib/`: unit-тесты use cases, репозиториев (моки через `mocktail`, HTTP — через фейковый адаптер dio), cubit-ов; widget-тесты `ui_kit` и экранов, в том числе корзины: свайп → диалог → «Отмена» возвращает товар, «Удалить» удаляет.
 
 ## Локализация
 
